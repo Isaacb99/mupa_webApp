@@ -28,7 +28,7 @@ services:
     buildCommand: npm ci --include=dev && npm run build   # con NODE_ENV=production, npm ci saltearía Vite
     startCommand: npm run migrar && npm start             # sin preDeployCommand en el plan gratis
     healthCheckPath: /salud
-    maxShutdownDelaySeconds: 30
+    # Sin maxShutdownDelaySeconds: Render lo rechaza en el plan gratis (18/12/2026). Al apagarse tiene el tiempo por defecto.
     envVars:
       - { key: NODE_ENV, value: production }
       - { key: DATABASE_URL, fromDatabase: { name: vista-p2yk2v3pau-db, property: connectionString } }   # red interna
