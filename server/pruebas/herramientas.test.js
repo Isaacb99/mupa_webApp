@@ -26,13 +26,19 @@
 //   a nada) y comprueba que los dos digan ese número, y el manual, el ordinal que sigue («la séptima»).
 // Y desde el 19/11/2026 (RT-02, decidido ese día), cómo cuenta rutas-check las marcas: la prueba corre el tramo de la
 // búsqueda de tools/rutas-check.mjs con un HTML armado acá. «ejemplo ·» y «prueba ·» en minúsculas cuentan solo al
-// comienzo de un texto (a mitad de una frase son contenido real), y escritas tal cual, siempre.
+// comienzo de un texto (a mitad de una frase son contenido real), y escritas tal cual, en cualquier lugar. Desde el
+// 26/11/2026 (VD-01 a VD-03 de la verificación de RT-02, pedidos por el desarrollador ese día), otra prueba más del
+// mismo tramo: el comienzo de un texto también detrás de un signo que abre o de un emoji, y sin contar los invisibles
+// (VD-01); los textos con formato del estado del SSR (el JSON de TipTap) leídos como en la página, con un estado escrito
+// como lo escribe el servidor (VD-02); y « MuPa» exceptuado solo cuando cierra el texto, también en mayúsculas (VD-03).
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
+import { textoRicoPublicable } from '../../compartido/esquemas/textoRico.js'
 import { NOVEDADES_EN_LA_HOME } from '../contenido-publico.js'
+import { jsonEnScript } from '../seo.js'
 
 const TOOLS = fileURLToPath(new URL('../../tools/', import.meta.url))
 const RAIZ = fileURLToPath(new URL('../../', import.meta.url))
@@ -281,21 +287,26 @@ test('la guarda del relleno de rutas-check: los huecos de content.js y el conten
 // «Ejemplo ·» y «prueba ·» en minúsculas cuentan solo al COMIENZO de un texto: un contenido real que las tiene a mitad
 // de una frase («Un buen ejemplo · de divulgación», «A prueba · de agua») no es una marca. Hasta ese día contaban, y en
 // el corte del dominio eran una falla por página (de 8 piezas reales, 4 marcadas: 11 fallas en vez de 2). Las
-// escritas tal cual («EJEMPLO ·», «PRUEBA ·») cuentan siempre. La herramienta es un script (no exporta nada): la prueba
+// escritas tal cual («EJEMPLO ·», «PRUEBA ·») cuentan en cualquier lugar. La herramienta es un script (no exporta nada): la prueba
 // toma de su código el tramo de la búsqueda, de «const MARCAS_DE_RELLENO» a «const textoDeMarcas» (sin el resto: ese
 // tramo no usa nada de afuera), y lo corre con un HTML armado acá. Su control: con la rutas-check de antes del arreglo,
-// esta prueba falla (tools/salida/tanda-1/decisiones-19/impl/, no versionado).
+// esta prueba falla (tools/salida/tanda-1/decisiones-19/impl/, no versionado). Desde el 26/11/2026 (VD-03), « MuPa»
+// exceptúa también la mayúscula exacta cuando cierra el texto: «<title>PRUEBA · MuPa</title>» ya no cuenta.
 
-/** La búsqueda de las marcas de tools/rutas-check.mjs, tomada de su código: { marcas(html), MARCAS }. */
+/**
+ * La búsqueda de las marcas de tools/rutas-check.mjs, tomada de su código: { marcas(html), MARCAS, estadoComoLaPagina }
+ * (la última, la del estado del SSR, VD-02; null si el tramo no la tiene).
+ */
 function busquedaDeMarcas(codigo) {
   const desde = codigo.indexOf('\nconst MARCAS_DE_RELLENO = [')
   const hasta = codigo.indexOf('\nconst textoDeMarcas = ', desde)
   assert.ok(desde >= 0 && hasta > desde, 'no encuentro en tools/rutas-check.mjs el tramo de «const MARCAS_DE_RELLENO = [» a «const textoDeMarcas =»')
-  const { marcasDeRelleno: buscar, MARCAS_DE_RELLENO: MARCAS } = new Function(`${codigo.slice(desde, hasta)}\nreturn { marcasDeRelleno, MARCAS_DE_RELLENO }`)()
-  return { marcas: (html) => Object.fromEntries(buscar(html)), MARCAS }
+  const devolver = 'return { marcasDeRelleno, MARCAS_DE_RELLENO, estado: typeof estadoComoLaPagina === "function" ? estadoComoLaPagina : null }'
+  const { marcasDeRelleno: buscar, MARCAS_DE_RELLENO: MARCAS, estado } = new Function(`${codigo.slice(desde, hasta)}\n${devolver}`)()
+  return { marcas: (html) => Object.fromEntries(buscar(html)), MARCAS, estadoComoLaPagina: estado }
 }
 
-test('rutas-check: «ejemplo ·» y «prueba ·» en minúsculas cuentan solo al comienzo de un texto; las mayúsculas, siempre (RT-02)', () => {
+test('rutas-check: «ejemplo ·» y «prueba ·» en minúsculas cuentan solo al comienzo de un texto; las mayúsculas, en cualquier lugar (RT-02)', () => {
   const { marcas, MARCAS } = busquedaDeMarcas(leer('tools', 'rutas-check.mjs'))
   assert.ok(MARCAS.includes('EJEMPLO ·') && MARCAS.includes('PRUEBA ·'), MARCAS.join(', '))
   // Contenido real, con las dos a mitad de una frase: en el <title>, las etiquetas para compartir, el JSON-LD, lo que
@@ -333,10 +344,12 @@ test('rutas-check: «ejemplo ·» y «prueba ·» en minúsculas cuentan solo al
     ['<img alt="Foto PRUEBA · de la sala" src="/x.webp">', { 'PRUEBA ·': 1 }],
   ]
   for (const [html, esperado] of casos) assert.deepEqual(marcas(html), esperado, html)
-  // « MuPa»: el final del <title> de toda página interna. Una novedad que se llama «Prueba» o «Ejemplo» no es una marca;
-  // escrita tal cual, en mayúsculas, sí (como siempre). Pegado a otra palabra («MuPaleo») no es el final del título.
+  // « MuPa»: el final del <title> de toda página interna. Una novedad que se llama «Prueba» o «Ejemplo» no es una marca,
+  // y desde VD-03 (26/11/2026) tampoco escrita tal cual, en mayúsculas, cuando « MuPa» cierra el texto (hasta ese día
+  // «PRUEBA · MuPa» contaba: lo deja en su <title> un título real como «MUSEO A PRUEBA»; los casos, en la prueba de
+  // abajo). Pegado a otra palabra («MuPaleo») no es el final del título.
   assert.deepEqual(marcas('<title>Prueba · MuPa</title><meta property="og:title" content="Ejemplo · MuPa">'), {})
-  assert.deepEqual(marcas('<title>PRUEBA · MuPa</title>'), { 'PRUEBA ·': 1 })
+  assert.deepEqual(marcas('<title>PRUEBA · MuPa</title>'), {}, '<title>PRUEBA · MuPa</title>')
   assert.deepEqual(marcas('<p>Ejemplo · MuPaleo</p>'), { 'EJEMPLO ·': 1 })
   // Una marca no se arma con el final de un párrafo y el comienzo del siguiente.
   assert.deepEqual(marcas('<p>Un buen ejemplo</p><p>· primer punto</p>'), {})
@@ -344,6 +357,200 @@ test('rutas-check: «ejemplo ·» y «prueba ·» en minúsculas cuentan solo al
   assert.deepEqual(marcas('<dd>[—]</dd><p>El cargo: [Rol] y [Nombre del integrante].</p>'), { '[—]': 1, '[Nombre del integrante]': 1, '[Rol]': 1 })
   // Y si el tramo cambia de forma, la prueba lo dice (no pasa callada).
   assert.throws(() => busquedaDeMarcas('const OTRA = 1'), /no encuentro en tools\/rutas-check\.mjs el tramo/)
+})
+
+// ---------- Lo que dejó la verificación de RT-02 (VD-01 a VD-03, decisiones-19/verif; pedidos el 26/11/2026)
+// - VD-01: con RT-02, una marca en minúsculas al comienzo de un texto pero detrás de un signo que abre («(prueba · no
+//   publicar)», «¡Prueba · borrar!», «🧪 prueba · borrar después») o de un espacio de ancho cero había dejado de
+//   contar. Vuelve a contar; detrás de un punto («1. prueba ·», «Lo vimos. Ejemplo ·») o de una palabra, no.
+// - VD-02: en el estado del SSR, un texto con formato va como el JSON de TipTap, partido en un nodo en cada cambio de
+//   formato, y un texto real a mitad de una frase después de una negrita o de un enlace («Es un **buen** ejemplo ·
+//   de…») contaba ahí y no en la página. Ahora el estado se lee como la página: los textos de un párrafo seguidos, el
+//   corte entre dos bloques y un espacio en un salto de renglón, como el <br>. El estado de esta prueba lo escribe
+//   jsonEnScript (server/seo.js), como el servidor, y sus documentos pasan por textoRicoPublicable
+//   (compartido/esquemas/textoRico.js): son de la forma que guarda el panel.
+// - VD-03: « MuPa» exceptúa una marca solo cuando cierra el texto (como termina el <title>), y también en mayúsculas.
+// Y lo que ya contaba sigue contando: las 30 marcas «de manual» y los 6 textos reales a mitad de una frase de la matriz
+// de decisiones-19/verif (salvo «<title>PRUEBA · MuPa</title>», que con VD-03 deja de contar). Sus controles: con la
+// rutas-check de 85922fc y con cada arreglo roto, esta prueba falla (tools/salida/tanda-1/relleno-26/impl/, no
+// versionado). Con dos casos más desde la corrección (VB-01: el subtítulo con una negrita en el medio y un signo que
+// abre unas letras antes de la marca), también sin el subtítulo entre lo que se lee seguido y sin el «$» del final de
+// ABRE_CON_UN_SIGNO (tools/salida/tanda-1/relleno-26/corr-1/, no versionado).
+
+const cp = (...puntos) => String.fromCodePoint(...puntos)
+const BARRA = String.fromCharCode(92)
+/** El <script id="estado"> como lo escribe el servidor (server/ssr.js, con jsonEnScript de server/seo.js). */
+const estadoHtml = (valor) => `<script id="estado" type="application/json">${jsonEnScript(valor)}</script>`
+const trozo = (text, marks) => (marks ? { type: 'text', text, marks } : { type: 'text', text })
+const NEGRITA = [{ type: 'bold' }]
+const ENLACE = [{ type: 'link', attrs: { href: 'https://example.com/guia' } }]
+const SALTO = { type: 'hardBreak' }
+const parrafo = (...content) => ({ type: 'paragraph', content })
+/** Un documento de TipTap como lo guarda el panel: la prueba comprueba que ya esté en la forma canónica. */
+function documento(...content) {
+  const doc = { type: 'doc', content }
+  assert.deepEqual(textoRicoPublicable(doc), doc, `el documento de la prueba no está en la forma canónica: ${JSON.stringify(doc)}`)
+  return doc
+}
+
+test('rutas-check: detrás de un signo que abre (VD-01), el estado leído como la página (VD-02) y « MuPa» solo al final de un texto (VD-03)', () => {
+  const { marcas, estadoComoLaPagina } = busquedaDeMarcas(leer('tools', 'rutas-check.mjs'))
+  const probar = (html, esperado) => {
+    const dio = marcas(html)
+    assert.deepEqual(dio, esperado, `con este HTML:\n${html}\ndio ${JSON.stringify(dio)} y se esperaba ${JSON.stringify(esperado)}`)
+  }
+  const E = { 'EJEMPLO ·': 1 }
+  const P = { 'PRUEBA ·': 1 }
+
+  // VD-01: al comienzo de un texto, detrás de un signo que abre, de un emoji (con su selector de variación o sin él) o
+  // de invisibles de ancho cero, en lo que se ve, en un atributo y en el estado.
+  for (const [html, esperado] of [
+    ['<p>(prueba · no publicar)</p>', P],
+    ['<p>[prueba · borrar]</p>', P],
+    ['<p>¡Prueba · borrar!</p>', P],
+    ['<h1 class="x">¿Ejemplo · de qué?</h1>', E],
+    ['<p>— ejemplo · con raya</p>', E],
+    ['<p>– prueba · con semirraya</p>', P],
+    ['<p>- prueba · con guion</p>', P],
+    ['<p>• prueba · con viñeta</p>', P],
+    ['<p>* prueba · con asterisco</p><p>*prueba · pegada al asterisco</p>', { 'PRUEBA ·': 2 }],
+    ['<p># prueba · con numeral</p>', P],
+    ['<h3 class="x"><a href="/novedades/x" class="y">🧪 prueba · borrar después</a></h3>', P],
+    [`<p>🧪${cp(0xfe0f)} prueba · con el selector de variación</p>`, P],
+    [`<p>✏${cp(0xfe0f)}ejemplo · pegada al emoji</p>`, E],
+    [`<p>${cp(0x200b)}prueba · detrás de un espacio de ancho cero</p>`, P],
+    ['<p>&#8203;prueba · con la entidad del espacio de ancho cero</p>', P],
+    [`<p>(${cp(0x200b)} ${cp(0x2060)}prueba · entre invisibles y espacios)</p>`, P],
+    [`<p>${cp(0x200c, 0x200d, 0xfeff)}Ejemplo · detrás de otros invisibles</p>`, E],
+    ['<img alt="(prueba · no publicar)" src="/x.webp">', P],
+    [estadoHtml({ datos: { titulo: '¡Prueba · borrar!' } }), P],
+    // Detrás de un punto, como en una frase, o de una palabra (también con un invisible en el medio): no cuenta.
+    ['<p>1. prueba · numerada</p>', {}],
+    ['<p>Lo vimos. Ejemplo · de ficha técnica</p>', {}],
+    [`<p>Es un buen${cp(0x200b)} ejemplo · de divulgación</p>`, {}],
+    [`<p>La contra${cp(0x200b)}prueba · del laboratorio</p>`, {}],
+    // El signo que abre tiene que ir justo antes de la marca, no unas letras antes: el paréntesis de «(por» no hace de
+    // «por ejemplo ·» el comienzo de un texto (VB-01 de la verificación de VD-01 a VD-03: sin el «$» del final de
+    // ABRE_CON_UN_SIGNO, contaba).
+    ['<p>Hay fósiles (por ejemplo · huesos) en la sala</p>', {}],
+  ]) probar(html, esperado)
+
+  // VD-02: el estado, leído como la página.
+  const enMedioNegrita = documento(parrafo(trozo('Es un '), trozo('buen', NEGRITA), trozo(' ejemplo · de divulgación.')))
+  const enMedioEnlace = documento(parrafo(trozo('Leé '), trozo('la guía', ENLACE), trozo(' prueba · y error del método.')))
+  const espacioAdentro = documento(parrafo(trozo('Es un '), trozo('buen ', NEGRITA), trozo('ejemplo · de divulgación.')))
+  const alComienzo = documento(parrafo(trozo('prueba · borrar después')))
+  const partida = documento(parrafo(trozo('Ejemplo', NEGRITA), trozo(' · partida por la negrita')))
+  const salto = documento(parrafo(trozo('Material de'), SALTO, trozo('ejemplo · para docentes')))
+  const saltoMayusculas = documento(parrafo(trozo('Una PRUEBA'), SALTO, trozo('· de sonido')))
+  const lista = documento({
+    type: 'bulletList',
+    content: [
+      { type: 'listItem', content: [parrafo(trozo('Primer punto'))] },
+      { type: 'listItem', content: [parrafo(trozo('prueba · segundo punto'))] },
+    ],
+  })
+  const bloques = documento({ type: 'heading', attrs: { level: 2 }, content: [trozo('Ciencia')] }, parrafo(trozo('prueba · el párrafo de abajo')))
+  const dosParrafos = documento(parrafo(trozo('Un texto que termina en EJEMPLO')), parrafo(trozo('· y el párrafo de abajo')))
+  const subtituloNegrita = documento({ type: 'heading', attrs: { level: 2 }, content: [trozo('Un '), trozo('buen', NEGRITA), trozo(' ejemplo · de ciencia')] })
+  for (const [html, esperado] of [
+    // Un texto real a mitad de una frase, después de una negrita o de un enlace: no cuenta en la página ni en el estado
+    // (hasta VD-02 contaba en el estado). También adentro de una lista del estado (las salas de Exposiciones).
+    [`<p>Es un <strong class="font-bold">buen</strong> ejemplo · de divulgación.</p>${estadoHtml({ datos: { novedad: { cuerpo: enMedioNegrita } } })}`, {}],
+    // Y en un subtítulo, que se lee seguido como un párrafo (VB-01 de la verificación de VD-01 a VD-03: con el corte
+    // entre los trozos de un subtítulo, contaba en el estado; el caso de una sala de Exposiciones con un subtítulo).
+    [`<h3>Un <strong class="font-bold">buen</strong> ejemplo · de ciencia</h3>${estadoHtml({ datos: { salas: [{ nombre: 'Sala 1', descripcion: subtituloNegrita }] } })}`, {}],
+    [`<p>Leé <a href="https://example.com/guia">la guía</a> prueba · y error del método.</p>${estadoHtml({ datos: { novedad: { cuerpo: enMedioEnlace } } })}`, {}],
+    [`<p>Es un <strong class="font-bold">buen </strong>ejemplo · de divulgación.</p>${estadoHtml({ datos: { cuerpo: espacioAdentro } })}`, {}],
+    [estadoHtml({ datos: { salas: [{ nombre: 'Sala 1', descripcion: enMedioNegrita }, { nombre: 'Sala 2', descripcion: enMedioEnlace }] } }), {}],
+    // Una marca de verdad al comienzo de un párrafo: cuenta en la página y en el estado.
+    [`<p>prueba · borrar después</p>${estadoHtml({ datos: { cuerpo: alComienzo } })}`, { 'PRUEBA ·': 2 }],
+    // Partida por la negrita: cuenta en la página y, leída como la página, también en el estado (hasta VD-02, solo en
+    // la página).
+    [`<p><strong class="font-bold">Ejemplo</strong> · partida por la negrita</p>${estadoHtml({ datos: { cuerpo: partida } })}`, { 'EJEMPLO ·': 2 }],
+    // Un salto de renglón es un espacio, como el <br> en la página: la frase sigue (lo de después no es el comienzo de
+    // un texto) y lo de los dos lados se lee junto.
+    [`<p>Material de<br>ejemplo · para docentes</p>${estadoHtml({ datos: { cuerpo: salto } })}`, {}],
+    [`<p>Una PRUEBA<br>· de sonido</p>${estadoHtml({ datos: { cuerpo: saltoMayusculas } })}`, { 'PRUEBA ·': 2 }],
+    // Entre dos bloques, y entre los elementos de una lista, el corte: una marca al comienzo del de abajo cuenta, y el
+    // final de uno con el comienzo del otro no arman una marca.
+    [`<ul><li><p>Primer punto</p></li><li><p>prueba · segundo punto</p></li></ul>${estadoHtml({ datos: { cuerpo: lista } })}`, { 'PRUEBA ·': 2 }],
+    [`<h3>Ciencia</h3><p>prueba · el párrafo de abajo</p>${estadoHtml({ datos: { cuerpo: bloques } })}`, { 'PRUEBA ·': 2 }],
+    [`<p>Un texto que termina en EJEMPLO</p><p>· y el párrafo de abajo</p>${estadoHtml({ datos: { cuerpo: dosParrafos } })}`, {}],
+  ]) probar(html, esperado)
+  // Un estado que no se puede leer como JSON queda como estaba: el trozo « ejemplo · de…» cuenta, como antes de VD-02.
+  probar(`<script id="estado" type="application/json">${jsonEnScript({ datos: { cuerpo: enMedioNegrita } }).slice(0, -1)}</script>`, E)
+  // Sin documentos, el estado queda igual carácter por carácter (con lo que escapa jsonEnScript, comillas, una barra,
+  // un carácter de control, un emoji y una clave numérica); con documentos, el resto sale como lo escribe el servidor.
+  assert.equal(typeof estadoComoLaPagina, 'function', 'tools/rutas-check.mjs no tiene estadoComoLaPagina en el tramo de la búsqueda (VD-02)')
+  const sinDocumentos = estadoHtml({
+    pagina: 'visitas',
+    datos: { titulo: 'A <b> prueba · de agua', numeros: [1, 2.5, -3, null, true, {}], separadores: `uno${cp(0x2028)}dos${cp(0x2029)}tres`, comillas: `Dijo "hola" y una ${BARRA} barra`, control: `${cp(1)}x`, emoji: '🧪', 10: 'diez' },
+  })
+  assert.equal(estadoComoLaPagina(`<p>x</p>${sinDocumentos}`), `<p>x</p>${sinDocumentos}`, 'sin documentos, el estado tiene que quedar igual carácter por carácter')
+  const leido = estadoComoLaPagina(estadoHtml({ datos: { titulo: 'A <b> prueba', cuerpo: enMedioNegrita } }))
+  assert.ok(!leido.includes('"type":"doc"') && leido.includes('"cuerpo":"Es un buen ejemplo · de divulgación."') && leido.includes(`A ${BARRA}u003cb> prueba`), leido)
+
+  // VD-03: « MuPa» exceptúa la marca, en minúsculas y en mayúsculas, solo cuando cierra el texto: seguido de nada, del
+  // corte, de una comilla de cierre (también la escapada del JSON) o de un espacio antes de cualquiera de ellos.
+  for (const [html, esperado] of [
+    ['<title>MUSEO A PRUEBA · MuPa</title>', {}],
+    ['<meta property="og:title" content="MUSEO A PRUEBA · MuPa">', {}],
+    ['<script type="application/ld+json">{"@type":"NewsArticle","name":"MUSEO A PRUEBA · MuPa"}</script>', {}],
+    ['<title>Prueba · MuPa</title><meta name="description" content="Prueba · MuPa">', {}],
+    ['<p>«Prueba · MuPa», “Ejemplo · MuPa” y ‘prueba · MuPa’</p>', {}],
+    ['<title>\n  Prueba · MuPa\n</title>', {}],
+    ['<p>Dijo "Prueba · MuPa" y se fue</p>', {}],
+    [estadoHtml({ datos: { titulo: 'PRUEBA · MuPa', resumen: 'Dijo "Prueba · MuPa" y se fue' } }), {}],
+    // Seguido de cualquier otra cosa no es el final del título: cuenta (hasta VD-03, las minúsculas no contaban).
+    ['<p>Ejemplo · MuPa abre los sábados</p>', E],
+    ['<p>prueba · MuPa en vacaciones</p>', P],
+    ['<p>PRUEBA · MuPa en vacaciones</p>', P],
+    ['<title>Ejemplo · MuPa abre los sábados · MuPa</title>', E],
+    ['<p>Ejemplo · MuPaleo</p>', E],
+  ]) probar(html, esperado)
+
+  // Lo de antes sigue igual: las 30 marcas «de manual» de la matriz de decisiones-19/verif (la última, con VD-03, ya
+  // no cuenta) y sus 6 textos reales a mitad de una frase.
+  for (const [html, esperado] of [
+    ['<title>prueba · borrar · MuPa</title>', P],
+    ['<h1 class="x">Ejemplo · charla de los viernes</h1>', E],
+    ['<h3 class="x"><a href="/novedades/x" class="y">prueba · borrar</a></h3>', P],
+    ['<p class="r">prueba · un resumen</p>', P],
+    ['<img alt="Ejemplo · foto de la fachada" src="/f.webp">', E],
+    ['<meta name="description" content="prueba · descripción">', P],
+    ['<a href="/x" title="prueba · un title">x</a>', P],
+    ["<a href='/x' aria-label='prueba · comillas simples'>x</a>", P],
+    ['<script type="application/ld+json">{"@type":"NewsArticle","headline":"prueba · titular"}</script>', P],
+    [estadoHtml({ datos: { titulo: 'prueba · en el estado' } }), P],
+    [estadoHtml({ cuerpo: documento(parrafo(trozo('prueba · cuerpo'))) }), P],
+    ['<p><strong class="font-bold">Prueba</strong> · partida por la negrita</p>', P],
+    ['<p>Pr<strong class="font-bold">ueba ·</strong> partida a mitad de la palabra</p>', P],
+    ['<p><a href="https://example.com">Ejemplo</a> · partida por un enlace</p>', E],
+    ['<p>Ejem<wbr>plo · con un wbr</p>', E],
+    ['<p>prueba<!-- --> · con un comentario de React</p>', P],
+    ['<p>prueba&nbsp;&middot; con entidades</p><p>Ejemplo&#160;&#xB7; hexa</p>', { 'EJEMPLO ·': 1, 'PRUEBA ·': 1 }],
+    ['<p>\n      prueba · con saltos y sangría</p>', P],
+    ['<p>&quot;prueba · entre comillas rectas&quot;</p>', P],
+    ['<p>«Prueba · entre angulares»</p>', P],
+    ['<p>“ejemplo · tipográficas”</p>', E],
+    ['<ul><li>prueba · un ítem</li></ul>', P],
+    ['<dl><dt>Lugar</dt><dd>prueba · un lugar</dd></dl>', P],
+    ['<figcaption>Ejemplo · un epígrafe</figcaption>', E],
+    ['<p>prueba ·</p>', P],
+    ['<p>pRuEbA · mayúsculas mezcladas</p>', P],
+    [`<p>prueba ${cp(0x387)} punto griego (NFC lo pasa a ·)</p>`, P],
+    ['<p>Hoy hacemos una PRUEBA · de sonido</p>', P],
+    ['<img alt="Foto EJEMPLO · de la sala" src="/f.webp">', E],
+    ['<title>PRUEBA · MuPa</title>', {}],
+    // Los 6 reales.
+    ['<title>Un buen ejemplo · de divulgación · MuPa</title>', {}],
+    ['<meta property="og:title" content="Una prueba · de sonido">', {}],
+    ['<img alt="Un ejemplo · de restauración en el taller" src="/f.webp">', {}],
+    ['<p>Mirá: ejemplo · de ficha técnica</p>', {}],
+    ['<p>Lo vimos. Ejemplo · de ficha técnica</p>', {}],
+    ['<p>Fue, por así decirlo, prueba · y error</p>', {}],
+  ]) probar(html, esperado)
 })
 
 // ---------- El «seis» del panel y del manual (VPI-02 de la verificación de la tanda 1, 16/11/2026)

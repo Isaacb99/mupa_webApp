@@ -5,7 +5,7 @@
 //   node tools/audioguia-guiones.mjs --guion <archivo.txt> --salida <carpeta> [--ad] [--dir <carpeta del manifiesto>]
 //
 // Un desvío a propósito de la especificación (12.1 ponía el corte de los guiones adentro de tools/audioguia-mp3.mjs):
-// esa herramienta todavía no existe (faltan los audios), y cuando exista importa cortarGuion de acá. Las transcripciones
+// el guion llegó antes que los audios, y esa herramienta (desde el 26/11/2026) importa cortarGuion de acá. Las transcripciones
 // van a tools/salida/audioguias/guiones/ y entran a audioguias/ recién con sus audios, después de la escucha (12.1):
 // la herramienta NUNCA escribe en audioguias/ (ni en DIR_AUDIOGUIAS, ni en la carpeta de --dir), porque una estación
 // con solo su .txt, sin sus MP3, deja de estar «sin grabar» y es un error para server/audioguia/pistas.js (la saltea
@@ -13,7 +13,7 @@
 //
 // Opciones:
 //   --guion <archivo>   el guion en texto (UTF-8, con o sin BOM, con CRLF o LF): de Google Docs, Archivo > Descargar >
-//                       Texto sin formato (.txt). Un .docx no: lo va a leer tools/audioguia-mp3.mjs. Obligatoria.
+//                       Texto sin formato (.txt). Un .docx no (tampoco en tools/audioguia-mp3.mjs). Obligatoria.
 //   --salida <carpeta>  dónde escribe (se crea si no está). Obligatoria; por ejemplo tools/salida/audioguias/guiones.
 //   --ad                el guion de la versión con audiodescripción: escribe NN-ad.txt e informe-ad.md (así las dos
 //                       versiones comparten la carpeta).

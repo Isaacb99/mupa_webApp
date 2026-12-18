@@ -59,17 +59,26 @@
 //   marca partida por el formato («EJEMPLO» en negrita y « · texto» afuera, un enlace, un <wbr>, un <br>, un
 //   comentario de React, un &nbsp;), y ninguna aparición se cuenta dos veces. Las etiquetas de formato no separan el
 //   texto; las demás (un párrafo, un título, un ítem) lo cortan: el final de un párrafo y el comienzo del siguiente
-//   no arman una marca. «EJEMPLO ·» y «PRUEBA ·» valen también en minúsculas («Ejemplo · …», «prueba · borrar»), pero
-//   solo al comienzo de un texto (un título, un párrafo, un atributo, un valor del JSON: antes, sin los espacios, nada,
-//   el corte entre dos textos, una comilla o un >; RT-02, 19/11/2026: hasta entonces contaban también a mitad de una
-//   frase, «Un buen ejemplo · de divulgación») y no delante de « MuPa» (el final del <title> de una página: «… a
-//   prueba · MuPa» no es una marca). Escritas tal cual, en mayúsculas, cuentan siempre, en cualquier lugar. Sigue sin
-//   ver: la marca sin el espacio («EJEMPLO·»), con otro signo («[-]», «•»), en la 404 (no se lee) o escrita con un
-//   escape de JSON. Un contenido real que tenga una marca («completá el campo [Rol]», «PRUEBA · Simulacro…») cuenta
-//   igual: hay que cambiarle el texto (o --relleno avisa|no, que apaga toda la guarda). El «×N» de cada marca son las
-//   VECES que aparece en el HTML de esa página (un título cuenta en el <title>, las etiquetas para compartir, el
-//   JSON-LD, lo que se ve y el estado), no cuántos contenidos la tienen. En modo aviso, las páginas con marcas no son
-//   comprobaciones (van juntas en el aviso): por eso el total cambia con el modo (486 y 495 con el museo máximo).
+//   no arman una marca. En el estado del SSR, los textos con formato (el JSON de TipTap, partido en un trozo en cada
+//   cambio de formato) se leen como en la página: cada documento, como su texto, con los trozos de un párrafo
+//   seguidos, el corte entre dos párrafos y un espacio en un salto de renglón (VD-02, 26/11/2026: hasta entonces «Es un
+//   **buen** ejemplo · de…» no contaba en lo que se ve y sí en el estado, donde « ejemplo · de…» empezaba un trozo).
+//   «EJEMPLO ·» y «PRUEBA ·» valen también en minúsculas («Ejemplo · …», «prueba · borrar»), pero solo al comienzo de
+//   un texto (un título, un párrafo, un atributo, un valor del JSON: antes, sin los espacios ni los invisibles de ancho
+//   cero, no hay nada, o está el corte entre dos textos, una comilla o un >, o un signo que abre: «(», «[», «¡», «¿»,
+//   una raya, un guion, una viñeta, «*», «#» o un emoji). RT-02, 19/11/2026: hasta entonces contaban también a mitad
+//   de una frase, «Un buen ejemplo · de divulgación»; y VD-01, 26/11/2026: entre el 19 y el 26/11, detrás de un signo
+//   que abre no contaban, «(prueba · no publicar)», «🧪 prueba · borrar». Escritas tal cual, en mayúsculas, cuentan
+//   en cualquier lugar, también a mitad de una frase. Las dos formas, salvo delante de « MuPa» cuando « MuPa» cierra
+//   el texto, que es como termina el <title> de una página («… a prueba · MuPa» y «MUSEO A PRUEBA · MuPa» no son
+//   marcas; «Ejemplo · MuPa abre los sábados», sí: VD-03, 26/11/2026; hasta entonces la excepción valía en cualquier
+//   lugar y solo en minúsculas). Sigue sin ver: la marca sin el espacio («EJEMPLO·»), con otro signo («[-]», «•»), en
+//   la 404 (no se lee) o escrita con un escape de JSON. Un contenido real que tenga una marca («completá el campo
+//   [Rol]», «PRUEBA · Simulacro…») cuenta igual: hay que cambiarle el texto (o --relleno avisa|no, que apaga toda la
+//   guarda). El «×N» de cada marca son las VECES que aparece en el HTML de esa página (un título cuenta en el <title>,
+//   las etiquetas para compartir, el JSON-LD, lo que se ve y el estado), no cuántos contenidos la tienen. En modo
+//   aviso, las páginas con marcas no son comprobaciones (van juntas en el aviso): por eso el total cambia con el modo
+//   (486 y 495 con el museo máximo).
 // - lo que esa comprobación NO ve (VH-01): el relleno que es texto corrido, sin marca (los bloques copiados del tablero
 //   en Divulgación, Educación y Circuitos, las fotos). «ok» en esa sección quiere decir «sin las marcas», no «sin
 //   relleno». Por eso la herramienta lee src/content.js de ESTA copia del repo (como lee server/rutas-publicas.js),
@@ -239,17 +248,23 @@ function rutaDeLaTabla(ruta) {
 // La lista tiene su guarda en npm test (server/pruebas/herramientas.test.js, VH-06, 16/11/2026): un hueco entre
 // corchetes de src/content.js que no esté acá, o una constante de ejemplo (server/museo.js, la semilla) que deje de
 // empezar con una de estas marcas, la hace fallar. Esa prueba lee este renglón como texto: la lista va en un renglón.
-// Y otra (RT-02, 19/11/2026) corre la búsqueda: toma el código de acá a «const textoDeMarcas» y lo ejecuta suelto, así
-// que ese tramo no puede usar nada que se declare afuera de él.
+// Y otra (RT-02, 19/11/2026; con VD-01 a VD-03 desde el 26/11/2026) corre la búsqueda: toma el código de acá a
+// «const textoDeMarcas» y lo ejecuta suelto, así que ese tramo no puede usar nada que se declare afuera de él.
 const MARCAS_DE_RELLENO = ['[—]', '[Nombre del integrante]', '[Rol]', '[Título pendiente]', 'EJEMPLO ·', 'PRUEBA ·']
-// Las dos que son el comienzo de un texto cargado valen también en minúsculas («Ejemplo · …», «prueba · borrar»: VH-04),
-// pero solo al COMIENZO de un texto (RT-02, 19/11/2026): lo que va antes, sin los espacios, es nada, el corte entre dos
-// textos, una comilla o un > (ABRE_UN_TEXTO, más abajo). Así no marcan contenido real que las tiene a mitad de una
-// frase («Un buen ejemplo · de divulgación», «A prueba · de agua», «Por ejemplo · los cinodontes…»: hasta ese día
-// contaban, y en el corte eran una falla por página) ni pegadas a otra palabra («contraprueba ·»). Y no delante de
-// « MuPa», que es como termina el <title> de toda página interna («Ejemplo · MuPa» no cuenta en ningún lado: es el
-// precio de esa excepción). Escritas tal cual, en mayúsculas, cuentan siempre, como antes, también a mitad de una frase
-// y delante de « MuPa» (un título en mayúsculas que termina en «PRUEBA» deja «PRUEBA · MuPa» en su <title> y cuenta).
+// Las dos que son el comienzo de un texto cargado valen también en minúsculas («Ejemplo · …», «prueba · borrar»:
+// VH-04), pero solo al COMIENZO de un texto (RT-02, 19/11/2026): lo que va antes, sin los espacios ni los invisibles de
+// ancho cero, es nada, el corte entre dos textos, una comilla o un > (ABRE_UN_TEXTO, más abajo), o termina en un signo
+// que abre o en un emoji (ABRE_CON_UN_SIGNO: «(prueba · no publicar)», «¡Prueba · borrar!», «🧪 prueba · borrar
+// después»; VD-01, 26/11/2026: con RT-02 habían dejado de contar). Así no marcan contenido real que las tiene a mitad
+// de una frase («Un buen ejemplo · de divulgación», «A prueba · de agua», «Por ejemplo · los cinodontes…»: hasta el
+// 19/11 contaban, y en el corte eran una falla por página) ni pegadas a otra palabra («contraprueba ·»); detrás de un
+// punto, como en una frase («Lo vimos. Ejemplo · …», «1. prueba ·»), tampoco. Escritas tal cual, en mayúsculas, cuentan
+// en cualquier lugar, como antes, también a mitad de una frase. Las dos formas, salvo delante de « MuPa» cuando « MuPa»
+// CIERRA el texto (SIGUE_MUPA): así termina el <title> de toda página interna, «<Título> · MuPa» (server/seo.js), y con
+// él el og:title y el nombre del JSON-LD. VD-03, 26/11/2026: hasta ese día la excepción valía en cualquier lugar y solo
+// para las minúsculas, así que «Ejemplo · MuPa abre los sábados» (una marca de verdad) no contaba en ningún lado, y el
+// <title> de un título real en mayúsculas que termina en «PRUEBA», «MUSEO A PRUEBA · MuPa», contaba (en el corte, una
+// falla).
 const SIN_DISTINGUIR_MAYUSCULAS = new Set(['EJEMPLO ·', 'PRUEBA ·'])
 
 // Una etiqueta (con sus atributos entre comillas, que pueden traer un «>»), un comentario o el <!doctype>.
@@ -295,43 +310,119 @@ function textosDeLaPagina(html) {
   return [texto.join(''), marcado.join(CORTE)].map((t) => resolverEntidades(t).replace(/\s+/g, ' '))
 }
 
-const SIGUE_MUPA = /^ MuPa(?![\p{L}\p{N}])/u
-// Lo que puede ir justo antes (sin contar los espacios) de una marca en minúsculas para que cuente: el corte entre dos
-// textos (CORTE: un título, un párrafo, una etiqueta), una comilla recta (la de un atributo, o la de un valor del
-// JSON-LD y del estado), una tipográfica de apertura (“ o ‘), una angular de apertura o un >. Nada antes (el comienzo
-// del texto) también vale.
+// Lo que sigue a «EJEMPLO ·» o «prueba ·» cuando « MuPa» CIERRA el texto (VD-03, 26/11/2026): « MuPa» y después
+// nada, el corte entre dos textos (CORTE, U+0001), una comilla de cierre (recta, ” o ’, o una angular, », y la recta
+// escapada de un valor del JSON, \", la del estado cuando el texto la trae) o un espacio antes de cualquiera de ellos.
+// Así termina el <title> «<Título> · MuPa» (server/seo.js), el og:title (content="… · MuPa") y el nombre del JSON-LD.
+// Seguido de cualquier otra cosa («Ejemplo · MuPa abre los sábados», «prueba · MuPa en vacaciones», «MuPaleo») no es
+// el final del título y la marca cuenta. Se mira en los 8 caracteres que siguen a la marca.
+const SIGUE_MUPA = /^ MuPa ?(?:$|[\u0001"'\u201D\u2019\u00BB]|\\")/u
+// Lo que puede ir justo antes (sin contar los espacios ni los invisibles: NO_SE_VE) de una marca en minúsculas para que
+// cuente: el corte entre dos textos (CORTE: un título, un párrafo, una etiqueta), una comilla recta (la de un
+// atributo, o la de un valor del JSON-LD y del estado), una tipográfica de apertura (“ o ‘), una angular de apertura
+// o un >. Nada antes (el comienzo del texto) también vale. O un signo que abre (ABRE_CON_UN_SIGNO).
 const ABRE_UN_TEXTO = new Set([CORTE, '"', "'", '«', '“', '‘', '>'])
+// Los signos que abren un texto (VD-01, 26/11/2026): paréntesis, corchete, ¡, ¿, la raya (U+2014), la semirraya
+// (U+2013), el guion, la viñeta (U+2022), el asterisco, el numeral o un emoji (\p{Extended_Pictographic}, con o sin el
+// selector de variación U+FE0F después). Se prueba contra lo que termina en el último carácter que se ve (un emoji con
+// su selector ocupa hasta 3 unidades de UTF-16: alcanza con mirar 4).
+const ABRE_CON_UN_SIGNO = /(?:[(\[¡¿\u2014\u2013\u2022*#-]|\p{Extended_Pictographic}\uFE0F?)$/u
+// Lo que no cuenta al mirar qué va antes de una marca en minúsculas (VD-01, 26/11/2026): el espacio (ya juntados en
+// uno) y los invisibles de ancho cero, U+200B a U+200D, U+2060 y U+FEFF (este último ya es un espacio para \s). Van con
+// su código: un invisible escrito tal cual en el código no se ve.
+const NO_SE_VE = /[ \u200B-\u200D\u2060\uFEFF]/u
 const BUSCADORES = new Map(
   [...SIN_DISTINGUIR_MAYUSCULAS].map((marca) => [marca, new RegExp(marca.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi')]),
 )
+
+/** ¿La marca que empieza en «desde» está al comienzo de un texto? (RT-02 y VD-01: ver SIN_DISTINGUIR_MAYUSCULAS). */
+function alComienzo(texto, desde) {
+  let i = desde - 1
+  while (i >= 0 && NO_SE_VE.test(texto[i])) i--
+  if (i < 0 || ABRE_UN_TEXTO.has(texto[i])) return true
+  return ABRE_CON_UN_SIGNO.test(texto.slice(Math.max(0, i - 3), i + 1))
+}
+
 /**
- * Cuántas veces está una marca en un texto. Escrita tal cual, siempre; «Ejemplo ·» o «prueba ·» en minúsculas, solo al
- * comienzo de un texto y no delante de « MuPa» (RT-02, 19/11/2026: ver SIN_DISTINGUIR_MAYUSCULAS).
+ * Cuántas veces está una marca en un texto. Escrita tal cual, en cualquier lugar; «Ejemplo ·» o «prueba ·» en
+ * minúsculas, solo al comienzo de un texto (RT-02, 19/11/2026, y VD-01, 26/11/2026); las dos, salvo delante de
+ * « MuPa» cuando « MuPa» cierra el texto (VD-03, 26/11/2026). Ver SIN_DISTINGUIR_MAYUSCULAS.
  */
 function vecesEn(texto, marca) {
   const buscador = BUSCADORES.get(marca)
   if (!buscador) return texto.split(marca).length - 1
   let veces = 0
   for (const m of texto.matchAll(buscador)) {
-    if (m[0] === marca) {
-      veces++
-      continue
-    }
-    let i = m.index - 1
-    while (i >= 0 && texto[i] === ' ') i--
-    const alComienzo = i < 0 || ABRE_UN_TEXTO.has(texto[i])
     const fin = m.index + m[0].length
-    if (alComienzo && !SIGUE_MUPA.test(texto.slice(fin, fin + 6))) veces++
+    if (SIGUE_MUPA.test(texto.slice(fin, fin + 8))) continue
+    if (m[0] === marca || alComienzo(texto, m.index)) veces++
   }
   return veces
 }
 
+// Los textos con formato en el estado del SSR (VD-02, 26/11/2026). En el <script id="estado"> (server/ssr.js), un
+// texto con formato (el cuerpo de una novedad, la descripción de una sala o de una muestra, «Accesibilidad») va como
+// el JSON de TipTap (compartido/esquemas/textoRico.js: documento > párrafo, subtítulo o lista > elemento > párrafo >
+// texto o salto), partido en un nodo de texto en cada cambio de formato. En la página, «Es un <strong>buen</strong>
+// ejemplo · de…» se lee seguido y la marca está a mitad de una frase; en el estado, « ejemplo · de…» es un texto
+// aparte, empieza con una comilla y contaba como el comienzo de un texto (en el corte, esa ficha fallaba). Por eso,
+// antes de buscar, cada documento del estado se reemplaza por su texto, leído como la página: los textos de un párrafo
+// o un subtítulo, seguidos y sin nada entre ellos; entre dos bloques (y entre los elementos de una lista y sus
+// párrafos), el corte; y un salto de renglón (hardBreak), un espacio, como el <br> en textosDeLaPagina. Si el estado no
+// se puede leer como JSON, queda como estaba.
+const EN_UN_RENGLON = new Set(['paragraph', 'heading'])
+/** El texto de un nodo de TipTap, leído como la página. */
+function textoDeNodo(nodo) {
+  if (!nodo || typeof nodo !== 'object') return ''
+  if (nodo.type === 'text') return typeof nodo.text === 'string' ? nodo.text : ''
+  if (nodo.type === 'hardBreak') return ' '
+  return (Array.isArray(nodo.content) ? nodo.content : []).map(textoDeNodo).join(EN_UN_RENGLON.has(nodo.type) ? '' : CORTE)
+}
+/**
+ * El valor con cada documento de TipTap (un objeto con type "doc" y content) cambiado por su texto; cuenta.documentos
+ * suma uno por cada documento.
+ */
+function sinDocumentos(valor, cuenta) {
+  if (Array.isArray(valor)) return valor.map((v) => sinDocumentos(v, cuenta))
+  if (!valor || typeof valor !== 'object') return valor
+  if (valor.type === 'doc' && Array.isArray(valor.content)) {
+    cuenta.documentos++
+    return textoDeNodo(valor)
+  }
+  return Object.fromEntries(Object.entries(valor).map(([clave, v]) => [clave, sinDocumentos(v, cuenta)]))
+}
+const ESTADO = /(<script id="estado" type="application\/json">)([\s\S]*?)(<\/script>)/
+/**
+ * El HTML con el estado del SSR leído como la página (VD-02): el mismo JSON, con los documentos de TipTap cambiados
+ * por su texto y escrito como lo escribe el servidor (jsonEnScript de server/seo.js: «<», U+2028 y U+2029 como
+ * escapes); el corte, que JSON.stringify escribe como el escape \u0001, va tal cual (salvo que el escape sea el de una
+ * barra invertida escrita en el texto; un U+0001 de otro texto del estado, que el servidor no deja guardar, también
+ * pasaría a ser un corte). Sin documentos, o si no se puede leer, el estado queda como estaba, carácter por carácter.
+ */
+function estadoComoLaPagina(html) {
+  return html.replace(ESTADO, (todo, abre, json, cierra) => {
+    let valor
+    try {
+      valor = JSON.parse(json)
+    } catch {
+      return todo
+    }
+    const cuenta = { documentos: 0 }
+    const sinDocs = sinDocumentos(valor, cuenta)
+    if (!cuenta.documentos) return todo
+    const plano = JSON.stringify(sinDocs)
+      .replace(/[<\u2028\u2029]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`)
+      .replace(/(?<=(?:^|[^\\])(?:\\\\)*)\\u0001/g, CORTE)
+    return abre + plano + cierra
+  })
+}
+
 /**
  * Las marcas de relleno que trae un HTML, cada una con cuántas veces aparece (veces en el HTML, no contenidos):
- * [[marca, veces], …].
+ * [[marca, veces], …]. Los textos con formato del estado, leídos como la página (VD-02: estadoComoLaPagina).
  */
 function marcasDeRelleno(html) {
-  const textos = textosDeLaPagina(html.normalize('NFC'))
+  const textos = textosDeLaPagina(estadoComoLaPagina(html.normalize('NFC')))
   return MARCAS_DE_RELLENO.map((marca) => [marca, textos.reduce((n, texto) => n + vecesEn(texto, marca), 0)]).filter(([, veces]) => veces)
 }
 const textoDeMarcas = (marcas) => marcas.map(([marca, veces]) => `«${marca}» ×${veces}`).join(', ')

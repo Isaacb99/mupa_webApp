@@ -1,0 +1,52 @@
+# Blueprint del SITIO DE PRUEBA para la diseñadora (18/12/2026), en el PLAN GRATIS de Render y en la cuenta del
+# desarrollador. NO es el del museo: ese es render.yaml, que no se toca. Al crear el Blueprint (New → Blueprint), en
+# "Blueprint Path" va render.prueba.yaml; con la ruta por defecto Render tomaría render.yaml y crearía los servicios
+# pagos del museo.
+#
+# Diferencias con render.yaml:
+# - El nombre: el subdominio de onrender.com sale de él, así que es al azar y NUNCA mupa-web (el que esperan
+#   docs/operacion.md y el museo).
+# - El plan gratis: el servicio se duerme a los 15 minutos sin visitas y tarda cerca de un minuto en despertar.
+#   No tiene preDeployCommand (solo planes pagos): las migraciones corren al arrancar, y si una falla el servicio
+#   no arranca y sigue el deploy anterior. Tampoco tiene Shell: crear-admin se corre desde la PC contra la URL
+#   externa de la base, con DB_SSL=1, abriéndola un rato a la IP de la PC (Access Control) y cerrándola después.
+# - La base gratis vence a los 30 días de creada; después hay 14 de gracia y Render la borra con sus datos. No tiene
+#   copias. Solo una base gratis por workspace. Si las pruebas siguen, se crea otra y se cargan los datos de prueba
+#   de nuevo, o se pasa la base al plan pago (USD 6 por mes).
+# - Cada push a master despliega solo (autoDeployTrigger: commit).
+# - CANONICO fijo en 0 y el correo contra un servidor que no existe (smtp.invalid): el formulario guarda los mensajes
+#   en el panel y ningún mail sale (el plan gratis además bloquea la salida a 465 y 587).
+# - Sin UserWay, IndexNow ni audioguía.
+services:
+  - type: web
+    name: vista-p2yk2v3pau              # queda https://vista-p2yk2v3pau.onrender.com (si está tomado, Render le suma algo)
+    runtime: node                       # la versión sale de .node-version (24)
+    region: virginia                    # la del museo
+    plan: free                          # 0,1 CPU y 512 MB; se duerme a los 15 minutos sin visitas
+    branch: master
+    autoDeployTrigger: commit           # cada push a master despliega solo
+    buildCommand: npm ci --include=dev && npm run build   # con NODE_ENV=production, npm ci saltearía Vite
+    startCommand: npm run migrar && npm start             # sin preDeployCommand en el plan gratis
+    healthCheckPath: /salud
+    maxShutdownDelaySeconds: 30
+    envVars:
+      - { key: NODE_ENV, value: production }
+      - { key: DATABASE_URL, fromDatabase: { name: vista-p2yk2v3pau-db, property: connectionString } }   # red interna
+      # Como el museo: con este valor el host de onrender.com sale con noindex y sin GA4 (server/hosts.js). NUNCA el
+      # host de onrender.com acá: indexaría y mediría en el GA4 del museo.
+      - { key: URL_PUBLICA, value: "https://mupa.ar/" }
+      - { key: CANONICO, value: "0" }                     # fijo: con 1, todo el sitio de prueba redirigiría a mupa.ar
+      - { key: ESPACIO_BASE_MB, value: "1024" }           # la base gratis tiene 1 GB fijo
+      - { key: CORREO_MODO, value: smtp }                 # en producción no arranca con otro (server/config.js)
+      - { key: SMTP_HOST, value: smtp.invalid }           # .invalid no existe: el formulario guarda y el envío falla
+      - { key: SMTP_PUERTO, value: "465" }
+      - { key: SMTP_USUARIO, value: web@example.com }
+      - { key: SMTP_CLAVE, value: x }                     # de mentira: no hay casilla
+      - { key: TRUST_PROXY, value: "0" }                  # para un sitio de prueba alcanza; el log avisa trust_proxy_cero
+      # Sin USERWAY_ID, INDEXNOW_CLAVE ni AUDIOGUIA_CLAVE. Nunca SIN_BASE (en Render no arranca).
+databases:
+  - name: vista-p2yk2v3pau-db
+    region: virginia                    # la misma que el servicio web
+    plan: free                          # 1 GB fijo, sin copias; vence a los 30 días (más 14 de gracia)
+    postgresMajorVersion: "17"          # la misma que en desarrollo
+    ipAllowList: []                     # cerrada; se abre a mano a la IP de la PC solo para correr crear-admin

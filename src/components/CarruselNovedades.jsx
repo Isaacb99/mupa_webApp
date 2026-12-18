@@ -56,8 +56,9 @@ import { CONTENEDOR_TABLERO, ENLACE_FLECHA, TITULO_SECCION } from './tablero.js'
 // - Lenis (el scroll suave de la página, useScrollSuave) no toma los gestos horizontales sobre la fila
 //   (data-lenis-prevent-horizontal): esos van nativos a la fila; los verticales siguen moviendo la página.
 // - Foco: contorno blanco (el tablero no lo dibuja). La fila tiene 8 px de margen por dentro a la izquierda, arriba y
-//   abajo (y los mismos afuera, en negativo) para que el contorno del foco no quede cortado en sus bordes (y, debajo de
-//   lg, con el foco del teclado en un título, también a la derecha: RF-01).
+//   abajo (a la izquierda y abajo, devueltos afuera con un margen negativo; los de arriba son parte del aire entre el
+//   encabezado y la fila) para que el contorno del foco no quede cortado en sus bordes (y, debajo de lg, con el foco
+//   del teclado en un título, también a la derecha: RF-01).
 // - Al imprimir, las tarjetas van todas (en renglones) y sin los botones.
 // La lógica de la fila (el estado, el foco con Tab, la región viva, Anterior y Siguiente) está en
 // src/hooks/useCarrusel.js, que desde el 10/11/2026 comparte con los documentales de El Museo
