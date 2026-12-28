@@ -7,15 +7,17 @@
 # - El nombre: el subdominio de onrender.com sale de él, así que es al azar y NUNCA mupa-web (el que esperan
 #   docs/operacion.md y el museo).
 # - El plan gratis: el servicio se duerme a los 15 minutos sin visitas y tarda cerca de un minuto en despertar.
-#   No tiene preDeployCommand (solo planes pagos): las migraciones corren al arrancar, y si una falla el servicio
-#   no arranca y sigue el deploy anterior. Tampoco tiene Shell: crear-admin se corre desde la PC contra la URL
-#   externa de la base, con DB_SSL=1, abriéndola un rato a la IP de la PC (Access Control) y cerrándola después.
+#   No tiene preDeployCommand (solo planes pagos): las migraciones corren en cada arranque, también al despertar.
+#   Si una falla en un deploy, sigue el anterior; pero con la base caída o vencida el sitio no levanta. Tampoco tiene
+#   Shell: el admin se crea desde la PC con node server/scripts/admin.js (sin npm run, que lee el .env y la crearía en
+#   mupa_dev), contra la URL externa de la base con DB_SSL=1, abriéndola un rato a la IP de la PC y cerrándola después.
 # - La base gratis vence a los 30 días de creada; después hay 14 de gracia y Render la borra con sus datos. No tiene
 #   copias. Solo una base gratis por workspace. Si las pruebas siguen, se crea otra y se cargan los datos de prueba
 #   de nuevo, o se pasa la base al plan pago (USD 6 por mes).
 # - Cada push a master despliega solo (autoDeployTrigger: commit).
-# - CANONICO fijo en 0 y el correo contra un servidor que no existe (smtp.invalid): el formulario guarda los mensajes
-#   en el panel y ningún mail sale (el plan gratis además bloquea la salida a 465 y 587).
+# - CANONICO fijo en 0 y el correo contra un servidor que no existe (smtp.invalid): ningún mail sale (el plan gratis
+#   además bloquea la salida a 465 y 587). El formulario aparece recién con un correo de destino en Datos del museo, y
+#   entonces guarda los mensajes en el panel; el Inicio del panel avisa siempre que el correo no anda (a propósito).
 # - Sin UserWay, IndexNow ni audioguía.
 services:
   - type: web

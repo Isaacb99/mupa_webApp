@@ -3,9 +3,9 @@ import { BAJADA_HERO_PAGINA, BAJADA_HERO_PAGINA_JUSTA, TITULO_HERO_PAGINA } from
 // El hero de las páginas internas del tablero "Web" de la diseñadora (Figma: el de Visitas, nodo 2846:998, 03/11/2026;
 // decisión V7 del desarrollador). Lo usan Visitas y, desde el 06/11/2026, Divulgación (con bajada), Educación (sin
 // bajada), Circuitos (con la bajada en dos renglones) y El Museo (sin bajada), que en el tablero tienen el mismo (cada
-// una con su foto y su título), y, desde el 04/11/2026 (decisión R1), Exposiciones, Novedades y Contacto, que el
-// tablero no dibuja, con fotos nuestras de la selección (content.js, fotoDeHero; las fichas y la 404 van sin hero:
-// tablero.js, TITULO_SIN_FOTO). Medidas a 1440:
+// una con su foto y su título), desde el 22/12/2026 Recorrer San Juan (Figma 3768:688, con la bajada), y, desde el
+// 04/11/2026 (decisión R1), Exposiciones, Novedades y Contacto, que el tablero no dibuja, con fotos nuestras de la
+// selección (content.js, fotoDeHero; las fichas y la 404 van sin hero: tablero.js, TITULO_SIN_FOTO). Medidas a 1440:
 // - 480 de alto, sin esquinas redondeadas, con la foto a sangre: cubre el hero (object-cover; cada página da su foto ya
 //   recortada con el encuadre del tablero, en src/content.js, y su punto de interés, imagen.posicion: ver más abajo,
 //   "más allá de 1440"). Encima, el degradé del tablero: #0e100d al 75 % arriba que llega a 0 a los 527,5 px, el
@@ -29,7 +29,7 @@ import { BAJADA_HERO_PAGINA, BAJADA_HERO_PAGINA_JUSTA, TITULO_HERO_PAGINA } from
 //   Hasta 1440 y con el hero más alto que la foto (la letra agrandada) no hay recorte vertical: solo cuenta la x.
 //   Sin posicion, centrada. Va en style (la CSP pública deja estilos en línea, como Foto.jsx).
 // - Debajo de lg, el hero del cuadro de celular (el de El Museo, Figma "Web Mobile" 3123:19643, 10/11/2026; lo reciben
-//   las ocho páginas, también las que todavía no tienen su versión de celular):
+//   las nueve páginas, también las que todavía no tienen su versión de celular):
 //   - 350 de alto como mínimo, contando la barra de hoy y el header (que van encima, absolute). La caja es una columna
 //     flex y desde lg vuelve a ser un bloque. Debajo de 32rem (512 px: los teléfonos, donde el h1 mide 28/32) el texto
 //     va apoyado ABAJO, a 64 del borde, como en el cuadro; desde 32rem va ARRIBA, donde estaba antes del celular: de
@@ -40,9 +40,9 @@ import { BAJADA_HERO_PAGINA, BAJADA_HERO_PAGINA_JUSTA, TITULO_HERO_PAGINA } from
 //     crece el hero. El bloque del texto lleva el ancho entero escrito: en una columna flex, centrado con márgenes
 //     automáticos, se encogería al ancho del texto.
 //   - A los costados, 24 (el cuadro tiene 32: con el texto centrado se ve igual y los títulos cortan mejor).
-//   - El h1, 28/32 debajo de 32rem, y la bajada, 16/24 (la de la Home de celular: el cuadro de El Museo no tiene; la de
-//     Divulgación, además, en una columna de 320, como la de la Home, así va siempre en dos renglones: VREN-01). Debajo
-//     de lg, el h1 con los respaldos de la fuente medidos para los títulos de estas páginas (tablero.js).
+//   - El h1, 28/32 debajo de 32rem, sin la bajada (los cuadros de celular de Divulgación, Circuitos y Recorrer San Juan
+//     dejan el título solo, 22/12/2026: va con display none, en BAJADA_HERO_PAGINA de tablero.js; desde 32rem se ve).
+//     Debajo de lg, el h1 con los respaldos de la fuente medidos para los títulos de estas páginas (tablero.js).
 //   - El degradé llega a 0 a los 500 px (el 142,86 % de los 350), como en el cuadro; desde lg, el de escritorio.
 //   - La foto es la misma (3:1; a 402 se ve su 38 % central), pero con el título abajo cambia qué parte queda detrás
 //     del texto: la que lo necesita trae su posición de celular (imagen.posicionMovil), que va como una variable en
@@ -53,18 +53,17 @@ import { BAJADA_HERO_PAGINA, BAJADA_HERO_PAGINA_JUSTA, TITULO_HERO_PAGINA } from
 //   isotipos blancos del header (que sobre una foto no se invierten: Logo.jsx); la capa del degradé lleva
 //   forced-color-adjust: none, como en la Home (A11Y-05).
 // - La bajada (opcional, prop bajada; desde Divulgación, 06/11/2026, DV4: Figma 2857:5440): en el tablero la llevan
-//   Divulgación y Circuitos. Con bajada, a 1440, el texto arranca a 168 en vez de 208 (lg:pt-[10.5rem]), la caja del h1
-//   mide 932 (58,25rem, x 254) en vez de 840 («divulgación científica» mide 870,7 px a 64 con nuestra fuente: en 840 iba
-//   en tres renglones) y la bajada va 16 debajo del h1, en su caja de 840 (BAJADA_HERO_PAGINA de tablero.js: la de la
-//   Home, con su halo). 168 + 144 + 16 + 56 + 64 (pb-16) = 448, dentro de los 480. Entre 1024 y 1030 px el contenido
-//   mide 864 y el h1 va en tres renglones de palabras enteras («Investigación y / divulgación / científica»): se acepta
-//   (DV4) y el hero crece (mide 480 como mínimo). El degradé es el común (el tablero de Divulgación lo lleva a 0 a los
-//   344 px: desvío a confirmar con la diseñadora). Circuitos (Figma 2860:5939) lleva la bajada en dos renglones de
-//   32/40 (prop bajadaJusta: BAJADA_HERO_PAGINA_JUSTA, la misma a todo el ancho también debajo de 32rem y con 1,25 de
-//   interlineado desde lg): 168 + 144 + 16 + 80 + 64 = 472,
-//   dentro de los 480; su h1 («Circuitos / paleontológicos») va en dos renglones de 1024 a 1440. Sin bajadaJusta, el
-//   HTML de Divulgación es el mismo de antes.
-//   Las clases van en constantes estáticas (nada pegado a una interpolación).
+//   Divulgación, Circuitos y Recorrer San Juan. Con bajada, a 1440, el texto arranca a 168 en vez de 208
+//   (lg:pt-[10.5rem]), la caja del h1 mide 932 (58,25rem, x 254) en vez de 840 («divulgación científica» mide 870,7 px a
+//   64 con nuestra fuente: en 840 iba en tres renglones) y la bajada va 16 debajo del h1, en su caja de 840
+//   (BAJADA_HERO_PAGINA de tablero.js: la de la Home, con su halo). 168 + 144 + 16 + 56 + 64 (pb-16) = 448, dentro de los
+//   480. Entre 1024 y 1030 px el contenido mide 864 y el h1 va en tres renglones de palabras enteras («Investigación y /
+//   divulgación / científica»): se acepta (DV4) y el hero crece (mide 480 como mínimo). El degradé es el común (el
+//   tablero de Divulgación lo lleva a 0 a los 344 px: desvío a confirmar con la diseñadora). Circuitos (Figma 2860:5939)
+//   lleva la bajada en dos renglones de 32/40 (prop bajadaJusta: BAJADA_HERO_PAGINA_JUSTA, la misma con 1,25 de
+//   interlineado desde lg): 168 + 144 + 16 + 80 + 64 = 472, dentro de los 480; su h1 («Circuitos / paleontológicos») va
+//   en dos renglones de 1024 a 1440. Recorrer San Juan (3768:687) también la lleva en 32/40, en un renglón. Las clases
+//   van en constantes estáticas (nada pegado a una interpolación).
 
 /**
  * La caja: debajo de lg, 350 como mínimo, con el texto abajo debajo de 32rem (el cuadro de celular) y arriba desde
@@ -102,7 +101,7 @@ function estiloDeLaFoto({ posicion, posicionMovil }) {
  * @param {{ id: string, titulo: string, bajada?: string | null, bajadaJusta?: boolean, imagen: { src: string, srcSet: string,
  *   sizes: string, ancho: number, alto: number, alt: string, posicion?: string, posicionMovil?: string } }} props
  *   id: el del h1 (lo nombra la sección con aria-labelledby); bajada: el texto debajo del h1 (opcional); bajadaJusta: la
- *   bajada con el interlineado de 1,25 desde lg (Circuitos, dos renglones; sin ella, 1,75: Divulgación);
+ *   bajada con el interlineado de 1,25 desde lg (Circuitos y Recorrer San Juan; sin ella, 1,75: Divulgación);
  *   imagen.posicion: el punto de interés de la foto como object-position ("50% 80%"; sin él, centrada);
  *   imagen.posicionMovil: el object-position debajo de 32rem, donde el título va abajo (sin él, el mismo)
  */

@@ -107,6 +107,10 @@ import heroCircuitos2880 from './assets/hero-circuitos-2880.webp'
 import bloqueCiencia600 from './assets/bloque-ciencia-600.webp'
 import bloqueCiencia880 from './assets/bloque-ciencia-880.webp'
 import bloqueDivulgacion600 from './assets/bloque-divulgacion-600.webp'
+import heroRecorrer960 from './assets/hero-recorrer-san-juan-960.webp'
+import heroRecorrer1440 from './assets/hero-recorrer-san-juan-1440.webp'
+import heroRecorrer1920 from './assets/hero-recorrer-san-juan-1920.webp'
+import heroRecorrer2880 from './assets/hero-recorrer-san-juan-2880.webp'
 import heroElMuseo960 from './assets/hero-el-museo-960.webp'
 import heroElMuseo1440 from './assets/hero-el-museo-1440.webp'
 import heroElMuseo1920 from './assets/hero-el-museo-1920.webp'
@@ -200,7 +204,9 @@ export const ui = {
 // - menu: las del header, en el orden del tablero. El tercer ítem dice "Divulgación" (el tablero dice "Producción" en
 //   cuatro páginas y "Divulgación" en dos: a confirmar con la diseñadora). Sin el selector de idioma "Es (Arg)" del
 //   tablero (fuera del alcance: un control que no hace nada no puede quedar).
-// - otras: las páginas que existen y el tablero no pone en el menú; van en el pie y en la 404.
+// - otras: las páginas que existen y van en el pie y en la 404, no en el menú: las que el tablero no dibuja y, desde el
+//   22/12/2026, Recorrer San Juan (RE4: su cuadro la pone en el menú en lugar de Circuitos, pero los demás no; el
+//   desarrollador la dejó solo en el pie, por ahora). Va primera, así queda al lado de Circuitos.
 // - entradas: el botón naranja del header (la compra externa que carga el panel, solo si está activa). Texto fijo y
 //   corto (el tablero dice "Tikets": errata). comprar: el texto de "Comprar entradas" de BotonCompra.jsx si el museo
 //   no cargó uno; desde la Visitas del tablero (03/11/2026, V1) ninguna página dibuja ese botón (queda sin usar, sin
@@ -217,6 +223,7 @@ export const navegacion = {
     { pagina: 'circuitos', ruta: '/circuitos', texto: 'Circuitos' },
   ],
   otras: [
+    { pagina: 'recorrer-san-juan', ruta: '/recorrer-san-juan', texto: 'Recorrer San Juan' },
     { pagina: 'exposiciones', ruta: '/exposiciones', texto: 'Exposiciones' },
     { pagina: 'novedades', ruta: '/novedades', texto: 'Novedades' },
     { pagina: 'contacto', ruta: '/contacto', texto: 'Contacto' },
@@ -483,15 +490,17 @@ export const home = {
   },
   // La franja de accesos debajo del título (decisión D11): "Planificá tu visita" lleva a Visitas; "Tickets", a la compra
   // externa que carga el panel (sin la compra activa no se dibuja; su texto es el del botón del header,
-  // navegacion.entradas); "Recursos educativos" va a la sección "Recursos educativos" de Educación
-  // (/educacion#educacion-recursos: HeroHome.jsx arma la dirección con la ruta del menú y educacion.recursos.id; desde
-  // el 16/11/2026, T6 de la tanda 1: antes llevaba al principio de la página), y se dibuja porque la página existe
-  // (desde el 06/11/2026). La "Tienda virtual" del tablero no va (fuera del alcance: "a futuro" en la nota de la
+  // navegacion.entradas). La "Tienda virtual" del tablero no va (fuera del alcance: "a futuro" en la nota de la
   // diseñadora).
+  // "recursos" queda SIN USO desde el 21/12/2026 (no se borra, como C1, V2 y R7): "Recursos educativos" iba a la sección
+  // "Recursos educativos" de Educación (/educacion#educacion-recursos, desde el 16/11/2026: T6 de la tanda 1), que la
+  // versión nueva de Educación de Figma (3722:3542) ya no tiene, y el desarrollador decidió ese día, en el chat, sacarla
+  // de la franja en todos los anchos y no dibujar "Aula Virtual" ni "Tienda Online" (los textos nuevos del cuadro de
+  // celular, Figma 3108:18893 y 3108:18895) hasta que existan: HeroHome.jsx.
   accesos: {
     etiqueta: 'Accesos directos',
     visita: 'Planificá tu visita',
-    recursos: 'Recursos educativos',
+    recursos: 'Recursos educativos', // sin uso desde el 21/12/2026 (ver arriba)
   },
   // El carrusel de Novedades (decisión D12): las últimas novedades publicadas que carga el panel (server/paginas.js,
   // cargarHome). El título, la bajada, "Ver todas las novedades" y "leer más" son del tablero; lo demás, para el lector.
@@ -549,12 +558,15 @@ export const home = {
   },
 }
 
-// Visitas (src/paginas/Visitas.jsx): la página del tablero "Web" de la diseñadora (Figma, nodo 2846:997; decisiones V1 a
-// V9 del desarrollador, 03/11/2026). Los textos son los del tablero, tal cual (D13). El título dice "Visitá el MuPa": así
-// está hoy en el tablero (el relevamiento del 02/11 decía "al"). Lo demás son textos de interfaz, neutros y mínimos, o
-// el alt de las fotos (nuestros, a validar con el museo). Los datos de las tarjetas (dirección, horario, teléfono,
-// correo y el mapa) son los que carga el museo en el panel (estado.museo); los párrafos de "Museo accesible", el texto
-// "Accesibilidad" del panel, y si está vacío, los dos del tablero (parrafos).
+// Visitas (src/paginas/Visitas.jsx): la página de la diseñadora, desde el 22/12/2026 la de después de la reunión (Figma,
+// 3766:2139 a 1440 y 3766:2831 a 402; decisiones RE1 a RE4 del desarrollador). Hasta entonces, la del tablero "Web"
+// (2846:997, V1 a V9, 03/11/2026): siguen de ahí el hero, "Cómo llegar" (el h2 perdió "y cuándo") y "Museo accesible".
+// Los textos son los de Figma, tal cual (D13); los nuevos, a validar con el museo. Lo demás son textos de interfaz,
+// neutros y mínimos, o el alt de las fotos (nuestros, a validar con el museo).
+// De dónde sale cada dato: la dirección, el horario resumido, el teléfono, el correo, el mapa y la compra de entradas,
+// del panel (estado.museo); las tarifas, del panel (estado.datos.tarifas); los párrafos de "Museo accesible", del texto
+// "Accesibilidad" del panel, y si está vacío, los dos del tablero (parrafos); "Cuándo visitar" y "Servicios, normas y
+// transporte" son fijos y están acá (RE2).
 export const visitas = {
   // Las fotos van sin deformar (el tablero estira la del hero un tercio a lo ancho) y con el encuadre del tablero
   // (tools/convertir-fotos.mjs, desde los originales de la "Seleccion Fotográfica"). sizes del hero: desde lg mide 480
@@ -576,13 +588,123 @@ export const visitas = {
       alt: 'Manos de un restaurador pasando un pincel sobre un fósil',
     },
   },
-  // "Información práctica": las tarjetas Dirección, Horarios y Contacto (cada una solo con sus datos) y el mapa de
-  // "Insertar mapa" (el title del <iframe> y "Abrir en Google Maps" son los de Contacto: contacto.mapa y
-  // contacto.abrirMapa). cerrado: el horario de los días que no abre ("Lunes: cerrado"). irAContacto: el enlace de la
-  // tarjeta Contacto a /contacto (el tablero no lo trae: desvío a confirmar con la diseñadora).
+  // "Entradas y reservas / Planificá tu visita" (Figma 3766:2251; a 402, en 3766:2831): dos tarjetas con borde. Los
+  // textos son los de los dos cuadros de después de la reunión, a validar con el museo.
+  // - compra: la compra externa del panel (estado.museo.compra); sin ella, la tarjeta no se dibuja. Que llegue un correo
+  //   con el enlace para reprogramar lo tiene que cumplir la ticketera, no este sitio.
+  // - escuelas: url null, sin destino: "Reservar turno" va con el aspecto de un botón pero como texto (RE3). Con una
+  //   dirección acá pasa a ser un enlace, sin tocar la página.
+  entradas: {
+    rotulo: 'Entradas y reservas',
+    titulo: 'Planificá tu visita',
+    compra: {
+      rotulo: 'Entradas generales',
+      titulo: 'Comprá tus entradas online',
+      texto:
+        'Acceso directo a la compra de entradas generales y particulares. Vas a recibir por correo un enlace para ' +
+        'reprogramar tu turno según disponibilidad.',
+      accion: 'Comprar tickets',
+    },
+    // RELLENO DEL TABLERO: falta adónde lleva "Reservar turno" y cómo reserva una escuela: esta tarjeta dice que por el
+    // Ministerio de Educación y Educación dice que por un formulario online, que no existe. Lo tiene que decir el museo.
+    escuelas: {
+      rotulo: 'Establecimientos educativos',
+      titulo: 'Reservá el turno de tu escuela',
+      texto:
+        'Las reservas escolares abren en febrero, a través del Ministerio de Educación y su red de supervisores. ' +
+        'Confirmá la asistencia 15 días antes: si\u00a0no, los lugares se liberan para el público general.',
+      accion: 'Reservar turno',
+      url: null,
+    },
+  },
+  // "Horarios y cupos / Cuándo visitar" (Figma 3766:2268; a 402, en 3766:2831): FIJO (RE2). El horario semanal del panel
+  // no lo cambia: ese va en la tarjeta Horarios de "Cómo llegar" y en la barra de hoy. Una fila por franja, así pasarlo
+  // algún día al panel no cambia la página (IN3). detalle: solo se ve debajo de md, como en el cuadro de celular (el de
+  // escritorio perdió esa columna en la reunión); el nombre de su columna, que no se ve, es el que tenía.
+  // RELLENO DEL TABLERO: los días, las franjas y los cupos vienen de la planilla del museo (la nota 3696:131 de Figma) y
+  // están a confirmar: "17:00 / 18:00" no dice cuándo es cada una, "Franja designada" y "Horario habitual de apertura a
+  // cierre" no dicen la hora, y nada garantiza que coincidan con el horario cargado en el panel.
+  cupos: {
+    rotulo: 'Horarios y cupos',
+    titulo: 'Cuándo visitar',
+    columnas: {
+      dia: 'Día',
+      franja: 'Franja horaria',
+      modalidad: 'Modalidad de visita',
+      detalle: 'Distribución de cupos',
+    },
+    filas: [
+      {
+        dia: 'Lunes',
+        franja: 'Todo el día',
+        modalidad: 'Cerrado al público',
+        detalle: 'Mantenimiento preventivo y limpieza general.',
+      },
+      {
+        dia: 'Martes a viernes',
+        franja: '09:00 a 11:00',
+        modalidad: 'Visitas escolares exclusivas',
+        detalle: '100\u00a0% reservado para escuelas (las dos primeras horas del turno mañana).',
+      },
+      {
+        dia: 'Martes a viernes',
+        franja: '11:00 a 12:00',
+        modalidad: 'Modalidad mixta',
+        detalle: 'Cupo escolar (hasta 60 personas) y público general autoguiado (40 personas).',
+      },
+      {
+        dia: 'Martes a viernes',
+        franja: '14:00 a 17:00 / 18:00',
+        modalidad: 'Modalidad mixta',
+        detalle: 'Visitas escolares y público general autoguiado.',
+      },
+      {
+        dia: 'Martes a viernes',
+        franja: '17:00 / 18:00 a 20:00',
+        modalidad: 'Público general',
+        detalle: '100\u00a0% de los cupos disponibles para visitas libres/autoguiadas hasta el cierre.',
+      },
+      {
+        dia: 'Jueves (mañana)',
+        franja: 'Franja designada',
+        modalidad: 'Visita accesible',
+        detalle:
+          'Recorrido adaptado con reducción de estímulos sensoriales (atenuación lumínica y ajuste de pantallas).',
+      },
+      {
+        dia: 'Sábados y domingos',
+        franja: 'Horario habitual de apertura a cierre',
+        modalidad: 'Público general',
+        detalle:
+          'Visitas autoguiadas permanentes y opción de visitas guiadas aranceladas (contratación complementaria).',
+      },
+    ],
+  },
+  // "Tarifas / Cuadro tarifario" (Figma 3766:2313): solo los textos de la interfaz. Las tarifas son las visibles del panel
+  // (RE2); sin ninguna, la sección no se dibuja. gratis: lo que dice una gratuita en lugar del precio. Las cuatro
+  // categorías del cuadro y su "Valor a confirmar" no van en ningún lado: las carga el museo.
+  tarifas: { rotulo: 'Tarifas', titulo: 'Cuadro tarifario', categoria: 'Categoría', gratis: 'Gratis' },
+  // "Antes de venir / Servicios, normas y transporte" (Figma 3767:692): tres tarjetas fijas (RE2).
+  // RELLENO DEL TABLERO: "Contenido a confirmar" es el texto del cuadro: falta el del museo (los servicios del edificio,
+  // las normas de convivencia y cómo llegar en transporte público). tools/rutas-check.mjs lo busca en el sitio.
+  servicios: {
+    rotulo: 'Antes de venir',
+    titulo: 'Servicios, normas y transporte',
+    categoria: 'Información',
+    tarjetas: [
+      { titulo: 'Servicios del edificio', texto: 'Contenido a confirmar' },
+      { titulo: 'Normas de convivencia', texto: 'Contenido a confirmar' },
+      { titulo: 'Transporte público', texto: 'Contenido a confirmar' },
+    ],
+  },
+  // "Información práctica / Cómo llegar" (Figma 3766:2334; hasta el 22/12/2026 el h2 decía "Cómo llegar y cuándo"): las
+  // tarjetas Dirección, Horarios y Contacto (cada una solo con sus datos) y el mapa de "Insertar mapa" (el title del
+  // <iframe> y "Abrir en Google Maps" son los de Contacto: contacto.mapa y contacto.abrirMapa). cerrado: el horario de
+  // los días que no abre ("Lunes: cerrado"). irAContacto: el enlace de la tarjeta Contacto a /contacto (el tablero no lo
+  // trae: desvío a confirmar con la diseñadora).
   practica: {
     rotulo: 'Información práctica',
-    titulo: 'Cómo llegar y cuándo',
+    titulo: 'Cómo llegar',
     direccion: 'Dirección',
     horarios: 'Horarios',
     contacto: 'Contacto',
@@ -611,11 +733,15 @@ export const visitas = {
         secundario: true,
       },
     ],
-    // 600x360 a 1440 (5:3); sizes: la mitad del contenido desde lg (600 a 1440 y más), todo el ancho debajo.
+    // 600x360 a 1440 (5:3). sizes: la mitad del contenido desde lg (600 a 1440 y más); de md a lg, todo el contenido; y
+    // debajo de md la foto va en una caja de 360 de alto, como en el cuadro de celular (354x360), que la recorta a los
+    // costados: se dibuja de 600 de ancho, o del ancho de la columna si es más.
     imagen: {
       src: visitasAccesibilidad600,
       srcSet: `${visitasAccesibilidad600} 600w, ${visitasAccesibilidad900} 900w, ${visitasAccesibilidad1200} 1200w`,
-      sizes: '(min-width: 90rem) 600px, (min-width: 64rem) calc((100vw - 15rem) / 2), calc(100vw - 3rem)',
+      sizes:
+        '(min-width: 90rem) 600px, (min-width: 64rem) calc((100vw - 15rem) / 2), (min-width: 48rem) calc(100vw - 5rem), ' +
+        'max(calc(100vw - 3rem), 600px)',
       ancho: 1200,
       alto: 720,
       alt: 'Manos de un técnico puliendo con una herramienta rotativa la réplica de una garra de dinosaurio',
@@ -645,6 +771,13 @@ export const visitas = {
   },
 }
 
+// El sizes de las fotos de un bloque de texto y foto (BloqueTextoFoto.jsx), que son todas 10:7: desde lg, la mitad del
+// contenido (600 a 1440 y más); debajo, la foto va en una caja de 420 de alto (26,25rem) que la recorta a los costados, así
+// que se dibuja de 600 de ancho (37,5rem) aunque la columna mida menos, o del ancho de la columna si es más.
+const SIZES_BLOQUE =
+  '(min-width: 90rem) 600px, (min-width: 64rem) calc((100vw - 15rem) / 2), (min-width: 48rem) 37.5rem, ' +
+  'max(calc(100vw - 3rem), 37.5rem)'
+
 // La foto de los cuatro bloques de Divulgación: la que les puso la diseñadora en el tablero, la paleontóloga con la
 // cuadrícula de hilos (del V04 "Acordeon - Ciencia", 920x633), con el encuadre del tablero. Va en 600x420 (10:7) con
 // object-cover (BloqueTextoFoto.jsx). Hasta el cierre de E6.3 (DIV-FOTO-01, 09/11/2026) era area-ciencia-570 de la
@@ -653,15 +786,19 @@ export const visitas = {
 // 2 hace falta el original del museo (pregunta 14). El alt no nombra a nadie (IN5) y va solo en el primer bloque: en
 // los otros tres, la foto repetida va sin alt mientras sea relleno (T7 de la tanda 1, 16/11/2026; hasta entonces el
 // lector de pantalla anunciaba el mismo alt cuatro veces: R-I).
+// movil: debajo de lg, la misma foto más abierta (bloque-ciencia, la de Circuitos): recortada a 354x420, como en el
+// cuadro de celular (Figma 3774:11711, 22/12/2026), la de escritorio dejaba afuera la cabeza de la paleontóloga y se veía
+// a 1 píxel por píxel.
 // RELLENO DEL TABLERO: la misma foto en los cuatro bloques (y en la tarjeta 1 de las noticias del tablero), de la banda
 // Ciencia de la landing; la destraba la pregunta 14 de tools/salida/e6-divulgacion/prep/preguntas-museo.md (fotos del
-// laboratorio, del campo y de los investigadores). sizes: el de "Museo accesible" (la mitad del contenido desde lg).
+// laboratorio, del campo y de los investigadores).
 const fotoDeBloque = {
   src: bloqueDivulgacion600,
   srcSet: `${bloqueDivulgacion600} 600w`,
-  sizes: '(min-width: 90rem) 600px, (min-width: 64rem) calc((100vw - 15rem) / 2), calc(100vw - 3rem)',
+  sizes: SIZES_BLOQUE,
   ancho: 600,
   alto: 420,
+  movil: { srcSet: `${bloqueCiencia600} 600w, ${bloqueCiencia880} 880w` },
   alt: 'Paleontóloga registrando un hallazgo en el campo con una cuadrícula de hilos sobre el fósil',
 }
 
@@ -788,9 +925,10 @@ export const divulgacion = {
     titulo: 'NEWSLETTER',
     bajada:
       'Entérate de las últimas noticias, descubrimientos, actividades del museo directamente en tu casilla de correo.',
-    // RELLENO DEL TABLERO: las tres tarjetas son las de "Recursos educativos" de Educación (Figma 2846:1561), copiadas;
-    // no están en la nota de Divulgación. Sus "enlaces" no tienen destino: van como texto (DV9). Las destraban las
-    // preguntas 13 (el newsletter) y 28 (los recursos educativos) de preguntas-museo.md.
+    // RELLENO DEL TABLERO: las tres tarjetas son las de "Recursos educativos" de Educación (Figma 2846:1561), copiadas
+    // (en Educación ya no están: la diseñadora las cambió el 22/12/2026, educacion.recursos, más abajo); no están en la
+    // nota de Divulgación. Sus "enlaces" no tienen destino: van como texto (DV9). Las destraban las preguntas 13 (el
+    // newsletter) y 28 (los recursos educativos) de preguntas-museo.md.
     tarjetas: [
       {
         icono: 'descarga',
@@ -818,30 +956,31 @@ export const divulgacion = {
 // la baranda del hall, la foto real de una visita escolar que mandó el museo el 22/09/2026 (la banda Educación de la
 // landing, ya publicada en mupa.ar con este alt). El tablero la pone en el hero, donde no alcanza (1.140 px), y en esta
 // sección pone la paleontóloga del campo (relleno); acá va al revés. 10:7 en 600 y 1140 (tools/convertir-fotos.mjs,
-// desde area-educacion-1140: el original no está en esta PC). sizes: el de "Museo accesible" (la mitad del contenido
-// desde lg). A validar con el museo: el permiso de los chicos (pregunta 3 de la lista de Divulgación) y EDU-6.
+// desde area-educacion-1140: el original no está en esta PC). El cuadro del 22/12/2026 vuelve a poner a los chicos en el
+// hero y a la paleontóloga acá: las fotos quedan como estaban (desvío para la diseñadora). A validar con el museo: el
+// permiso de los chicos (pregunta 3 de la lista de Divulgación) y EDU-6.
 const fotoDeVisitasEscolares = {
   src: educacionEscolares600,
   srcSet: `${educacionEscolares600} 600w, ${educacionEscolares1140} 1140w`,
-  sizes: '(min-width: 90rem) 600px, (min-width: 64rem) calc((100vw - 15rem) / 2), calc(100vw - 3rem)',
+  sizes: SIZES_BLOQUE,
   ancho: 1140,
   alto: 798,
   alt: 'Chicos de guardapolvo blanco asomados a la baranda de vidrio del hall del museo',
 }
 
-// Educación (src/paginas/Educacion.jsx): la página del tablero "Web" (Figma 2846:1561; decisiones IN1 a IN10 del
-// desarrollador, 06/11/2026). Va COMPLETA, como el tablero (IN1): el hero, "Visitas Escolares" (BloqueTextoFoto.jsx) y
-// "Recursos educativos" (SeccionRecursos.jsx). Es la misma excepción a D13 y al plan 6.1 que Divulgación (DV1), hasta
-// que el museo mande lo suyo. El texto es el de la nota de contenido de la página (Figma 2846:1871), que es del museo
-// (a validar, pregunta 1 de tools/salida/e6-divulgacion/prep/preguntas-museo.md): el título, el rótulo, el h2 y los
-// dos párrafos de Visitas Escolares, y el h2, la bajada y los títulos y textos de las tres tarjetas de Recursos. Del
-// tablero y no de la nota: la lista de niveles, "Coordinar visita", el rótulo "Recursos" y los "enlaces" de las
-// tarjetas. Las erratas evidentes, corregidas: la nota dice "Videos Educativos" y "triásico" (van como en el tablero).
-// Lo de relleno lleva al lado "RELLENO DEL TABLERO:", con de dónde viene y qué pregunta lo destraba (de
-// tools/salida/e6-internas/prep/educacion/preguntas-museo.md, EDU-n, o de la de Divulgación, por número); antes del
-// corte del dominio, se reemplaza o se saca (IN4). Ningún control sin destino (IN2): "Coordinar visita" lleva a
-// Contacto (enlace.pagina; si esa página no existiera, iría como texto) y los "enlaces" de las tarjetas van como texto
-// (url: null) hasta que el museo diga dónde están los recursos.
+// Educación (src/paginas/Educacion.jsx): la página de la diseñadora, desde el 22/12/2026 la de después de la reunión
+// (Figma, "Web ajustes reunión 1", 3766:2527 a 1440 y 3766:3205 a 402; RE1 y RE3 del desarrollador): el hero, "Visitas
+// Escolares" (BloqueTextoFoto.jsx), con el segundo párrafo y la acción nuevos, y "Recursos / Propuesta pedagógica y
+// talleres" (SeccionRecursos.jsx). La del tablero "Web" (2846:1561, IN1 a IN10, 06/11/2026) tenía ahí "Recursos
+// educativos", que el 21/12/2026 había salido (ED1). Es la misma excepción a D13 y al plan 6.1 que Divulgación (DV1),
+// hasta que el museo mande lo suyo. De la nota de contenido de la página (Figma 2846:1871), que es del museo (a validar,
+// pregunta 1 de tools/salida/e6-divulgacion/prep/preguntas-museo.md): el título, el rótulo, el h2 y el primer párrafo de
+// Visitas Escolares. De la diseñadora: la lista de niveles, el segundo párrafo, "Reservar turno" y toda la sección de
+// recursos (su nota 3722:3849 deja el aula virtual y la capacitación docente para la segunda etapa, en junio). La errata
+// evidente, corregida: la nota dice "triásico". Lo de relleno lleva al lado "RELLENO DEL TABLERO:", con de dónde viene y
+// qué lo destraba (de tools/salida/e6-internas/prep/educacion/preguntas-museo.md, EDU-n, o de la de Divulgación, por
+// número); antes del corte del dominio, se reemplaza o se saca (IN4). Ningún control sin destino (IN2): "Reservar turno" y
+// las acciones de las tarjetas van como texto (url: null) hasta que el museo diga adónde llevan.
 export const educacion = {
   hero: {
     titulo: 'Educación', // de la nota ("EDUCACIÓN"); sin bajada: la nota la deja vacía
@@ -877,50 +1016,52 @@ export const educacion = {
           'Traé a tu escuela al MuPa y viajá con tus estudiantes al Triásico. Nuestros guías especializados adaptan ' +
           'el recorrido al nivel de cada grupo, inicial, primaria, secundaria y nivel superior.',
       },
-      // De la nota; "esenciales" queda como está (¿"especiales"?: pregunta 25).
-      { texto: 'Contactanos para coordinar fecha, horario y requerimientos esenciales.', secundario: true },
+      // Del cuadro de después de la reunión (22/12/2026); hasta entonces, el de la nota ("Contactanos para coordinar
+      // fecha, horario y requerimientos esenciales.").
+      // RELLENO DEL TABLERO: no existe ningún formulario online de reservas, y Visitas dice que las escuelas reservan por
+      // el Ministerio de Educación (visitas.entradas.escuelas): el museo tiene que decir cuál de las dos vale.
+      { texto: 'Reservá el turno de tu escuela desde el formulario online.', secundario: true },
     ],
     // Del tablero (no está en la nota): repite los niveles del párrafo (EDU-3).
     lista: ['Nivel inicial', 'Primaria', 'Secundaria', 'Nivel superior'],
-    // Del tablero, sin destino en el archivo: a Contacto (IN2; adónde lleva de verdad, pregunta 27).
-    enlace: { texto: 'Coordinar visita', pagina: 'contacto' },
+    // Del cuadro (hasta el 22/12/2026, "Coordinar visita", a Contacto). Sin destino (RE3): url null, va como texto con la
+    // flecha; con una dirección acá pasa a ser un enlace, sin tocar la página.
+    enlace: { texto: 'Reservar turno', url: null },
     imagen: fotoDeVisitasEscolares,
   },
-  // "Recursos educativos" (SeccionRecursos.jsx, Figma 2851:104): el rótulo, el h2, la bajada y tres tarjetas con el
-  // ícono en crema. Cada tarjeta, con la forma de una fila (IN3): icono (la clave de SeccionRecursos.jsx: descarga,
-  // video o enlace), titulo, texto, accion y url (null: la acción va como texto; con url, como enlace). El id es el de
-  // su h2 y también el ancla adonde lleva "Recursos educativos" de la franja de la Home (HeroHome.jsx): si cambia acá,
-  // cambia allá.
+  // "Recursos / Propuesta pedagógica y talleres" (SeccionRecursos.jsx, Figma 3766:2527 y 3766:3205, 22/12/2026): el
+  // rótulo, el h2, la bajada y tres tarjetas con el ícono en crema. Los textos son los de los dos cuadros, a validar con
+  // el museo; reemplazan a los de "Recursos educativos" (hasta el 21/12/2026: guías didácticas, videos y biblioteca
+  // digital, en el historial, 27f1434). Cada tarjeta, con la forma de una fila (IN3): icono (la clave de
+  // SeccionRecursos.jsx: descarga, video o enlace), titulo, texto, accion y url (null: la acción va como texto; con url,
+  // como enlace). Los íconos de los talleres son los que copió el cuadro.
   recursos: {
     id: 'educacion-recursos',
-    rotulo: 'Recursos', // del tablero (no está en la nota); las mayúsculas, por CSS
-    titulo: 'Recursos educativos', // de la nota
-    bajada: 'Material gratuito para educadores y estudiantes', // de la nota (Subtítulo)
-    // Los títulos y los textos, de la nota (como los escribe el tablero: "Videos educativos", "Triásico"; los puntos
-    // finales, del tablero).
-    // RELLENO DEL TABLERO: las acciones ("Ver guías", "Ver videos", "Explorar") son del tablero y no tienen destino:
-    // van como texto (url: null, IN2). No sabemos si las guías, los videos y la biblioteca existen ni dónde están: los
-    // destraban la pregunta 28 de la lista de Divulgación y EDU-4. Antes del corte: el enlace de cada una, o sacarla.
+    rotulo: 'Recursos', // las mayúsculas, por CSS
+    titulo: 'Propuesta pedagógica y talleres',
+    bajada: 'Material educativo para preparar la visita y talleres para toda la comunidad',
+    // RELLENO DEL TABLERO: las acciones no tienen destino en el archivo (url: null, IN2): no sabemos si el material y los
+    // talleres ya existen ni dónde están. Y "el primer semestre" es el de 2027: el texto caduca, hay que revisarlo.
     tarjetas: [
       {
         icono: 'descarga',
-        titulo: 'Guías didácticas',
-        texto: 'Material educativo descargable para docentes: nivel inicial, primaria, secundaria y universidad.',
-        accion: 'Ver guías',
+        titulo: 'Material educativo previo a la visita',
+        texto: 'Descargá guías y recursos para trabajar con tus estudiantes antes de venir al museo.',
+        accion: 'Descargar material',
         url: null,
       },
       {
         icono: 'video',
-        titulo: 'Videos educativos',
-        texto: 'Contenido audiovisual sobre paleontología y geología del Triásico: conferencias y documentales.',
-        accion: 'Ver videos',
+        titulo: 'Talleres infantiles',
+        texto: 'Actividades para chicas y chicos, programadas para el primer semestre.',
+        accion: 'Ver talleres',
         url: null,
       },
       {
         icono: 'enlace',
-        titulo: 'Biblioteca digital',
-        texto: 'Acceso a publicaciones científicas del MuPa: artículos, libros y tesis.',
-        accion: 'Explorar',
+        titulo: 'Talleres comunitarios',
+        texto: 'Propuestas abiertas a toda la comunidad, programadas para el primer semestre.',
+        accion: 'Ver talleres',
         url: null,
       },
     ],
@@ -934,14 +1075,13 @@ export const educacion = {
 // Divulgación va con el encuadre del tablero (fotoDeBloque, más arriba: el mismo original, desde el cierre de E6.3). El
 // alt, el de Divulgación (no nombra a nadie: IN5), va solo en el primer circuito: en el segundo, la foto repetida va
 // sin alt mientras sea relleno, como en Divulgación (T7 de la tanda 1, 16/11/2026; hasta entonces iba repetido: R-I).
-// sizes: el de "Museo accesible" (la mitad del contenido desde lg).
-// RELLENO DEL TABLERO: la misma foto en los dos circuitos (y en los bloques de Divulgación); no es de Ischigualasto ni
-// del Parque las Huellas que se sepa. La destraba la pregunta 35 de tools/salida/e6-divulgacion/prep/preguntas-museo.md
-// (fotos de los dos lugares, con permiso y crédito).
+// RELLENO DEL TABLERO: la misma foto en los dos circuitos (y en los bloques de Divulgación y los de Recorrer San Juan);
+// no es de Ischigualasto ni del Parque las Huellas que se sepa. La destraba la pregunta 35 de
+// tools/salida/e6-divulgacion/prep/preguntas-museo.md (fotos de los dos lugares, con permiso y crédito).
 const fotoDeCircuito = {
   src: bloqueCiencia600,
   srcSet: `${bloqueCiencia600} 600w, ${bloqueCiencia880} 880w`,
-  sizes: '(min-width: 90rem) 600px, (min-width: 64rem) calc((100vw - 15rem) / 2), calc(100vw - 3rem)',
+  sizes: SIZES_BLOQUE,
   ancho: 880,
   alto: 616,
   alt: 'Paleontóloga registrando un hallazgo en el campo con una cuadrícula de hilos sobre el fósil',
@@ -1045,6 +1185,117 @@ export const circuitos = {
   ],
 }
 
+// Recorrer San Juan (src/paginas/RecorrerSanJuan.jsx): la página nueva de "Web ajustes reunión 1" (Figma 3768:687 a 1440 y
+// 3768:1009 a 402), 22/12/2026. Va COMPLETA, como el cuadro (RE1), con la misma excepción a D13 y al plan 6.1 que
+// Divulgación y Circuitos: lo de relleno lleva al lado "RELLENO DEL TABLERO:" y, antes del corte del dominio, se reemplaza
+// o se saca (IN4). No está en el menú: va en el pie y en la 404 (RE4; navegacion.otras). El archivo no trae ninguna nota de
+// contenido del museo para esta página: TODO el texto es de la diseñadora, a validar. Los lugares son filas (IN3, como
+// circuitos.destinos): el día que los cargue el museo, son un tipo del panel con estos campos. enlace.url null: sin
+// destino en el archivo (ni hipervínculo ni interacción), va como texto (IN2); con la dirección pasa a ser un enlace solo.
+export const recorrer = {
+  hero: {
+    // Con un espacio duro: donde no entra en un renglón corta "Recorrer / San Juan" y no "Recorrer San / Juan". Pasa de
+    // dos renglones a uno cerca de 379, 615 y 836 px: ahí, en la primera visita, el respaldo de la fuente corta en otro
+    // ancho y el título salta (Arial, 379-381, 615-618 y 836-841; Segoe UI, 369-378, 598-614 y 814-835; Roboto, ninguno).
+    // Ningún teléfono ni tableta común mide eso (medido el 28/12/2026).
+    titulo: 'Recorrer San\u00a0Juan',
+    bajada: 'Qué hacer cerca del MuPa', // del cuadro de escritorio; el de celular no la trae
+    // RELLENO DEL TABLERO: la foto del cuadro (de campo, de unos 1000 px, la misma de Divulgación y Circuitos) no alcanza
+    // (IN6). Va la proyección al aire libre frente al museo (Acordeon - Produccion de la Selección, la banda Producción de
+    // la landing), 3:1 con las filas del 22 al 74,38 %. Es un render y no una foto: el museo tiene que decir si vale, y si
+    // esas funciones existen. posicion: el borde de abajo (la gente en el césped), que así no se pierde más allá de 1440 ni
+    // entre 32rem y lg; en los teléfonos queda la proyección arriba del título y la gente abajo, sin moverla. El alt, el de
+    // la landing.
+    imagen: fotoDeHero(
+      [heroRecorrer960, heroRecorrer1440, heroRecorrer1920, heroRecorrer2880],
+      '50% 100%',
+      'Público sentado en el césped frente al museo, de noche, mirando una proyección de un dinosaurio en la fachada',
+    ),
+  },
+  // Cada lugar, un BloqueTextoFoto (el id del h2, y el ancla, recorrer-<slug>: RecorrerSanJuan.jsx).
+  lugares: [
+    {
+      slug: 'parque-de-mayo',
+      rotulo: 'Eje cívico cultural', // las mayúsculas, por CSS
+      nombre: 'Parque de Mayo',
+      parrafos: [
+        {
+          // RELLENO DEL TABLERO: texto de la diseñadora, a validar con el museo ("desde 1906", "el gran espacio verde").
+          texto:
+            'Ícono de la ciudad desde 1906, es el gran espacio verde de San Juan para caminar, descansar y disfrutar al ' +
+            'aire libre. A su alrededor se despliega el eje cívico cultural.',
+        },
+      ],
+      lista: ['Paseos y áreas verdes', 'Plaza del Bicentenario', 'Parque Belgrano'],
+      // RELLENO DEL TABLERO: falta el destino (la dirección del mapa la da el museo).
+      enlace: { texto: 'Ver en el mapa', url: null },
+      apartado: {
+        titulo: 'Conexión MuPa',
+        parrafos: [{ texto: 'Combiná tu visita al museo con un paseo por el parque y el eje cultural que lo rodea.' }],
+      },
+      // RELLENO DEL TABLERO: la foto del cuadro, la misma en los cuatro lugares y en Circuitos: no es de ninguno de ellos.
+      // El alt va solo en el primero; en los otros, repetida, va sin alt (decorativa: T7) hasta que haya una de cada lugar.
+      imagen: fotoDeCircuito,
+    },
+    {
+      slug: 'centro-civico',
+      rotulo: 'Eje cívico cultural',
+      nombre: 'Centro Cívico',
+      parrafos: [
+        {
+          // RELLENO DEL TABLERO: texto de la diseñadora, a validar con el museo ("Terminado en 2009", el Puente Cívico).
+          texto:
+            'Terminado en 2009, reúne la administración pública, los ministerios y la Corte de Justicia, rodeado de ' +
+            'amplias superficies parquizadas. El Puente Cívico lo conecta con el Teatro del Bicentenario.',
+        },
+      ],
+      lista: [],
+      // RELLENO DEL TABLERO: falta el destino (la dirección del mapa).
+      enlace: { texto: 'Ver en el mapa', url: null },
+      apartado: null,
+      imagen: { ...fotoDeCircuito, alt: '' },
+    },
+    {
+      slug: 'teatro-del-bicentenario',
+      rotulo: 'Eje cívico cultural',
+      nombre: 'Teatro del Bicentenario',
+      parrafos: [
+        {
+          // RELLENO DEL TABLERO: texto de la diseñadora, a validar con el museo (2016, las 1.000 personas, las 194
+          // butacas).
+          texto:
+            'Inaugurado en 2016, es uno de los espacios culturales más modernos del país: una sala principal para más ' +
+            'de 1.000 personas, una sala auditorio de 194 butacas y la Plaza del Bicentenario con su gran fuente.',
+        },
+      ],
+      lista: [],
+      // RELLENO DEL TABLERO: falta el destino (la cartelera del teatro).
+      enlace: { texto: 'Ver cartelera', url: null },
+      apartado: null,
+      imagen: { ...fotoDeCircuito, alt: '' },
+    },
+    {
+      slug: 'agenda-oficial',
+      rotulo: 'Agenda oficial',
+      nombre: 'Qué hacer en San Juan',
+      parrafos: [
+        {
+          // RELLENO DEL TABLERO: texto de la diseñadora, a validar con el museo (el nombre del ministerio: en El Museo es
+          // "Ministerio de Turismo, Cultura y Deporte").
+          texto:
+            'Conocé los espectáculos, ferias y actividades de la provincia en la agenda oficial del Ministerio de ' +
+            'Turismo y Cultura.',
+        },
+      ],
+      lista: [],
+      // RELLENO DEL TABLERO: falta el destino (la dirección de la agenda oficial).
+      enlace: { texto: 'Ver agenda oficial', url: null },
+      apartado: null,
+      imagen: { ...fotoDeCircuito, alt: '' },
+    },
+  ],
+}
+
 // El tamaño de las fotos de El Museo (src/paginas/ElMuseo.jsx), para el srcset: la del patio, la mitad del contenido
 // desde md (desde lg, como "Museo accesible" de Visitas; de md a lg, con 40 a los costados y 32 entre columnas), el
 // contenido de 32rem a md y, debajo de 32rem, el ancho del contenido por 1,52, porque ahí se ve agrandada 1,515 veces
@@ -1062,21 +1313,20 @@ const SIZES_TERCIO =
   '(min-width: 48rem) calc((100vw - 8rem) / 3), (scripting: none) calc(100vw - 3rem), min(calc(100vw - 3rem), 24rem)'
 
 // El Museo (src/paginas/ElMuseo.jsx): la página del tablero "Web" (Figma 2823:10228; decisiones IN1 a IN10 del
-// desarrollador, 06/11/2026). Va COMPLETA, como el tablero (IN1): el hero, El MuPa, Cómo nos organizamos, Misión y visión
-// con Valores, Haciendo el MuPa, El MuPa en números, Autoridades y Nuestro equipo. Es la misma excepción a D13 y al plan
-// 6.1 que Divulgación (DV1), hasta que el museo mande lo suyo: lo de relleno lleva al lado "RELLENO DEL TABLERO:", con de
+// desarrollador, 06/11/2026) y, desde el 22/12/2026, la de después de la reunión (3766:4432 a 1440 y 3774:11065 a 402;
+// RE1): el hero, El MuPa, Cómo nos organizamos, Misión y visión con Valores, Haciendo el MuPa y El MuPa en números, con las
+// cifras; Autoridades y Nuestro equipo salieron (elMuseoPersonas, más abajo). Es la misma excepción a D13 y al plan 6.1
+// que Divulgación (DV1), hasta que el museo mande lo suyo: lo de relleno lleva al lado "RELLENO DEL TABLERO:", con de
 // dónde viene y qué pregunta lo destraba (de tools/salida/e6-internas/prep/el-museo/preguntas-museo.md, Mn, o de
 // tools/salida/e6-divulgacion/prep/preguntas-museo.md, por número: las de El Museo son la 15 a la 24); antes del corte
 // del dominio, se reemplaza o se saca (IN4). Lo que está en la nota de contenido de la página (Figma 2823:11012:
 // tools/salida/e6-internas/prep/el-museo/figma/nota-contenido.md) es texto del museo (a validar, pregunta 1 de la lista
-// de Divulgación); los rótulos "El Museo Paleontológico", "Liderazgo" y "El equipo" son del tablero (no están en la
-// nota). Las erratas evidentes, corregidas: "Áreas de extensión" -> "Área de extensión" y "Director Científico" ->
-// "Director científico" (como la nota). Como están (no son erratas evidentes; M2 y M3): "Co-gestión" y "Cogestión",
-// "socio-ambiental" y "socioambiental", los nombres científicos sin cursiva y "3500". Lo que algún día podría cargar el
-// museo en el panel va como filas (IN3): las partes de la cogestión, los valores, los documentales, las cifras, las
-// autoridades y el equipo. La página no tiene enlaces propios (IN2): el "play" de los documentales es un decorado y
-// las píldoras de Valores, una lista; los únicos botones son Anterior y Siguiente del carrusel de documentales del
-// celular (debajo de md), que sí hacen algo.
+// de Divulgación); el rótulo "El Museo Paleontológico" es del tablero (no está en la nota). Como están (no son erratas
+// evidentes; M2): "Co-gestión" y "Cogestión", "socio-ambiental" y "socioambiental". Lo que algún día podría cargar el
+// museo en el panel va como filas (IN3): las partes de la cogestión, los valores, los documentales y las cifras. La
+// página no tiene enlaces propios (IN2): el "play" de los documentales es un decorado y las píldoras de Valores, una
+// lista; los únicos botones son Anterior y Siguiente del carrusel de documentales del celular (debajo de md), que sí
+// hacen algo.
 export const elMuseo = {
   hero: {
     titulo: 'Acerca del MuPa', // el de la nota y el tablero (el menú dice "El Museo": pregunta 15); sin bajada
@@ -1212,20 +1462,30 @@ export const elMuseo = {
       },
     ],
   },
-  // "El MuPa en números" (Figma 2825:242): cada cifra, una fila (IN3).
+  // "El MuPa en números" (Figma 3766:4432 y 3774:11065): cada cifra, una fila (IN3). "12.000 m²", como el cuadro de celular
+  // (el de escritorio, "12.000m2"). "Áreas de extensión", como los dos cuadros (la nota del museo dice "Área de extensión",
+  // que con un solo número suena mejor: a confirmar).
   numeros: {
     titulo: 'El MuPa en números',
-    // Las etiquetas son las de la nota ("Áreas de extensión" en el tablero: errata, la nota dice "Área de extensión";
-    // "Dispositivos Interactivos" en la nota, en minúscula como el tablero).
-    // RELLENO DEL TABLERO: las cifras. El tablero dice "200" en las cuatro; va "[—]" (decisiones IN1 y R-F: un número de
-    // ejemplo se leería como un dato del museo). Las destraba la 21 de la lista de Divulgación.
+    // RELLENO DEL TABLERO: "+5.000" y "+40" van con "(cifra a confirmar)", como en el cuadro de escritorio, también en el
+    // celular: cuando el museo las confirme, se saca el paréntesis (tools/rutas-check.mjs lo busca en el sitio). La
+    // biografía de Ricardo Martínez, que salió de la página, decía que descubrió 3500 fósiles.
     cifras: [
-      { cifra: '[—]', rotulo: 'Área de extensión' },
-      { cifra: '[—]', rotulo: 'Piezas fósiles' },
-      { cifra: '[—]', rotulo: 'Dispositivos interactivos' },
-      { cifra: '[—]', rotulo: 'Científicos e investigadores' },
+      { cifra: '12.000 m²', rotulo: 'Áreas de extensión' },
+      { cifra: '+5.000', rotulo: 'Piezas fósiles (cifra a confirmar)' },
+      { cifra: '+40', rotulo: 'Dispositivos interactivos (cifra a confirmar)' },
+      { cifra: '+30', rotulo: 'Científicos e investigadores' },
     ],
   },
+}
+
+// "Autoridades" y "Nuestro equipo" de El Museo. SIN USO desde el 22/12/2026 (RE1): el cuadro de después de la reunión las
+// tiene ocultas y el desarrollador decidió que no vayan en ningún ancho (el de celular todavía las dibuja). Los textos
+// quedan guardados, sin borrar (como C1, V2 y R7), en un export propio que no importa nadie, así el bundler los saca del
+// JavaScript del sitio. Cómo se dibujaban, en src/paginas/ElMuseo.jsx del commit 27f1434. Son de la nota de contenido y de
+// la del tablero ("Liderazgo" y "El equipo"); "Director Científico" -> "Director científico", como la nota; "3500" y los
+// nombres científicos sin cursiva, como están (M3).
+export const elMuseoPersonas = {
   // "Autoridades" (Figma 2825:257): cada persona, una fila (IN3).
   autoridades: {
     rotulo: 'Liderazgo', // del tablero

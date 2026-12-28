@@ -8,7 +8,6 @@ import {
   CONTENEDOR_TABLERO,
   ENLACE_TARJETA,
   PARRAFO_GRANDE,
-  PARRAFO_SECUNDARIO,
   PARRAFO_TABLERO,
   ROTULO_SECCION,
   ROTULO_TARJETA,
@@ -21,9 +20,12 @@ import useCarrusel from '../hooks/useCarrusel.js'
 
 // /el-museo: la página del tablero "Web" de la diseñadora (Figma 2823:10228, 06/11/2026; decisiones IN1 a IN10 del
 // desarrollador) y, debajo de md, el cuadro de celular (Figma "Web Mobile", 3123:19642, 10/11/2026; O6: las mismas
-// decisiones). Fiel a 1440, con los tamaños del tablero entre lg y 1440 y centrada más allá; desde lg, como antes del
-// celular. Va dentro de Layout (el header absolute encima de la foto, el <main>, el pie): acá, la página COMPLETA, como
-// el tablero (IN1), con el relleno marcado en src/content.js (elMuseo, "RELLENO DEL TABLERO:", IN4). De arriba abajo:
+// decisiones); desde el 22/12/2026, los de después de la reunión (3766:4432 y 3774:11065, RE1): las cifras con su número y
+// sin "Autoridades" ni "Nuestro equipo" en ningún ancho (el cuadro de escritorio las tiene ocultas; el de celular todavía
+// las dibuja: pregunta para la diseñadora). Fiel a 1440, con los tamaños del tablero entre lg y 1440 y centrada más allá;
+// desde lg, como antes del celular. Va dentro de Layout (el header absolute encima de la foto, el <main>, el pie): acá,
+// la página COMPLETA, como el cuadro (IN1), con el relleno marcado en src/content.js (elMuseo, "RELLENO DEL TABLERO:",
+// IN4). De arriba abajo:
 // - El hero (HeroPagina.jsx, sin bajada): el h1 "Acerca del MuPa" (el menú dice "El Museo") sobre las torres del frente
 //   contra el cielo (la foto del tablero es la de Contacto: IN6).
 // - "El MuPa": los dos párrafos y la foto del patio en 5:3 (la grilla de "Museo accesible" de Visitas), con las
@@ -41,21 +43,19 @@ import useCarrusel from '../hooks/useCarrusel.js'
 //   siguiente (T4 de la tanda 1, 16/11/2026). El "play" es un decorado (aria-hidden). Con url en la fila, el título es
 //   el enlace, estirado sobre la tarjeta (ENLACE_TARJETA, como las de Novedades).
 // - "El MuPa en números": el h2 centrado (escrita a mano, como "El MuPa en imágenes": Seccion no lo centra) y un <dl>
-//   de cuatro columnas con una línea entre ellas desde lg (de md a lg, dos; debajo de md, una, a 64 px: CIFRAS); la
-//   cifra arriba (order-first: en el HTML va después de su etiqueta, así el lector dice "Piezas fósiles, …"), con la
-//   letra del h1 de los hero sin la sombra.
-// - "Autoridades" y "Nuestro equipo": las personas sin retrato (IN5: el recuadro de 120 en bg-caja, aria-hidden); con
-//   foto en la fila, el <img> con su nombre de alt. El equipo, escrito a mano: debajo de md, el rótulo, el h2 y el
-//   párrafo centrados y los integrantes de a uno (el cuadro de celular; el título y el párrafo, los de escritorio: O7).
-// Las secciones llevan 120 arriba y abajo desde lg (el tablero de esta página; las demás, 80), 48 de md a lg y, debajo
-// de md, 32 (64 entre una y otra, como el cuadro de celular: 48 arriba de la primera y 40 debajo de la última), y 16
-// entre el rótulo y el h2 (Seccion con cerca), salvo "El MuPa" (24 desde lg). Del encabezado al contenido, en el
-// celular, 24 o 32, como el cuadro. Las piedritas, solo desde lg (el cuadro de celular no tiene). Encabezados: el h1 del
-// hero, un h2 por sección y h3 en las partes de la cogestión, Misión, Visión, Valores, los documentales y las
-// autoridades. Todas las fotos, menos la del hero (el LCP), lazy y con prioridad baja. No lee la base
+//   de cuatro columnas con una línea entre ellas desde lg (de md a lg, dos; debajo de md, una: CIFRAS); la cifra arriba
+//   (order-first: en el HTML va después de su etiqueta, así el lector dice "Piezas fósiles, …"), con la letra del h1 de
+//   los hero sin la sombra, a 48 como el cuadro de escritorio (CIFRA). Es la última sección: después, el pie.
+// "Autoridades" y "Nuestro equipo" se dibujaban acá hasta el 22/12/2026 (el JSX, en el commit 27f1434): sus textos quedan
+// en src/content.js (elMuseoPersonas), sin uso. Las secciones llevan 120 arriba y abajo desde lg (el tablero de esta
+// página; las demás, 80), 48 de md a lg y, debajo de md, 32 (64 entre una y otra, como el cuadro de celular: 48 arriba de
+// la primera y 40 debajo de la última), y 16 entre el rótulo y el h2 (Seccion con cerca), salvo "El MuPa" (24 desde lg).
+// Del encabezado al contenido, en el celular, 24 o 32, como el cuadro. Las piedritas, solo desde lg (el cuadro de celular
+// no tiene). Encabezados: el h1 del hero, un h2 por sección y h3 en las partes de la cogestión, Misión, Visión, Valores y
+// los documentales. Todas las fotos, menos la del hero (el LCP), lazy y con prioridad baja. No lee la base
 // (server/paginas.js, cargarFija): sale igual con la base caída. La analítica: solo page_view (y clic_entradas desde el
-// menú: D14, IN8). Las tablets (de md a lg, sin cuadro): las columnas de escritorio, los tres documentales en fila, las
-// cifras y el equipo de a dos (D1 del plan del celular, la opción A).
+// menú: D14, IN8). Las tablets (de md a lg, sin cuadro): las columnas de escritorio, los tres documentales en fila y las
+// cifras de a dos (D1 del plan del celular, la opción A).
 
 /**
  * El aire de las secciones de esta página: 120 arriba y abajo desde lg (el tablero), 48 de md a lg y 32 debajo de md
@@ -69,7 +69,7 @@ const SECCION = 'py-8 md:py-12 lg:py-30'
  */
 const SECCION_PRIMERA = 'relative overflow-x-clip pt-12 pb-8 md:py-12 lg:py-30'
 const SECCION_CON_PIEDRITAS = 'relative overflow-x-clip py-8 md:py-12 lg:py-30'
-/** La última (el equipo): 40 debajo, hasta el pie, en el celular. */
+/** La última ("El MuPa en números"): 40 debajo, hasta el pie, en el celular. */
 const SECCION_ULTIMA = 'pt-8 pb-10 md:py-12 lg:py-30'
 /** El envoltorio de las piedritas: a lo ancho de la página, sin alto, solo desde lg (el cuadro de celular no tiene). */
 const PIEDRITAS = 'pointer-events-none absolute inset-x-0 top-0 hidden h-0 lg:block'
@@ -162,47 +162,30 @@ const TITULO_DOCUMENTAL = 'text-xl leading-7 font-medium text-paper wrap-break-w
 const SUBTITULO_DOCUMENTAL = 'text-sm leading-[1.375rem] font-normal text-muted'
 const TITULO_CENTRADO = `${TITULO_SECCION} text-center`
 /**
- * Cada cifra: 40 arriba y abajo, y a los costados 24 desde lg y 8 debajo (el texto va centrado: se ve igual que los 24
- * del cuadro de celular, y con la letra del navegador en 24 a 320 px «[—]» entra en su caja); con la línea de 1 px a la
- * derecha salvo en la última, desde lg (el cuadro de celular la deja en las tres primeras, un resto de las columnas de
- * escritorio: va sin ella).
+ * Cada cifra: 40 arriba y abajo y, desde lg, la línea de 1 px a la derecha salvo en la última (el cuadro de celular la deja
+ * en las tres primeras, un resto de las columnas de escritorio: va sin ella). Sin padding a los costados: la cifra más
+ * larga ("12.000 m²") llena casi toda la columna; el aire de la etiqueta lo pone ETIQUETA_CIFRA.
  */
-const COLUMNA_CIFRA = 'flex min-w-0 flex-col gap-2 px-2 py-10 text-center lg:px-6 lg:not-last:border-r lg:border-line'
+const COLUMNA_CIFRA = 'flex min-w-0 flex-col gap-2 py-10 text-center lg:not-last:border-r lg:border-line'
 /**
- * Cuatro columnas desde lg, dos de md a lg y, debajo de md, una, como el cuadro de celular (cada fila de 180). Con una
- * columna, la palabra más larga de los rótulos ("INVESTIGADORES", 7,35rem) entra también con la letra del navegador
- * agrandada (VDIS-01 de la verificación del cierre de E6.3, 09/11/2026); una palabra que igual no entre se parte
- * (wrap-break-word), como la cifra: un rótulo nuevo más largo no saca la página de la pantalla.
+ * Cuatro columnas desde lg, dos de md a lg y, debajo de md, una, como el cuadro de celular. Con una columna, la palabra más
+ * larga de los rótulos ("INVESTIGADORES", 7,35rem) entra también con la letra del navegador agrandada (VDIS-01 de la
+ * verificación del cierre de E6.3, 09/11/2026); una palabra que igual no entre se parte (wrap-break-word), como la cifra:
+ * un rótulo nuevo más largo no saca la página de la pantalla.
  */
 const CIFRAS = 'mt-6 grid grid-cols-1 md:grid-cols-2 lg:mt-16 lg:grid-cols-4'
-const ETIQUETA_CIFRA = 'font-mono text-sm leading-5 font-medium text-muted uppercase wrap-break-word'
+/** La etiqueta, con 8 a los costados y balanceada: "Dispositivos interactivos (cifra a confirmar)" va en dos renglones. */
+const ETIQUETA_CIFRA = 'px-2 font-mono text-sm leading-5 font-medium text-muted uppercase text-balance wrap-break-word'
 /**
- * La cifra: la letra del h1 de los hero (755 con el ancho en 130 %), 64/72 en todos los anchos (el cuadro de celular
- * también), sin sombra. A 320 px entran unos 6 caracteres por renglón; una más larga se parte.
+ * La cifra: la letra del h1 de los hero (755 con el ancho en 130 %), sin sombra, a 48/72 como en el cuadro de escritorio.
+ * "12.000 m²" mide 6,46 em: a 48 son 310 px, y entra en la columna de 320 desde 1440 y en los teléfonos desde 368 (23rem).
+ * Donde la columna es más angosta va más chica: 40 debajo de 23rem (o el 14,5 % del ancho, con la letra del navegador
+ * agrandada), 32 de lg a xl y 40 de xl a 1440. El cuadro de celular la dibuja a 64/72, y ahí se sale de la pantalla (413
+ * px de 402): desvío a confirmar con la diseñadora. El espacio de "12.000 m²" es común: con la letra agrandada corta ahí.
  */
 const CIFRA =
-  'order-first font-hero text-[4rem] leading-[1.125] font-[weight:755] [font-stretch:130%] text-paper wrap-break-word'
-/** Las dos autoridades: en dos columnas desde md; debajo, una debajo de la otra, a 32 del h2 y con 32 entre sí. */
-const AUTORIDADES = 'mt-8 grid gap-8 md:grid-cols-2 lg:mt-16 lg:gap-12 lg:gap-x-20'
-const FICHA_AUTORIDAD = 'flex min-w-0 flex-col gap-8 lg:py-10'
-const NOMBRE_AUTORIDAD = 'mt-2 text-[1.75rem] leading-9 font-medium text-paper wrap-break-word'
-const BIO = TEXTO_TARJETA
-/** El lugar del retrato (IN5): 120x120 con esquinas de 20; sin foto, el recuadro neutro en el color de la caja. */
-const RECUADRO = 'block size-30 shrink-0 rounded-[1.25rem] bg-caja'
-const RETRATO = 'block size-30 shrink-0 rounded-[1.25rem] object-cover'
-/** El encabezado del equipo: debajo de md, centrado (el cuadro de celular); desde md, a la izquierda. */
-const ROTULO_EQUIPO = `${ROTULO_SECCION} max-md:text-center`
-const TITULO_EQUIPO = `${TITULO_SECCION} mt-4 max-md:text-center`
-const PARRAFO_EQUIPO = `${PARRAFO_SECUNDARIO} mt-4 max-w-[43.75rem] max-md:mx-auto max-md:text-center`
-/**
- * El equipo: cuatro columnas desde lg, dos de md a lg y, debajo de md, una, con 32 entre sí (el cuadro de celular), a
- * 32 del párrafo. Con una columna, los recuadros no se pisan con la letra agrandada (lo que se encontró al corregir
- * VDIS-01 del cierre de E6.3, 09/11/2026, con dos columnas a 320 px).
- */
-const EQUIPO = 'mt-8 grid grid-cols-1 gap-8 md:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-6'
-const INTEGRANTE = 'flex min-w-0 flex-col items-center gap-4 text-center'
-const NOMBRE_INTEGRANTE = 'text-base leading-6 font-medium text-paper wrap-break-word'
-const ROL_INTEGRANTE = 'mt-1 font-mono text-xs leading-[1.125rem] font-normal text-muted'
+  'order-first font-hero text-[length:min(2.5rem,14.5vw)] leading-[1.5] min-[23rem]:text-[3rem] lg:text-[2rem] ' +
+  'xl:text-[2.5rem] min-[90rem]:text-[3rem] font-[weight:755] [font-stretch:130%] text-paper wrap-break-word'
 
 /** Una foto lazy y con prioridad baja (las de las secciones: no son del primer pantallazo, o no son el LCP). */
 function FotoLazy({ imagen, className }) {
@@ -222,30 +205,7 @@ function FotoLazy({ imagen, className }) {
   )
 }
 
-/**
- * El retrato de una persona (IN5): con foto en su fila, la foto con su nombre de alt; sin foto, el recuadro neutro,
- * aria-hidden (sin silueta ni iniciales: nunca una cara con el nombre de otra persona).
- * @param {{ persona: { nombre: string, foto?: { src: string, srcSet?: string } | null } }} props
- */
-function Retrato({ persona }) {
-  if (!persona.foto) return <span aria-hidden="true" className={RECUADRO} />
-  return (
-    <img
-      src={persona.foto.src}
-      srcSet={persona.foto.srcSet}
-      sizes={persona.foto.srcSet ? '120px' : undefined}
-      width={120}
-      height={120}
-      alt={persona.nombre}
-      loading="lazy"
-      decoding="async"
-      fetchPriority="low"
-      className={RETRATO}
-    />
-  )
-}
-
-const { hero, presentacion, cogestion, mision, documentales, numeros, autoridades, equipo } = elMuseo
+const { hero, presentacion, cogestion, mision, documentales, numeros } = elMuseo
 
 /**
  * "Haciendo el MuPa": la lista de los documentales, una sola vez en el HTML (el lector la lee una vez, en el orden de
@@ -428,7 +388,7 @@ export default function ElMuseo() {
 
       <Documentales />
 
-      <section aria-labelledby="el-museo-numeros" className={SECCION}>
+      <section aria-labelledby="el-museo-numeros" className={SECCION_ULTIMA}>
         <div className={CONTENEDOR_TABLERO}>
           <h2 id="el-museo-numeros" className={TITULO_CENTRADO}>
             {numeros.titulo}
@@ -441,49 +401,6 @@ export default function ElMuseo() {
               </div>
             ))}
           </dl>
-        </div>
-      </section>
-
-      <Seccion
-        id="el-museo-autoridades"
-        rotulo={autoridades.rotulo}
-        titulo={autoridades.titulo}
-        cerca
-        className={SECCION}
-      >
-        <ul className={AUTORIDADES}>
-          {autoridades.personas.map((persona) => (
-            <li key={persona.nombre} className={FICHA_AUTORIDAD}>
-              <Retrato persona={persona} />
-              <div>
-                <p className={ROTULO_TARJETA}>{persona.cargo}</p>
-                <h3 className={NOMBRE_AUTORIDAD}>{persona.nombre}</h3>
-              </div>
-              <p className={BIO}>{persona.bio}</p>
-            </li>
-          ))}
-        </ul>
-      </Seccion>
-
-      {/* El equipo, escrito a mano (el mismo HTML que arma Seccion con cerca): Seccion no centra el encabezado. */}
-      <section aria-labelledby="el-museo-equipo" className={SECCION_ULTIMA}>
-        <div className={CONTENEDOR_TABLERO}>
-          <p className={ROTULO_EQUIPO}>{equipo.rotulo}</p>
-          <h2 id="el-museo-equipo" className={TITULO_EQUIPO}>
-            {equipo.titulo}
-          </h2>
-          <p className={PARRAFO_EQUIPO}>{equipo.parrafo}</p>
-          <ul className={EQUIPO}>
-            {equipo.personas.map((persona, i) => (
-              <li key={i} className={INTEGRANTE}>
-                <Retrato persona={persona} />
-                <div>
-                  <p className={NOMBRE_INTEGRANTE}>{persona.nombre}</p>
-                  <p className={ROL_INTEGRANTE}>{persona.rol}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
     </>

@@ -224,22 +224,23 @@ const FIJAS = {
   // El Museo (tablero "Web", 06/11/2026, IN8): el título del menú, como "Divulgación · MuPa" (decisión R-G del
   // orquestador; el h1 dice "Acerca del MuPa"), y una línea con lo que tiene la página, con sus palabras (a validar con
   // el museo, pregunta 38 de la lista de Divulgación). En el sitemap, sin lastmod (no muestra nada del panel); sin
-  // IndexNow.
+  // IndexNow. Desde el 22/12/2026, sin "su equipo", que salió de la página (RE1).
   'el-museo': {
     titulo: 'El Museo',
     descripcion:
       'Qué es el Museo Paleontológico de San Juan, cómo se organiza con la UNSJ y el Gobierno de San Juan, su misión, ' +
-      'su visión, sus valores y su equipo.',
+      'su visión y sus valores.',
   },
   exposiciones: {
     titulo: 'Exposiciones',
     descripcion: 'Las muestras actuales, próximas y permanentes del Museo Paleontológico de San Juan, y sus salas.',
   },
-  // Desde la Visitas del tablero "Web" (03/11/2026, decisión V8): sin las tarifas, que la página ya no muestra.
+  // Con las palabras de la página (a validar con el museo): desde el 22/12/2026 vuelve a nombrar las tarifas, que la
+  // página volvió a mostrar (RE2; entre el 03/11 y esa fecha iba sin ellas, V8), y suma las entradas.
   visitas: {
     titulo: 'Visitas',
     descripcion:
-      'Cómo llegar, horarios, contacto y recursos de accesibilidad para visitar el Museo Paleontológico de San Juan.',
+      'Entradas, horarios, tarifas, cómo llegar y recursos de accesibilidad para visitar el Museo Paleontológico de San Juan.',
   },
   // Divulgación (tablero "Web", 06/11/2026, DV7): la frase de la nota de contenido de la página, con "MuPa" escrito
   // entero (a validar con el museo, pregunta 38).
@@ -248,12 +249,14 @@ const FIJAS = {
     descripcion:
       'Investigación y divulgación científica del Museo Paleontológico de San Juan y la Universidad Nacional de San Juan.',
   },
-  // Educación (tablero "Web", 06/11/2026, IN8): con las palabras de la página (a validar con el museo, pregunta 38 de
-  // la lista de Divulgación). En el sitemap, sin lastmod (no muestra nada del panel: sus textos cambian con un deploy).
+  // Educación (tablero "Web", 06/11/2026, IN8): con las palabras de la página, desde el 22/12/2026 las de la versión de
+  // después de la reunión (hasta entonces prometía "material gratuito para educadores y estudiantes", que ya no está:
+  // E21-01 de la verificación de ED1); a validar con el museo. En el sitemap, sin lastmod (no muestra nada del panel: sus
+  // textos cambian con un deploy).
   educacion: {
     titulo: 'Educación',
     descripcion:
-      'Visitas escolares y recursos educativos del Museo Paleontológico de San Juan: material gratuito para educadores y estudiantes.',
+      'Visitas escolares, material educativo para preparar la visita y talleres del Museo Paleontológico de San Juan.',
   },
   // Circuitos (tablero "Web", 06/11/2026, IN8): el título del menú, como "Divulgación · MuPa" (decisión R-G del
   // orquestador; el h1 dice "Circuitos paleontológicos"); la descripción, con las palabras de la página (a validar con el
@@ -262,6 +265,13 @@ const FIJAS = {
     titulo: 'Circuitos',
     descripcion:
       'Circuitos paleontológicos para extender la visita al Museo Paleontológico de San Juan: el Valle de la Luna (Ischigualasto) y el Parque las Huellas.',
+  },
+  // Recorrer San Juan (Figma 3768:687, 22/12/2026, RE1): con las palabras de la página (a validar con el museo). En el
+  // sitemap, sin lastmod; sin IndexNow, como las demás fijas.
+  'recorrer-san-juan': {
+    titulo: 'Recorrer San Juan',
+    descripcion:
+      'Qué hacer cerca del Museo Paleontológico de San Juan: el Parque de Mayo, el Centro Cívico, el Teatro del Bicentenario y la agenda oficial de la provincia.',
   },
   novedades: {
     titulo: 'Novedades',

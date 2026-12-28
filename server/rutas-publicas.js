@@ -35,6 +35,9 @@ export const RUTAS = [
   { patron: '/educacion', pagina: 'educacion', cargar: cargarFija },
   // Circuitos (tablero "Web", 06/11/2026, IN1 a IN10): igual, todo en src/content.js y sin leer la base (cargarFija).
   { patron: '/circuitos', pagina: 'circuitos', cargar: cargarFija },
+  // Recorrer San Juan (Figma 3768:687, 22/12/2026, RE1): igual, todo en src/content.js y sin leer la base (cargarFija). No
+  // está en el menú: se llega por el pie, la 404 y el sitemap (RE4).
+  { patron: '/recorrer-san-juan', pagina: 'recorrer-san-juan', cargar: cargarFija },
   { patron: '/novedades', pagina: 'novedades', cargar: cargarNovedades },
   { patron: '/novedades/:slug', pagina: 'novedad', cargar: cargarNovedad },
   { patron: '/contacto', pagina: 'contacto', cargar: cargarContacto },

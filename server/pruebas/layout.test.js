@@ -8,11 +8,10 @@
 // año del © desde el estado, las redes en el pie y nada más del museo (ni dirección, ni horario, ni teléfono, ni correo).
 // Los componentes son JSX: se cargan con el Vite del proyecto (ssrLoadModule, como textoRico.test.js), sin build.
 // Desde la Home del tablero "Web" (02/11/2026, etapa 3): el h1 nuevo y la foto del hero con prioridad, la franja de
-// accesos (Visitas, "Tickets" solo con la compra, "Recursos educativos" con la página de Educación, nunca "Tienda
-// virtual"), el carrusel de Novedades con 0, 1 y 6 tarjetas (el orden, sin portada sin foto, los botones y el contador
-// listos para hidratar; desde el 17/11/2026, sin el contador: Q, abajo), "El MuPa en imágenes" con sus piedritas
-// decorativas, el plano con los nombres como texto y el
-// origen de clic_entradas (D14). Ronda 1 de su corrección: el hero con alto mínimo y la franja en el flujo (A11Y-02),
+// accesos (Visitas, "Tickets" solo con la compra, "Recursos educativos" con la página de Educación hasta el 21/12/2026,
+// nunca "Tienda virtual"), el carrusel de Novedades con 0, 1 y 6 tarjetas (el orden, sin portada sin foto, los botones
+// y el contador listos para hidratar; desde el 17/11/2026, sin el contador: Q, abajo), "El MuPa en imágenes" con sus
+// piedritas decorativas, el plano con los nombres como texto y el origen de clic_entradas (D14). Ronda 1 de su corrección: el hero con alto mínimo y la franja en el flujo (A11Y-02),
 // los tamaños con rem (A11Y-04 y A11Y-08), la sombra de la bajada (A11Y-01), el degradé con colores forzados (A11Y-05),
 // la fila de Novedades sin snap antes de hidratar y en renglones sin JavaScript (A11Y-06), la región viva vacía antes
 // de hidratar (A11Y-03) y las piedritas ancladas a los bordes de la página, que sin Novedades no suben por encima de
@@ -26,9 +25,9 @@
 // tabla de horario solo se parten las horas, nunca los días, y la tabla se apila con menos de 14 em de ancho (PAG-06).
 // Desde la Visitas del tablero "Web" (03/11/2026, decisiones V1 a V9): el hero con el h1 y la foto con prioridad, cada
 // tarjeta (Dirección, Horarios, Contacto) solo con sus datos y la sección sin ninguna ni mapa sin dibujar, el mapa solo
-// el de Google, "Museo accesible" con el texto del panel o los párrafos del tablero, y lo que la página dejó de mostrar
-// (el aviso, la compra, las tarifas, las notas, cómo llegar y las normas) que no sale aunque esté cargado. Aviso,
-// ListaTarifas y TablaHorarios quedan sin usar, sin borrar (C1, 09/11/2026), y se prueban solos.
+// el de Google, "Museo accesible" con el texto del panel o los párrafos del tablero, y lo que la página no muestra (el
+// aviso, las notas, cómo llegar y las normas del panel) que no sale aunque esté cargado. Aviso, ListaTarifas y
+// TablaHorarios quedan sin usar, sin borrar (C1, 09/11/2026), y se prueban solos. Lo que cambió el 22/12/2026, al final.
 // Desde el rediseño de Exposiciones, Novedades y sus fichas con el lenguaje del tablero (04/11/2026, decisiones R1 a
 // R7): las listas con el hero de las páginas internas (la foto con prioridad, sus cuatro anchos y su punto de interés)
 // y sobreFoto; cada sección con su rótulo y su h2; las tarjetas con la etiqueta, la fecha y el resumen, todas las fotos
@@ -71,9 +70,9 @@
 // plano sin nombres en un <picture>, con las capas del hover fuera del celular, y su SVG contra el de escritorio.
 // Y la tanda 1 de detalles (16/11/2026, T4, T6 y T7): la tarjeta de los documentales de El Museo con el tope de la de
 // Novedades debajo de md (y el ancho entero sin JavaScript y al imprimir) y el sizes de sus fotos; "Recursos
-// educativos" de la franja de la Home a su sección (/educacion#educacion-recursos, con el id de content.js), que existe
-// en la página de Educación, y el h2 de SeccionRecursos con su margen de scroll; y el alt de las fotos de relleno
-// repetidas de Divulgación y de Circuitos, vacío (solo la primera de cada página lo conserva).
+// educativos" de la franja de la Home a su sección (/educacion#educacion-recursos, con el id de content.js), que existía
+// en la página de Educación (hasta el 21/12/2026: abajo), y el h2 de SeccionRecursos con su margen de scroll; y el alt
+// de las fotos de relleno repetidas de Divulgación y de Circuitos, vacío (solo la primera de cada página lo conserva).
 // Y la tanda 1b (16/11/2026, G): el recorrido de "El MuPa en imágenes", uno solo para todos los anchos (16rem por foto
 // que sale y una cola del 30 % de la pantalla, sin variantes lg:), y que no vuelvan los 24,2rem y el 45 % del celular.
 // Y las flechas a los costados del carrusel de Novedades (16/11/2026, F; FlechasCarrusel.jsx), en la Home y en
@@ -94,6 +93,24 @@
 // índice al h2 enfocable de cada espacio, las listas con role="list", los 13 h2 distintos, el espacio actual con una
 // sola marca, cada estación con su h3, su duración, su <audio preload="none">, su aviso y su transcripción) y el
 // page_location y el título fijos de GA4 (paginaParaGa4).
+// Y Educación simplificada (21/12/2026, decisión del desarrollador, en el chat, con la versión nueva de Figma, 3722:3542):
+// /educacion solo con el hero y "Visitas Escolares" (hasta el 22/12/2026: abajo), y la franja de accesos de la Home sin
+// "Recursos educativos" en todos los anchos (ni "Aula Virtual" ni "Tienda Online", los textos nuevos del cuadro de celular): la visita sola, o con la
+// compra, la visita y "Tickets"; ningún enlace a /educacion en la franja. El margen de scroll del h2 de
+// SeccionRecursos.jsx con su rótulo, en la prueba suelta de SeccionRecursos.
+// Y la Visitas de después de la reunión (22/12/2026, Figma 3766:2139 y 3766:2831, RE1 a RE4 del desarrollador): las siete
+// partes en su orden, con y sin la compra, las tarifas y los datos del museo; "Comprar tickets" con la compra del panel
+// (data-entradas) y "Reservar turno" como texto, sin destino; "Cuándo visitar" como una tabla con sus role, y el detalle
+// de los cupos solo debajo de md; las tarifas del panel (0, 1, 5 y 12, gratuitas, con condición y con el mismo nombre),
+// sin "Valor a confirmar"; las tres tarjetas de servicios; las clases compartidas de tablero.js (SECCION_CUADRO, la
+// tarjeta con borde y su botón); y, desde el 28/12/2026 (VCO-05 y V22D-02 de su verificación), las grillas enteras y lo que
+// cambia al imprimir.
+// Y las demás páginas de esa reunión (22/12/2026; Figma "Web ajustes reunión 1" 3766:2138 y "Web Mobile" 3774:9883): lo
+// compartido, con las listas de clases enteras (el aire de las secciones, la grilla y la foto de BloqueTextoFoto, las
+// tarjetas de SeccionRecursos y su margen de scroll, la bajada de los hero oculta debajo de 32rem); Divulgación con otra
+// foto debajo de lg, en un <picture>; Educación con "Reservar turno" y "Propuesta pedagógica y talleres", todo como texto;
+// El Museo con las cifras nuevas y sin Autoridades ni Nuestro equipo (sus textos, en elMuseoPersonas, sin uso); y Recorrer
+// San Juan, con sus cuatro lugares, sus "Ver…" como texto, y en el pie y en la 404 pero en ningún menú (RE4).
 import assert from 'node:assert/strict'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -330,7 +347,7 @@ describe('Layout, header, menú y pie (sin base)', () => {
     const modulo = await vite.ssrLoadModule('/src/Raiz.jsx')
     Raiz = modulo.default
     // Desde E4 cada página va en su archivo (src/Raiz.jsx): se cargan antes, como hacen el servidor y el navegador.
-    for (const nombre of ['home', 'el-museo', 'visitas', 'divulgacion', 'educacion', 'circuitos', 'exposiciones', 'muestra', 'novedades', 'novedad', 'contacto', 'audioguia', 'no-encontrada', 'rara']) {
+    for (const nombre of ['home', 'el-museo', 'visitas', 'divulgacion', 'educacion', 'circuitos', 'recorrer-san-juan', 'exposiciones', 'muestra', 'novedades', 'novedad', 'contacto', 'audioguia', 'no-encontrada', 'rara']) {
       paginasCargadas[nombre] = await modulo.cargarPagina(nombre)
     }
     Header = (await vite.ssrLoadModule('/src/components/Header.jsx')).default
@@ -367,7 +384,8 @@ describe('Layout, header, menú y pie (sin base)', () => {
   const sinDialogo = (html) => html.replace(/<dialog[\s\S]*?<\/dialog>/g, '')
   // Las direcciones de los enlaces de un pedazo de HTML, en orden.
   const hrefs = (html) => [...html.matchAll(/<a href="([^"]*)"/g)].map((m) => m[1])
-  const SECCIONES_QUE_EXISTEN = ['/el-museo', '/visitas', '/divulgacion', '/educacion', '/circuitos', '/exposiciones', '/novedades', '/contacto']
+  // Recorrer San Juan (22/12/2026, RE4 del desarrollador), solo en el pie y en la 404: en ningún menú.
+  const SECCIONES_QUE_EXISTEN = ['/el-museo', '/visitas', '/divulgacion', '/educacion', '/circuitos', '/recorrer-san-juan', '/exposiciones', '/novedades', '/contacto']
   // Desde El Museo (06/11/2026) existen las cinco secciones del menú del tablero: ninguna futura.
   const SECCIONES_FUTURAS = []
 
@@ -391,13 +409,13 @@ describe('Layout, header, menú y pie (sin base)', () => {
     // Divulgación (desde el 06/11/2026), en el menú ancho, en el del celular y en el pie.
     assert.equal(cuantas(html, 'href="/divulgacion"'), 3)
     assert.equal(cuantas(delHeader(html), 'href="/divulgacion"'), 2)
-    // Educación (desde el 06/11/2026), en el menú ancho, en el del celular y en el pie; la franja de accesos de la Home
-    // ("Recursos educativos", D11) lleva a su sección, con el ancla (desde el 16/11/2026: T6 de la tanda 1).
+    // Educación (desde el 06/11/2026), en el menú ancho, en el del celular y en el pie. La franja de accesos de la Home
+    // ya no lleva a ella (del 06/11 al 21/12/2026 iba "Recursos educativos", desde el 16/11 con el ancla de su sección,
+    // T6: desde el 21/12/2026 la sección no existe y el acceso se fue), así que ningún enlace con ancla a Educación.
     assert.equal(cuantas(html, 'href="/educacion"'), 3)
     assert.equal(cuantas(delHeader(html), 'href="/educacion"'), 2)
-    assert.equal(cuantas(html, 'href="/educacion#educacion-recursos"'), 1)
-    assert.equal(cuantas(delHeader(html), 'href="/educacion#'), 0)
-    assert.equal(cuantas(delPie(html), 'href="/educacion#'), 0)
+    assert.equal(cuantas(html, 'href="/educacion#'), 0)
+    assert.equal(cuantas(html, 'educacion-recursos'), 0)
     // Circuitos (desde el 06/11/2026), en el menú ancho, en el del celular y en el pie.
     assert.equal(cuantas(html, 'href="/circuitos"'), 3)
     assert.equal(cuantas(delHeader(html), 'href="/circuitos"'), 2)
@@ -448,21 +466,27 @@ describe('Layout, header, menú y pie (sin base)', () => {
     assert.equal(cuantas(html, '<h1'), 1)
   })
 
-  test('el botón de entradas: solo con la compra activa, siempre "Tickets"; Visitas ya no tiene el suyo (V1, V9)', async () => {
+  test('el botón de entradas: solo con la compra activa, "Tickets" en el header y "Comprar tickets" en Visitas (D4, RE1)', async () => {
     const conTexto = pagina({ pagina: 'home', museo: { ...MUSEO_VACIO, compra: { url: 'https://example.com/e', texto: 'Entradas online' } } })
     assert.equal(cuantas(delHeader(conTexto), `>${contenido.navegacion.entradas}</a>`), 2)
     assert.equal(cuantas(conTexto, '>Entradas online</a>'), 0)
     const sinTexto = pagina({ pagina: 'home', museo: { ...MUSEO_VACIO, compra: { url: 'https://example.com/e', texto: null } } })
     assert.equal(cuantas(delHeader(sinTexto), `>${contenido.navegacion.entradas}</a>`), 2)
-    // En una página que no es la Home, solo los dos del header: Visitas ya no dibuja "Comprar entradas" (desde la
-    // Visitas del tablero "Web", 03/11/2026): ningún enlace de compra en el <main>, ni con el texto del museo.
+    // Visitas tiene, además de los dos del header, el suyo en el <main> (desde el 22/12/2026; entre el 03/11, V9, y esa
+    // fecha no lo tenía): uno solo, "Comprar tickets", con la dirección del panel; nunca el texto del museo.
     const compra = { url: 'https://example.com/e', texto: 'Entradas online' }
     const visitasConCompra = pagina({ pagina: 'visitas', ruta: '/visitas', museo: { ...MUSEO_VACIO, compra } })
     assert.equal(cuantas(visitasConCompra, `>${contenido.navegacion.entradas}</a>`), 2)
-    assert.equal(cuantas(delMain(visitasConCompra), 'data-entradas'), 0)
-    assert.equal(cuantas(delMain(visitasConCompra), 'https://example.com/e'), 0)
+    assert.equal(cuantas(delMain(visitasConCompra), 'data-entradas'), 1)
+    assert.match(delMain(visitasConCompra), /<a href="https:\/\/example\.com\/e" data-entradas="" class="[^"]*">Comprar tickets<\/a>/)
     assert.equal(cuantas(visitasConCompra, 'Entradas online'), 0)
     assert.equal(cuantas(visitasConCompra, contenido.navegacion.comprar), 0)
+    // Sin la compra activa (museoComun manda null), o sin su dirección, ninguno.
+    for (const sinCompra of [null, { url: null }, { url: '' }]) {
+      const html = delMain(pagina({ pagina: 'visitas', ruta: '/visitas', museo: { ...MUSEO_VACIO, compra: sinCompra } }))
+      assert.equal(cuantas(html, 'data-entradas'), 0, JSON.stringify(sinCompra))
+      assert.equal(cuantas(html, 'Comprar tickets'), 0)
+    }
     assert.equal(cuantas(pagina({ pagina: 'home', museo: { ...MUSEO_VACIO, compra: null } }), 'data-entradas'), 0)
     // BotonCompra.jsx queda sin usar, sin borrar (C1), y sigue dibujando el texto que cargó el museo o el suyo.
     const BotonCompra = (await vite.ssrLoadModule('/src/components/BotonCompra.jsx')).default
@@ -548,6 +572,11 @@ describe('Layout, header, menú y pie (sin base)', () => {
     assert.deepEqual(navDelPie(html), SECCIONES_QUE_EXISTEN)
     assert.deepEqual(navegacionDelSitio.seccionesDelMenu().map((s) => s.ruta), HOY)
     assert.ok(html.includes('>El Museo</a>'))
+    // Recorrer San Juan (RE4): va con las del pie, nunca con las del menú, ni en el header con otro nombre.
+    assert.ok(!navegacion.menu.some((s) => s.pagina === 'recorrer-san-juan'))
+    assert.equal(navegacion.otras[0].pagina, 'recorrer-san-juan')
+    assert.equal(cuantas(delHeader(html), 'ecorrer'), 0)
+    assert.equal(cuantas(delPie(html), '>Recorrer San Juan</a>'), 1)
     const futuras = navegacion.menu.filter((s) => !Object.hasOwn(tabla.PAGINAS, s.pagina)).map((s) => s.pagina)
     assert.deepEqual(futuras, [])
     // Sin la página de El Museo (sin tocar el header ni el pie): sale del menú, del del celular, del pie y de la 404, y
@@ -559,7 +588,7 @@ describe('Layout, header, menú y pie (sin base)', () => {
       const sinMuseo = HOY.slice(1)
       assert.deepEqual(delMenu(html), sinMuseo)
       assert.deepEqual(delMenuMovil(html), sinMuseo)
-      assert.deepEqual(navDelPie(html), [...sinMuseo, '/exposiciones', '/novedades', '/contacto'])
+      assert.deepEqual(navDelPie(html), [...sinMuseo, '/recorrer-san-juan', '/exposiciones', '/novedades', '/contacto'])
       assert.equal(cuantas(html, 'href="/el-museo"'), 0)
       const noEncontrada = pagina({ pagina: 'no-encontrada', ruta: '/x', museo: MUSEO_VACIO })
       const main = parte(noEncontrada, '<main', '</main>')
@@ -796,11 +825,24 @@ describe('Layout, header, menú y pie (sin base)', () => {
     assert.match(tarifas, /<span class="min-w-0 wrap-anywhere">/)
   })
 
-  // Visitas del tablero "Web" de la diseñadora (03/11/2026, decisiones V1 a V9).
+  // Visitas: la página de la diseñadora de después de la reunión (22/12/2026, RE1 a RE4); siguen de la del tablero "Web"
+  // (03/11/2026, V1 a V9) el hero, "Cómo llegar" y "Museo accesible".
+  const ids = (main) => [...main.matchAll(/<section aria-labelledby="([^"]*)"/g)].map((m) => m[1])
+  const TODAS_LAS_PARTES = [
+    'visitas-titulo',
+    'visitas-entradas',
+    'visitas-cupos',
+    'visitas-tarifas',
+    'visitas-servicios',
+    'visitas-practica',
+    'visitas-accesible',
+  ]
+  const visitasCon = ({ museo = {}, ...datos } = {}) =>
+    delMain(pagina({ pagina: 'visitas', ruta: '/visitas', museo: { ...MUSEO_VACIO, ...museo }, datos: { accesibilidad: null, tarifas: [], ...datos } }))
   const titulosH3 = (html) => [...html.matchAll(/<h3 [^>]*>([^<]*)<\/h3>/g)].map((m) => m[1])
   const unParrafo = (texto) => ({ type: 'doc', content: [{ type: 'paragraph', content: [{ type: 'text', text: texto }] }] })
 
-  test('Visitas con el museo máximo: el hero, las tres tarjetas con sus datos, el mapa y "Museo accesible" con el texto del panel', () => {
+  test('Visitas con el museo máximo: las siete partes en su orden, el hero, "Cómo llegar" con sus datos y el mapa, y "Museo accesible" con el texto del panel', () => {
     const v = contenido.visitas
     // Los datos de antes (E4.3) llegan también, como si el servidor los mandara: la página no los mira (V1).
     const viejos = {
@@ -808,7 +850,6 @@ describe('Layout, header, menú y pie (sin base)', () => {
       compra: { url: 'https://example.com/compra-vieja', texto: 'COMPRA VIEJA' },
       horario: [{ dia: 'Hoy (lunes)', hoy: true, horas: '9:00 a 13:00', nota: 'NOTA VIEJA' }],
       notaHorarios: 'NOTA DE HORARIOS VIEJA',
-      tarifas: [{ nombre: 'TARIFA VIEJA', precio: '$ 9.999', condicion: null }],
       notaTarifas: 'NOTA DE TARIFAS VIEJA',
       comoLlegar: unParrafo('COMO LLEGAR VIEJO'),
       normas: unParrafo('NORMAS VIEJAS'),
@@ -817,9 +858,28 @@ describe('Layout, header, menú y pie (sin base)', () => {
       pagina: 'visitas',
       ruta: '/visitas',
       museo: museoComun(MUSEO_MAXIMO),
-      datos: { ...viejos, accesibilidad: MUSEO_MAXIMO.accesibilidad },
+      datos: {
+        ...viejos,
+        accesibilidad: MUSEO_MAXIMO.accesibilidad,
+        tarifas: [{ nombre: 'General', precio: '$ 3.000', condicion: 'Con documento' }],
+      },
     })
     const main = delMain(html)
+    // Las siete partes, en el orden del cuadro; seis h2, uno por cada una después del hero.
+    assert.deepEqual(ids(main), TODAS_LAS_PARTES)
+    assert.deepEqual([...main.matchAll(/<h2 id="([^"]*)"/g)].map((m) => m[1]), TODAS_LAS_PARTES.slice(1))
+    assert.deepEqual([v.entradas, v.cupos, v.tarifas, v.servicios, v.practica, v.accesible].map((x) => [x.rotulo, x.titulo]), [
+      ['Entradas y reservas', 'Planificá tu visita'],
+      ['Horarios y cupos', 'Cuándo visitar'],
+      ['Tarifas', 'Cuadro tarifario'],
+      ['Antes de venir', 'Servicios, normas y transporte'],
+      ['Información práctica', 'Cómo llegar'],
+      ['Museo accesible', 'Un museo para descubrir todos los días'],
+    ])
+    // El aire de los cuadros en cada sección, y nada más en su clase (SECCION_CUADRO).
+    for (const id of TODAS_LAS_PARTES.slice(1)) {
+      assert.ok(main.includes(`<section aria-labelledby="${id}" class="py-14 md:py-16 lg:py-20"><div class="mx-auto w-full max-w-tablero `), id)
+    }
     // Un solo h1, el del hero, con el título del tablero; la sección del hero lo nombra.
     assert.equal(cuantas(html, '<h1'), 1)
     const hero = seccion(main, 'visitas-titulo')
@@ -858,9 +918,10 @@ describe('Layout, header, menú y pie (sin base)', () => {
     // El horario resumido (V3): los días con las mismas franjas juntos, los cerrados al final, "9:00 a 13:00" sin
     // cortes; sin las notas de los días, sin la nota de horarios, sin la tabla ni "Hoy".
     assert.ok(practica.includes('<li>Martes a domingo: 9:00\u00a0a\u00a013:00 y 17:00\u00a0a\u00a021:00</li><li>Lunes: cerrado</li>'))
-    for (const fuera of ['Visitas guiadas', MUSEO_MAXIMO.notaHorarios, '<table', 'aria-current="date"', 'Hoy (']) {
+    for (const fuera of ['Visitas guiadas', MUSEO_MAXIMO.notaHorarios, 'aria-current="date"', 'Hoy (']) {
       assert.equal(cuantas(main, fuera), 0, fuera)
     }
+    assert.equal(cuantas(practica, '<table'), 0)
     // Contacto: el teléfono con tel:, el correo con mailto: y "Ir a Contacto".
     assert.match(practica, /<a href="tel:\+542640000000" class="inline-flex min-h-11 [^"]*">\+54 264 000-0000<\/a>/)
     // El correo con el corte después de la arroba (<wbr>, en un <span>: el enlace es inline-flex; BDIS-02 del cierre) y
@@ -872,6 +933,27 @@ describe('Layout, header, menú y pie (sin base)', () => {
       practica.includes(`<iframe src="${MUSEO_MAXIMO.mapaEmbedUrl}" title="${contenido.contacto.mapa}" loading="lazy" class="`),
     )
     assert.match(practica, new RegExp(`<a href="${MUSEO_MAXIMO.mapaUrl}" class="inline-flex min-h-11 [^"]*">${contenido.contacto.abrirMapa}<svg `))
+    // Los tamaños del cuadro: 354x260 en el celular y 1280x400 desde md.
+    assert.equal(/<iframe [^>]* class="([^"]*)"/.exec(practica)[1], 'block h-[16.25rem] w-full rounded-2xl border-0 bg-ink-soft md:h-[25rem]')
+
+    // Las grillas, enteras (VCO-05 de la verificación, 28/12/2026): cuántas columnas en cada ancho. Los recursos, en cuatro
+    // recién desde xl: a 1024 el texto medía 128 px y partía "audiodescripciones".
+    const grilla = (id) => [...seccion(main, id).matchAll(/<ul class="([^"]*\bgrid\b[^"]*)"/g)].map((m) => m[1])
+    assert.deepEqual(grilla('visitas-entradas'), ['mt-8 grid gap-6 md:mt-12 md:grid-cols-2 md:gap-8 lg:gap-10'])
+    assert.deepEqual(grilla('visitas-tarifas'), ['mt-8 grid gap-4 md:mt-12 md:grid-cols-2 md:gap-8 xl:grid-cols-4'])
+    assert.deepEqual(grilla('visitas-servicios'), ['mt-8 grid gap-4 md:mt-12 lg:grid-cols-3 lg:gap-8'])
+    assert.deepEqual(grilla('visitas-practica'), ['mt-8 grid gap-6 md:mt-12 md:gap-10 lg:grid-cols-3'])
+    assert.deepEqual(grilla('visitas-accesible'), ['mt-8 grid gap-6 md:mt-12 md:grid-cols-2 md:gap-8 xl:grid-cols-4'])
+
+    // Al imprimir (V22D-02): todo texto en crema con transparencia va en gris (sin los fondos, la transparencia lo dejaba
+    // casi invisible), y ninguna tarjeta con borde ni fila de los cupos se parte entre dos hojas.
+    const clases = [...main.matchAll(/ class="([^"]*)"/g)].map((m) => m[1].split(' '))
+    const conTransparencia = clases.filter((c) => c.some((x) => /(^|:)text-paper\/\d+$/.test(x)))
+    assert.ok(conTransparencia.length > 30, String(conTransparencia.length))
+    for (const c of conTransparencia) assert.ok(c.includes('print:text-muted'), c.join(' '))
+    const conBorde = clases.filter((c) => c.includes('rounded-2xl') && c.includes('border-paper/25'))
+    assert.equal(conBorde.length, 2 + 7 + 1 + 3)
+    for (const c of conBorde) assert.ok(c.includes('break-inside-avoid'), c.join(' '))
 
     // "Museo accesible": el texto del panel, en lugar de los párrafos del tablero (V4); la foto lazy; las cuatro tarjetas.
     const accesible = seccion(main, 'visitas-accesible')
@@ -888,17 +970,13 @@ describe('Layout, header, menú y pie (sin base)', () => {
     assert.deepEqual(titulosH3(accesible), v.accesible.tarjetas.map((t) => t.titulo))
     for (const t of v.accesible.tarjetas) assert.ok(accesible.includes(`>${t.texto}</p>`), t.titulo)
 
-    // Lo que el tablero no trae no sale, aunque esté cargado (V1): ni la compra en la página (de estado.museo llega su
-    // dirección, para el header) ni lo que el servidor mandaba antes en los datos. El aviso, las tarifas y su nota ya
-    // no llegan en estado.museo (museoComun, arriba; lo prueban museo.test.js y ssr.test.js): se buscan igual.
+    // Lo que el diseño no trae no sale, aunque esté cargado (V1): ni lo que el servidor mandaba antes en los datos ni el
+    // texto del botón de compra. El aviso, las notas y las tarifas no llegan en estado.museo (museoComun, arriba; lo
+    // prueban museo.test.js y ssr.test.js; las tarifas van en los datos de la página): se buscan igual.
     const noVa = [
       MUSEO_MAXIMO.aviso.texto,
       ...MUSEO_MAXIMO.tarifas.map((t) => t.nombre),
-      '$ 3.000',
-      'Gratis',
       MUSEO_MAXIMO.notaTarifas,
-      MUSEO_MAXIMO.compra.url,
-      'data-entradas',
       'Las líneas de ejemplo',
       'No se pueden tocar',
       'AVISO VIEJO',
@@ -906,29 +984,36 @@ describe('Layout, header, menú y pie (sin base)', () => {
       'compra-vieja',
       'NOTA VIEJA',
       'NOTA DE HORARIOS VIEJA',
-      'TARIFA VIEJA',
       'NOTA DE TARIFAS VIEJA',
       'COMO LLEGAR VIEJO',
       'NORMAS VIEJAS',
+      // Los huecos de los cuadros que no se publican.
+      'Valor a confirmar',
+      'pendiente de confirmar',
     ]
     for (const texto of noVa) assert.equal(cuantas(main, texto), 0, texto)
-    // Todos los enlaces del <main> miden 44 px de alto; los íconos son dibujo (aria-hidden), las fotos tienen su alt.
+    // Los enlaces del <main> miden 44 px de alto o más (46 el de la compra); los íconos son dibujo (aria-hidden), las
+    // fotos tienen su alt.
     const enlaces = main.match(/<a [^>]*>/g)
-    assert.equal(enlaces.length, 4)
-    for (const a of enlaces) assert.match(a, /class="inline-flex min-h-11 /, a)
+    assert.equal(enlaces.length, 5)
+    assert.equal(enlaces.filter((a) => / data-entradas="" class="inline-flex min-h-\[2\.875rem\] /.test(a)).length, 1)
+    for (const a of enlaces) assert.match(a, /class="inline-flex min-h-(11|\[2\.875rem\]) /, a)
     const iconos = main.match(/<svg [^>]*>/g)
     assert.equal(iconos.length, 3 + 4 + 2)
     for (const svg of iconos) assert.match(svg, /aria-hidden="true" focusable="false"/)
     for (const img of main.match(/<img [^>]*>/g)) assert.match(img, /alt="[^"]+"/)
   })
 
-  test('Visitas con el museo vacío: sin "Información práctica" (ni su rótulo); "Museo accesible" con los párrafos del tablero', () => {
+  test('Visitas con el museo vacío: sin "Cómo llegar" ni "Cuadro tarifario" (ni sus rótulos); "Museo accesible" con los párrafos del tablero', () => {
     const v = contenido.visitas
-    const html = pagina({ pagina: 'visitas', ruta: '/visitas', museo: MUSEO_VACIO, datos: { accesibilidad: null } })
+    const html = pagina({ pagina: 'visitas', ruta: '/visitas', museo: MUSEO_VACIO, datos: { accesibilidad: null, tarifas: [] } })
     const main = delMain(html)
     assert.equal(cuantas(html, '<h1'), 1)
+    assert.deepEqual(ids(main), ['visitas-titulo', 'visitas-entradas', 'visitas-cupos', 'visitas-servicios', 'visitas-accesible'])
+    // Sin datos en el estado (hoy no pasa: el servidor siempre los manda), lo mismo.
+    assert.equal(delMain(pagina({ pagina: 'visitas', ruta: '/visitas', museo: MUSEO_VACIO })), main)
     assert.ok(main.includes(`>${v.hero.titulo}</h1>`))
-    for (const fuera of ['visitas-practica', v.practica.rotulo, v.practica.titulo, '<iframe', '<address', 'tel:', 'mailto:']) {
+    for (const fuera of ['visitas-practica', v.practica.rotulo, v.practica.titulo, '<iframe', '<address', 'tel:', 'mailto:', 'visitas-tarifas', v.tarifas.titulo, v.tarifas.categoria]) {
       assert.equal(cuantas(main, fuera), 0, fuera)
     }
     // Los dos párrafos del tablero, el segundo en gris como en el tablero; las cuatro tarjetas.
@@ -936,8 +1021,146 @@ describe('Layout, header, menú y pie (sin base)', () => {
     const [primero, segundo] = v.accesible.parrafos
     assert.ok(accesible.includes(`<p>${primero.texto}</p><p class="text-muted">${segundo.texto}</p>`))
     assert.deepEqual(titulosH3(accesible), v.accesible.tarjetas.map((t) => t.titulo))
-    // Ningún enlace en el <main> (sin datos no hay tarjetas ni mapa).
+    // Ningún enlace ni botón en el <main>: sin datos no hay tarjetas, ni mapa, ni compra, y "Reservar turno" es un texto.
     assert.equal(cuantas(main, '<a '), 0)
+    assert.equal(cuantas(main, '<button'), 0)
+  })
+
+  test('Visitas, "Planificá tu visita": "Comprar tickets" solo con la compra del panel, y "Reservar turno" con el aspecto del botón pero como texto (RE3)', async () => {
+    const tablero = await vite.ssrLoadModule('/src/components/tablero.js')
+    const { compra, escuelas } = contenido.visitas.entradas
+    const tarjetas = (html) => seccion(html, 'visitas-entradas').split('<li ').slice(1)
+    const conCompra = tarjetas(visitasCon({ museo: { compra: { url: 'https://example.com/e?a=1&b=2' } } }))
+    assert.equal(conCompra.length, 2)
+    // Cada una: el rótulo, el título en h3, el texto y el botón, abajo de la tarjeta.
+    for (const [i, t] of [compra, escuelas].entries()) {
+      assert.ok(conCompra[i].startsWith(`class="flex min-w-0 break-inside-avoid flex-col rounded-2xl border border-paper/25 gap-5 p-6 lg:p-10"><p class="${tablero.ROTULO_TARJETA_BORDE}">${t.rotulo}</p><h3 `), t.titulo)
+      assert.ok(conCompra[i].includes(`>${t.titulo}</h3><p class="`))
+      assert.ok(conCompra[i].includes(`>${t.texto}</p><div class="mt-auto">`))
+    }
+    assert.ok(conCompra[0].includes(`<div class="mt-auto"><a href="https://example.com/e?a=1&amp;b=2" data-entradas="" class="${tablero.BOTON_TARJETA_ENLACE}">Comprar tickets</a></div>`))
+    // "Reservar turno": un <span>, sin <a>, sin <button>, sin rol, sin tabindex ni cursor de mano.
+    assert.ok(conCompra[1].includes(`<div class="mt-auto"><span class="${tablero.BOTON_TARJETA_TEXTO}">Reservar turno</span></div>`))
+    for (const nada of ['<a ', '<button', 'role=', 'tabindex', 'tabIndex', 'cursor-', 'href']) assert.equal(cuantas(conCompra[1], nada), 0, nada)
+    // Sin la compra, la de las escuelas sola, igual.
+    const sinCompra = tarjetas(visitasCon())
+    assert.equal(sinCompra.length, 1)
+    assert.equal(sinCompra[0], conCompra[1])
+    // El botón: las dos versiones miden lo mismo (46 de alto; el borde transparente, solo en el enlace, va por dentro del
+    // padding) y llevan el texto en #010101 sobre el naranja (D4), nunca en crema.
+    assert.equal(
+      tablero.BOTON_TARJETA_TEXTO,
+      'inline-flex min-h-[2.875rem] items-center justify-center self-start rounded-[0.25rem] bg-naranja text-center font-mono text-sm leading-[1.125rem] font-medium text-ink px-6 py-3.5',
+    )
+    assert.equal(
+      tablero.BOTON_TARJETA_ENLACE,
+      'inline-flex min-h-[2.875rem] items-center justify-center self-start rounded-[0.25rem] bg-naranja text-center font-mono text-sm leading-[1.125rem] font-medium text-ink ' +
+        'border border-transparent px-[1.4375rem] py-[0.8125rem] decoration-1 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blanco',
+    )
+    // Con una dirección en content.js pasa a ser un enlace, sin tocar la página.
+    const antes = escuelas.url
+    assert.equal(antes, null, 'todavía no tiene destino (RE3)')
+    try {
+      escuelas.url = '/contacto'
+      assert.ok(tarjetas(visitasCon())[0].includes(`<a href="/contacto" class="${tablero.BOTON_TARJETA_ENLACE}">Reservar turno</a>`))
+    } finally {
+      escuelas.url = antes
+    }
+  })
+
+  test('Visitas, "Cuándo visitar": una tabla con sus role en todos los anchos, y el detalle de los cupos solo debajo de md', () => {
+    const { cupos } = contenido.visitas
+    const html = seccion(visitasCon(), 'visitas-cupos')
+    // La tabla, con el nombre del h2 y los role escritos: el CSS le cambia el display debajo de md y Safari deja de
+    // contarla como tabla si no los tiene.
+    assert.match(html, /<table role="table" aria-labelledby="visitas-cupos" class="mt-8 block w-full text-left md:mt-12 md:table md:table-fixed"><thead role="rowgroup" class="max-md:sr-only"><tr role="row" /)
+    assert.equal(cuantas(html, 'role="rowgroup"'), 2)
+    assert.equal(cuantas(html, 'role="row"'), 1 + 7)
+    for (const etiqueta of ['table', 'thead', 'tbody', 'tr', 'th', 'td']) {
+      for (const [t] of html.matchAll(new RegExp(`<${etiqueta} [^>]*>`, 'g'))) assert.match(t, / ?role="/, t)
+      assert.equal(cuantas(html, `<${etiqueta}>`), 0)
+    }
+    const de = (expresion) => [...html.matchAll(expresion)].map((m) => ({ clases: m[1].split(' '), texto: m[2] }))
+    const columnas = de(/<th role="columnheader" scope="col" class="([^"]*)">([^<]*)<\/th>/g)
+    const dias = de(/<th role="rowheader" scope="row" class="([^"]*)">([^<]*)<\/th>/g)
+    const celdas = de(/<td role="cell" class="([^"]*)">([^<]*)<\/td>/g)
+    assert.deepEqual(columnas.map((x) => x.texto), ['Día', 'Franja horaria', 'Modalidad de visita', 'Distribución de cupos'])
+    assert.deepEqual(dias.map((x) => x.texto), cupos.filas.map((fila) => fila.dia))
+    assert.deepEqual(celdas.map((x) => x.texto), cupos.filas.flatMap((fila) => [fila.franja, fila.modalidad, fila.detalle]))
+    // Los textos del cuadro.
+    assert.deepEqual(cupos.filas.map((fila) => [fila.dia, fila.franja, fila.modalidad]), [
+      ['Lunes', 'Todo el día', 'Cerrado al público'],
+      ['Martes a viernes', '09:00 a 11:00', 'Visitas escolares exclusivas'],
+      ['Martes a viernes', '11:00 a 12:00', 'Modalidad mixta'],
+      ['Martes a viernes', '14:00 a 17:00 / 18:00', 'Modalidad mixta'],
+      ['Martes a viernes', '17:00 / 18:00 a 20:00', 'Público general'],
+      ['Jueves (mañana)', 'Franja designada', 'Visita accesible'],
+      ['Sábados y domingos', 'Horario habitual de apertura a cierre', 'Público general'],
+    ])
+    // La cuarta columna entera (el encabezado y sus siete celdas) no está desde md; las otras tres, en todos los anchos:
+    // si quedara el encabezado, el lector anunciaría una columna vacía.
+    const ocultas = [columnas[3], ...celdas.filter((_, i) => i % 3 === 2)]
+    assert.equal(ocultas.length, 8)
+    for (const x of ocultas) assert.ok(x.clases.includes('md:hidden'), x.texto)
+    for (const x of [...columnas.slice(0, 3), ...dias, ...celdas.filter((_, i) => i % 3 !== 2)]) {
+      assert.deepEqual(x.clases.filter((clase) => /(^|:)(hidden|sr-only|invisible)$/.test(clase)), [], x.texto)
+    }
+    // Las filas: tarjetas con borde debajo de md; desde md, renglones con una línea arriba, sin el borde ni el radio.
+    const filas = [...html.matchAll(/<tr role="row" class="([^"]*)"><th role="rowheader"/g)].map((m) => m[1])
+    assert.equal(filas.length, 7)
+    for (const clase of filas) {
+      assert.equal(clase, 'flex break-inside-avoid flex-col gap-2 rounded-2xl border border-paper/25 p-5 md:table-row md:rounded-none md:border-0 md:border-t md:border-paper/20 md:p-0')
+    }
+    // El día, en mayúsculas solo en las tarjetas (por CSS: el texto es uno solo).
+    for (const { clases } of dias) for (const clase of ['uppercase', 'md:normal-case']) assert.ok(clases.includes(clase), clase)
+    // Fija: ningún dato del panel la cambia.
+    assert.equal(seccion(visitasCon({ museo: MUSEO_MAXIMO, tarifas: [{ nombre: 'X', precio: null, condicion: null }] }), 'visitas-cupos'), html)
+  })
+
+  test('Visitas, "Cuadro tarifario": una tarjeta por tarifa del panel, en su orden; sin ninguna, la sección no se dibuja (RE2)', () => {
+    const { tarifas: textos } = contenido.visitas
+    const tarifa = (n, extra = {}) => ({ nombre: `Tarifa ${n}`, precio: `$ ${n}.000`, condicion: null, ...extra })
+    const tarjetas = (lista) => seccion(visitasCon({ tarifas: lista }), 'visitas-tarifas').split('<li ').slice(1)
+    // Ninguna: ni la sección, ni su rótulo, ni su título, ni "Valor a confirmar".
+    const sin = visitasCon({ tarifas: [] })
+    assert.deepEqual(ids(sin), TODAS_LAS_PARTES.filter((id) => !['visitas-tarifas', 'visitas-practica'].includes(id)))
+    for (const fuera of [textos.titulo, textos.categoria, `>${textos.rotulo}<`, 'Valor a confirmar']) assert.equal(cuantas(sin, fuera), 0, fuera)
+    // De 1 a 12: una tarjeta por cada una, en el orden en que vienen.
+    for (const n of [1, 2, 3, 4, 5, 12]) {
+      const html = tarjetas(Array.from({ length: n }, (_, i) => tarifa(i + 1)))
+      assert.equal(html.length, n)
+      for (const [i, li] of html.entries()) {
+        assert.ok(li.includes(`>${textos.categoria}</p><h3 class="`), li)
+        assert.ok(li.includes(`>Tarifa ${i + 1}</h3><p class="`), li)
+        assert.ok(li.includes(`>$ ${i + 1}.000</p></li>`), li)
+      }
+    }
+    // Una gratuita (el servidor manda null) dice "Gratis"; la condición va después del precio; dos pueden llamarse igual;
+    // y lo que carga el museo sale escapado y se parte si una palabra no entra.
+    const [gratis, conCondicion, igual, rara] = tarjetas([
+      tarifa(1, { nombre: 'Menores', precio: null }),
+      tarifa(2, { condicion: 'Con credencial' }),
+      tarifa(2),
+      tarifa(3, { nombre: '<b>Grupos</b> & escuelas' }),
+    ])
+    assert.match(gratis, />Menores<\/h3><p class="[^"]*">Gratis<\/p><\/li>/)
+    assert.match(conCondicion, />\$ 2\.000<\/p><p class="[^"]*wrap-anywhere[^"]*">Con credencial<\/p><\/li>/)
+    assert.match(igual, /<h3 class="[^"]* wrap-anywhere [^"]*">Tarifa 2<\/h3>/)
+    assert.ok(rara.includes('>&lt;b&gt;Grupos&lt;/b&gt; &amp; escuelas</h3>'))
+    // El precio va en crema pleno: con el 50 % del cuadro daba 4,36:1 (contraste).
+    assert.match(gratis, /<p class="text-base leading-5 font-normal text-paper wrap-anywhere">Gratis<\/p>/)
+  })
+
+  test('Visitas, "Servicios, normas y transporte": tres tarjetas fijas, con "Contenido a confirmar" (RE2, relleno)', () => {
+    const { servicios } = contenido.visitas
+    const html = seccion(visitasCon(), 'visitas-servicios')
+    assert.deepEqual(titulosH3(html), ['Servicios del edificio', 'Normas de convivencia', 'Transporte público'])
+    assert.equal(cuantas(html, `>${servicios.categoria}</p><h3 `), 3)
+    assert.equal(cuantas(html, '>Contenido a confirmar</p></li>'), 3)
+    // Al 60 % (5,96:1) y no al 50 % del cuadro (4,36:1).
+    assert.equal(cuantas(html, '<p class="text-base leading-5 font-normal text-paper/60 print:text-muted">Contenido a confirmar</p>'), 3)
+    // Fijas: lo que haya cargado el museo en "Cómo llegar" y en las normas no entra acá.
+    assert.equal(seccion(visitasCon({ museo: MUSEO_MAXIMO }), 'visitas-servicios'), html)
   })
 
   test('Visitas: cada tarjeta solo con sus datos; el mapa solo el de Google; sin ninguna ni mapa, la sección no se dibuja (V5, V6)', () => {
@@ -1100,12 +1323,28 @@ describe('Layout, header, menú y pie (sin base)', () => {
   /**
    * La del h1 de los hero (el de la Home, TITULO_HERO, y el de las páginas internas, TITULO_HERO_PAGINA; desde el
    * cuadro de celular, 10/11/2026): la del tablero y un halo corto en rem (donde el h1 mide 4rem es el mismo de
-   * SOMBRA_H1; debajo no se achica con la letra). Y, debajo de 32rem, la de la bajada de HeroPagina.jsx, más cerrada y
-   * en rem (desde 32rem lleva SOMBRA_BAJADA; la de la Home lleva SOMBRA_BAJADA en todos los anchos).
+   * SOMBRA_H1; debajo no se achica con la letra). La bajada de HeroPagina.jsx lleva SOMBRA_BAJADA, como la de la Home:
+   * desde el 22/12/2026 no se ve debajo de 32rem, y ahí ya no hace falta un halo propio.
    */
   const SOMBRA_H1_PAGINA = '[text-shadow:0_0_1rem_rgb(0_0_0/0.25),0_0_0.25rem_rgb(1_1_1/0.9),0_0_0.5rem_rgb(1_1_1/0.7)]'
-  const SOMBRA_BAJADA_CELULAR =
-    '[text-shadow:0_0_1rem_rgb(0_0_0/0.25),0_0_0.125rem_rgb(1_1_1),0_0_0.25rem_rgb(1_1_1/0.9),0_0_0.5rem_rgb(1_1_1/0.8),0_0_0.75rem_rgb(1_1_1/0.6)]'
+  /**
+   * La grilla y la foto del bloque de texto y foto (BloqueTextoFoto.jsx), con sus clases ENTERAS: desde los cuadros de
+   * celular del 22/12/2026, debajo de md una columna con el texto a 32 del h2 y la foto de 420 de alto a 24 del texto; de
+   * md a lg, dos columnas; desde lg, lo de siempre (48 del h2, 80 entre columnas y la foto 10:7).
+   */
+  const GRILLA_BLOQUE = 'mt-8 grid gap-6 md:mt-12 md:grid-cols-2 md:gap-8 lg:gap-x-20'
+  const FOTO_BLOQUE = 'block h-[26.25rem] w-full rounded-2xl object-cover lg:aspect-[10/7] lg:h-auto'
+  /** Su sizes: debajo de lg la foto se dibuja de 600 de ancho (420 de alto y 10:7) aunque la columna mida menos. */
+  const SIZES_FOTO_BLOQUE =
+    '(min-width: 90rem) 600px, (min-width: 64rem) calc((100vw - 15rem) / 2), (min-width: 48rem) 37.5rem, max(calc(100vw - 3rem), 37.5rem)'
+  /** El aire de una sección de los cuadros nuevos (SECCION_CUADRO): 56 debajo de md, 64 de md a lg y 80 desde lg. */
+  const AIRE_CUADRO = 'py-14 md:py-16 lg:py-20'
+  /** La grilla de las tarjetas de recursos y la tarjeta (SeccionRecursos.jsx), enteras. */
+  const LISTA_RECURSOS = 'mt-8 grid gap-6 md:mt-12 md:grid-cols-3 lg:gap-10'
+  const TARJETA_RECURSOS = 'flex min-w-0 flex-col gap-6 p-6 min-[22.5rem]:p-10 md:p-0 lg:px-6 lg:py-10 xl:px-10'
+  /** La acción de un bloque sin destino (RE3, IN2): texto con la flecha, ni enlace ni botón. */
+  const ACCION_COMO_TEXTO = (texto) =>
+    new RegExp(`<p class="flex items-center gap-2 font-mono text-base leading-\\[1\\.8\\] text-blanco">${texto}<svg [^>]*aria-hidden="true"`)
   /**
    * La caja, el degradé y el bloque del texto del hero de una página interna. Debajo de lg, los del cuadro de celular:
    * 350 como mínimo en una columna flex, con el texto abajo SOLO debajo de 32rem (los teléfonos; desde ahí, arriba,
@@ -1344,14 +1583,14 @@ describe('Layout, header, menú y pie (sin base)', () => {
     const textoDe = (h) => clasesDe(h, /<\/div><div class="(relative mx-auto [^"]*)"><div class="mx-auto lg:max-w-/).join(' ')
     assert.equal(textoDe(heroHtml), `${TEXTO_HERO_HOME} lg:pb-[6.5rem]`)
     {
-      const { visitas, educacion } = tabla.PAGINAS
+      // Sin Visitas ni la compra no queda ningún acceso (desde el 21/12/2026 Educación no suma ninguno: no hace falta
+      // sacarla para que la franja se vaya).
+      const { visitas } = tabla.PAGINAS
       try {
         delete tabla.PAGINAS.visitas
-        delete tabla.PAGINAS.educacion
         assert.equal(textoDe(seccion(home(), 'home-titulo')), `${TEXTO_HERO_HOME} lg:pb-16`, 'sin franja')
       } finally {
         tabla.PAGINAS.visitas = visitas
-        tabla.PAGINAS.educacion = educacion
       }
     }
     // Los tamaños en rem y sin vw (A11Y-04, ronda 2): crecen con el zoom y con la letra del navegador como el resto del
@@ -1409,15 +1648,14 @@ describe('Layout, header, menú y pie (sin base)', () => {
     assert.equal(cuantas(html, 'novedades-titulo'), 0)
   })
 
-  test('la franja de accesos: "Planificá tu visita"; "Tickets" solo con la compra; "Recursos educativos", a su sección, solo con la página de Educación; nunca "Tienda virtual"', () => {
+  test('la franja de accesos: "Planificá tu visita" y "Tickets" solo con la compra; nunca "Recursos educativos" (desde el 21/12/2026), "Aula Virtual", "Tienda Online" ni "Tienda virtual"', () => {
     const { accesos } = contenido.home
     const franja = (html) => parte(html, `<nav aria-label="${accesos.etiqueta}"`, '</nav>')
-    // El texto de cada enlace, con los espacios juntos (con la compra, "Recursos educativos" lleva un salto de línea).
+    // El texto de cada enlace, con los espacios juntos.
     const enlaces = (html) => [...franja(html).matchAll(/<a href="([^"]*)"([^>]*)>([^<]*)<\/a>/g)].map((m) => [m[1], m[3].replace(/\s+/g, ' ')])
     // Los fondos de cada caja (toda clase de fondo, con o sin variante, en su orden) y la clase de su <li>: los del
-    // tablero desde lg y, debajo, los del cuadro de celular (O3), que tiene cruzados los de "Tickets" y "Recursos
-    // educativos" y pone "Tickets" primero. Se comparan enteros: buscar "bg-naranja" a secas lo encontraría también
-    // dentro de la clase de lg.
+    // tablero desde lg y, debajo, los del cuadro de celular (O3), que pone "Tickets" primero y en naranja (en el
+    // tablero, bordó). Se comparan enteros: buscar "bg-naranja" a secas lo encontraría también dentro de la clase de lg.
     const cajas = (html) =>
       [...franja(html).matchAll(/<li class="([^"]*)"><a href="([^"]*)"[^>]*class="([^"]*)"/g)].map((m) => ({
         href: m[2],
@@ -1427,84 +1665,95 @@ describe('Layout, header, menú y pie (sin base)', () => {
       }))
     const CAJA = 'flex min-w-0 lg:flex-1'
     const CAJA_ENTRADAS = 'flex min-w-0 max-lg:order-first lg:w-[12.5rem] lg:shrink-0'
-    // Sin compra: Visitas, en celeste, y "Recursos educativos" (desde el 06/11/2026, la página de Educación existe), en
-    // bordó debajo de lg y en naranja desde lg, con la dirección del menú (D11).
-    // "Recursos educativos" lleva a su sección de Educación (T6 de la tanda 1, 16/11/2026): la ruta del menú y, de
-    // ancla, el id de esa sección en content.js (no va escrito a mano en HeroHome.jsx). Y el ancla existe: es el h2 que
-    // nombra a la sección "Recursos educativos" de la página, una sola vez.
-    const RECURSOS = `${contenido.navegacion.menu.find((s) => s.pagina === 'educacion').ruta}#${contenido.educacion.recursos.id}`
-    assert.equal(RECURSOS, '/educacion#educacion-recursos')
-    const educacionMain = delMain(educacionCon())
-    assert.equal(cuantas(educacionMain, 'id="educacion-recursos"'), 1)
-    assert.match(educacionMain, /<section aria-labelledby="educacion-recursos" [^>]*><div [^>]*><p [^>]*>Recursos<\/p><h2 id="educacion-recursos" /)
+    // Lo que no va nunca en la franja: "Recursos educativos" (del 06/11 al 21/12/2026, a Educación: su sección ya no
+    // existe, decisión del desarrollador del 21/12/2026), los dos textos nuevos del cuadro de celular ("Aula Virtual" y
+    // "Tienda Online", Figma 3108:18893 y 3108:18895: no tienen adónde llevar), "Tienda virtual" (M2), ningún enlace a
+    // Educación (con ancla o sin ella), el corte de renglón que llevaba "Recursos educativos" con tres cajas ni su fondo.
+    const NUNCA_EN_LA_FRANJA = [
+      accesos.recursos,
+      'Recursos educativos',
+      'Aula Virtual',
+      'Tienda Online',
+      'Tienda virtual',
+      'href="/educacion',
+      'educacion-recursos',
+      'whitespace-pre-line',
+      'min-[67.625rem]',
+      'lg:bg-naranja',
+      'verde',
+    ]
+    const nada = (html, cual) => {
+      for (const texto of NUNCA_EN_LA_FRANJA) assert.equal(cuantas(franja(html), texto), 0, `${cual}: ${texto}`)
+      // Ni en el resto de la Home: el único enlace a Educación es el del menú (y el del celular) y el del pie.
+      assert.equal(cuantas(html, 'educacion-recursos'), 0, cual)
+      assert.equal(cuantas(html, 'href="/educacion#'), 0, cual)
+      assert.equal(cuantas(html, 'href="/educacion"'), 3, cual)
+    }
+    // Sin compra: un solo acceso, la visita, en celeste, con la dirección del menú (D11), a todo el ancho (flex-1).
     let html = home()
-    assert.deepEqual(enlaces(html), [['/visitas', accesos.visita], [RECURSOS, accesos.recursos]])
-    assert.deepEqual(cajas(html).map(({ href, li, fondos }) => [href, li, fondos]), [
-      ['/visitas', CAJA, ['bg-celeste']],
-      [RECURSOS, CAJA, ['bg-bordo', 'lg:bg-naranja']],
-    ])
+    assert.deepEqual(enlaces(html), [['/visitas', accesos.visita]])
+    assert.deepEqual(cajas(html).map(({ href, li, fondos }) => [href, li, fondos]), [['/visitas', CAJA, ['bg-celeste']]])
+    assert.equal(cuantas(franja(html), '<li '), 1)
     assert.equal(cuantas(franja(html), 'max-lg:order-first'), 0)
-    assert.match(franja(html), /<a href="\/educacion#educacion-recursos" class="[^"]*">Recursos educativos<\/a>/)
-    // Solo la caja de la franja lleva el ancla: el menú, el del celular y el pie siguen yendo al principio de la página.
-    assert.equal(cuantas(html, RECURSOS), 1)
-    assert.equal(cuantas(franja(html), 'href="/educacion"'), 0)
-    // Con la compra activa: "Tickets" (el texto del botón del header, no el que cargó el museo), en naranja debajo de lg
-    // y en bordó desde lg, medido por la analítica (data-entradas). En el HTML va segundo, como en escritorio (el orden
-    // del foco y del lector de pantalla no cambia); debajo de lg sube primero a la vista con su <li>, el único que
-    // cambia de lugar. La lista, apilada debajo de lg y en una fila desde lg.
+    assert.equal(cuantas(franja(html), 'data-entradas'), 0)
+    nada(html, 'sin compra')
+    // Con la compra activa: dos accesos, la visita y "Tickets" (el texto del botón del header, no el que cargó el museo),
+    // en naranja debajo de lg y en bordó desde lg, medido por la analítica (data-entradas). En el HTML va segundo, como en
+    // escritorio (el orden del foco y del lector de pantalla no cambia); debajo de lg sube primero a la vista con su <li>,
+    // el único que cambia de lugar. Desde lg, la visita ocupa lo que queda (flex-1: 1080 a 1440) y "Tickets" mide 200
+    // (lg:w-[12.5rem]), como el tablero. La lista, apilada debajo de lg y en una fila desde lg.
     html = home([], MUSEO_MAXIMO)
     assert.deepEqual(enlaces(html), [
       ['/visitas', accesos.visita],
       [MUSEO_MAXIMO.compra.url, contenido.navegacion.entradas],
-      [RECURSOS, accesos.recursos],
     ])
     assert.deepEqual(cajas(html).map(({ href, li, fondos }) => [href, li, fondos]), [
       ['/visitas', CAJA, ['bg-celeste']],
       [MUSEO_MAXIMO.compra.url, CAJA_ENTRADAS, ['bg-naranja', 'lg:bg-bordo']],
-      [RECURSOS, CAJA, ['bg-bordo', 'lg:bg-naranja']],
     ])
+    assert.equal(cuantas(franja(html), '<li '), 2)
     assert.equal(cuantas(franja(html), 'max-lg:order-first'), 1)
     assert.match(franja(html), /<a href="https:\/\/example.com\/entradas" data-entradas="" class="/)
     assert.equal(cuantas(franja(html), 'data-entradas'), 1)
     assert.ok(franja(html).includes('<ul class="mx-auto flex max-w-tablero flex-col lg:flex-row lg:px-20"><li '), 'la lista de la franja')
-    // El texto, blanco en las tres (a 24 px o más es texto grande: 3,3:1 sobre el naranja), y nunca el verde de "Tienda
-    // virtual" (M2).
+    nada(html, 'con la compra')
+    // El texto, blanco en las dos (a 24 px o más es texto grande: 3,3:1 sobre el naranja de "Tickets" de debajo de lg).
     for (const { href, clases } of cajas(html)) assert.deepEqual(clases.filter((c) => /(^|:)text-(blanco|ink|paper)$/.test(c)), ['text-blanco'], href)
-    assert.equal(cuantas(franja(html), 'verde'), 0)
-    // "Recursos educativos" no se mide (no lleva data-entradas). Con las tres cajas lleva el corte después de la primera
-    // palabra (un salto de línea en el texto, que vale solo de lg a 1081 px: ahí va en dos renglones con la fuente y con
-    // el respaldo, COD-01 de la verificación de las internas); con dos cajas (sin la compra, arriba) no lo lleva. Con
-    // el ancla (T6), el corte sigue igual.
-    assert.match(
-      franja(html),
-      /<a href="\/educacion#educacion-recursos" class="[^"]*bg-bordo lg:bg-naranja lg:whitespace-pre-line min-\[67\.625rem\]:whitespace-normal">Recursos\neducativos<\/a>/,
+    // Las clases de los dos enlaces, las de siempre (ACCESO y su fondo, sin nada más): la visita y "Tickets" no
+    // cambiaron con la salida de "Recursos educativos".
+    const ACCESO =
+      'flex min-h-16 w-full items-center justify-center px-6 py-1 text-center font-display text-2xl leading-[1.75] ' +
+      'font-normal text-blanco wrap-break-word decoration-1 underline-offset-[0.2em] hover:underline ' +
+      'focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-blanco ' +
+      'min-[22.5rem]:text-[2rem] lg:min-h-20 lg:px-[1em] lg:py-[0.375em]'
+    assert.deepEqual(
+      cajas(html).map(({ clases }) => clases.join(' ')),
+      [`${ACCESO} bg-celeste`, `${ACCESO} bg-naranja lg:bg-bordo`],
     )
-    assert.equal(cuantas(html, RECURSOS), 1)
-    assert.equal(cuantas(franja(home()), 'whitespace-pre-line'), 0)
     // Las cajas nunca miden menos de lo que sube la franja (80 desde lg): con el espaciado de WCAG 1.4.12 quedaba foto
     // debajo (A11Y-02 de la verificación de la Home).
     for (const m of franja(html).matchAll(/<a href="[^"]*"[^>]*class="([^"]*)"/g)) assert.ok(m[1].split(' ').includes('lg:min-h-20'), m[1])
-    // Sin la página de Educación, no va (como antes del 06/11/2026).
+    // Con la página de Educación o sin ella, la misma franja (antes del 21/12/2026, con ella iba "Recursos educativos").
     const educacion = tabla.PAGINAS.educacion
     try {
       delete tabla.PAGINAS.educacion
-      assert.deepEqual(enlaces(home([], MUSEO_MAXIMO)).map(([href]) => href), ['/visitas', MUSEO_MAXIMO.compra.url])
-      // Ni la caja ni el ancla: el id sale de content.js, pero sin la página no hay adónde ir.
-      assert.equal(cuantas(home([], MUSEO_MAXIMO), 'educacion-recursos'), 0)
+      assert.deepEqual(enlaces(home([], MUSEO_MAXIMO)), enlaces(html))
+      assert.deepEqual(enlaces(home()), [['/visitas', accesos.visita]])
     } finally {
       tabla.PAGINAS.educacion = educacion
     }
-    assert.equal(cuantas(home([], MUSEO_MAXIMO), 'Tienda virtual'), 0)
-    // Sin ningún acceso (sin Visitas, Educación ni compra), sin franja.
+    // Sin la página de Visitas (hoy no pasa): con la compra, solo "Tickets"; sin la compra, ningún acceso y sin franja
+    // (Educación no suma ninguno).
     const visitas = tabla.PAGINAS.visitas
     try {
       delete tabla.PAGINAS.visitas
-      delete tabla.PAGINAS.educacion
+      assert.deepEqual(enlaces(home([], MUSEO_MAXIMO)), [[MUSEO_MAXIMO.compra.url, contenido.navegacion.entradas]])
       assert.equal(cuantas(home(), `aria-label="${accesos.etiqueta}"`), 0)
     } finally {
       tabla.PAGINAS.visitas = visitas
-      tabla.PAGINAS.educacion = educacion
     }
+    // Los textos que dejaron de usarse quedan en content.js, sin uso (como C1, V2 y R7): no se borran.
+    assert.equal(accesos.recursos, 'Recursos educativos')
   })
 
   test('Novedades: sin novedades no hay sección; con una, la tarjeta sin botones; con seis, el carrusel con las flechas a los costados listas para hidratar y sin contador', () => {
@@ -2113,20 +2362,15 @@ describe('Layout, header, menú y pie (sin base)', () => {
     assert.match(texto.at(-1), /^lg:pt-(52|\[10\.5rem\])$/, id)
   }
   /**
-   * La bajada del hero de una página interna: debajo de 32rem, 16/24 con su halo en rem (la de la Home de celular);
-   * desde 32rem, 32 px con el interlineado normal y el halo de la de la Home (A11Y-01); desdeLg, su interlineado ahí;
-   * anchos, sus anchos máximos (la de Divulgación, en una columna de 320 debajo de 32rem: VREN-01).
+   * La bajada del hero de una página interna (Divulgación, Circuitos y Recorrer San Juan), con su lista de clases ENTERA:
+   * debajo de 32rem no se muestra (los cuadros de celular del 22/12/2026 no la traen); desde ahí, 32 px a todo el ancho
+   * con el interlineado normal y el halo de la de la Home (A11Y-01); desde lg, 840 de ancho y su interlineado (desdeLg).
    */
-  function comprobarBajadaDeHero(clases, desdeLg, anchos = ['max-w-none', 'lg:max-w-[52.5rem]']) {
-    assert.deepEqual(clases.filter((c) => /(^|:)max-w-/.test(c)), anchos)
-    const esperadas = [
-      'mt-4', 'text-base', 'leading-6', 'min-[32rem]:text-[2rem]',
-      'min-[32rem]:leading-normal', SOMBRA_BAJADA_CELULAR, `min-[32rem]:${SOMBRA_BAJADA}`, desdeLg,
-    ]
-    for (const c of esperadas) assert.ok(clases.includes(c), `${c} en ${clases.join(' ')}`)
-    // Lo de antes del cuadro de celular (20/30 debajo de 32rem y el halo en em en todos los anchos), ya no.
-    for (const c of ['text-[1.25rem]', 'leading-normal', SOMBRA_BAJADA]) assert.ok(!clases.includes(c), `sobra ${c} en ${clases.join(' ')}`)
-    assert.deepEqual(clases.filter((c) => /(^|:)leading-/.test(c)), ['leading-6', 'min-[32rem]:leading-normal', desdeLg])
+  function comprobarBajadaDeHero(clases, desdeLg) {
+    assert.deepEqual(clases, [
+      'mx-auto', 'mt-4', 'max-w-none', 'max-[32rem]:hidden', 'text-center', 'text-[2rem]', 'leading-normal', 'font-normal',
+      'text-paper', SOMBRA_BAJADA, 'lg:max-w-[52.5rem]', desdeLg,
+    ])
   }
   /** El header de una página con o sin foto debajo (sobreFoto: los logos no se invierten con colores forzados). */
   const logosDelHeader = (html) => sinDialogo(delHeader(html)).match(/<img [^>]*>/g)
@@ -2254,6 +2498,7 @@ describe('Layout, header, menú y pie (sin base)', () => {
       divulgacion: h1De(pagina({ pagina: 'divulgacion', ruta: '/divulgacion', museo: MUSEO_VACIO, datos: { novedades: [] } })),
       educacion: h1De(pagina({ pagina: 'educacion', ruta: '/educacion', museo: MUSEO_VACIO, datos: {} })),
       circuitos: h1De(pagina({ pagina: 'circuitos', ruta: '/circuitos', museo: MUSEO_VACIO, datos: {} })),
+      recorrer: h1De(pagina({ pagina: 'recorrer-san-juan', ruta: '/recorrer-san-juan', museo: MUSEO_VACIO, datos: {} })),
       elMuseo: h1De(pagina({ pagina: 'el-museo', ruta: '/el-museo', museo: MUSEO_VACIO, datos: {} })),
       ficha: h1De(pagina({ pagina: 'muestra', ruta: '/exposiciones/x', museo: MUSEO_VACIO, datos: { titulo: 'Herrerasaurus ischigualastensis' } })),
       noEncontrada: h1De(pagina({ pagina: 'no-encontrada', ruta: '/no-existe', museo: MUSEO_VACIO })),
@@ -2266,9 +2511,9 @@ describe('Layout, header, menú y pie (sin base)', () => {
       assert.deepEqual(clases.filter((c) => /(^|:)text-\[/.test(c)), ['text-[1.75rem]', 'min-[32rem]:text-[3rem]', 'md:text-[4rem]'], nombre)
       assert.deepEqual(clases.filter((c) => /(^|:)leading-/.test(c)), ['leading-8', 'min-[32rem]:leading-[1.125]'], nombre)
     }
-    // El halo pegado a las letras de los h1 de los ocho hero, en rem (no se achica con la letra del celular; desde md
+    // El halo pegado a las letras de los h1 de los nueve hero, en rem (no se achica con la letra del celular; desde md
     // es el de antes); las fichas y la 404, sin foto detrás, sin sombra.
-    const conHero = ['hero', 'novedades', 'contacto', 'visitas', 'divulgacion', 'educacion', 'circuitos', 'elMuseo']
+    const conHero = ['hero', 'novedades', 'contacto', 'visitas', 'divulgacion', 'educacion', 'circuitos', 'recorrer', 'elMuseo']
     for (const nombre of conHero) {
       assert.ok(casos[nombre].includes(SOMBRA_H1_PAGINA) && !casos[nombre].includes(SOMBRA_H1), `${nombre}: ${casos[nombre].join(' ')}`)
     }
@@ -2658,12 +2903,12 @@ describe('Layout, header, menú y pie (sin base)', () => {
     assert.ok(hero.titulo.includes('\n'))
     comprobarHero(main, 'divulgacion-titulo', hero.titulo, hero.imagen)
     const heroHtml = seccion(main, 'divulgacion-titulo')
-    // La bajada: un <p> debajo del h1, a 16 (mt-4), en la caja de 840; 16/24 debajo de 32rem y, desde ahí, 32 px con el
-    // halo de la de la Home (A11Y-01), en 32/56 desde lg.
+    // La bajada: un <p> debajo del h1, a 16 (mt-4), en la caja de 840; oculta debajo de 32rem (el cuadro de celular,
+    // 3774:11711, no la trae) y, desde ahí, 32 px con el halo de la de la Home (A11Y-01), en 32/56 desde lg.
     const bajada = new RegExp(`<p class="([^"]*)">${hero.bajada}</p>`).exec(heroHtml)
     assert.ok(bajada, 'la bajada')
     const clasesBajada = bajada[1].split(' ')
-    comprobarBajadaDeHero(clasesBajada, 'lg:leading-[1.75]', ['max-w-[20rem]', 'min-[32rem]:max-w-none', 'lg:max-w-[52.5rem]'])
+    comprobarBajadaDeHero(clasesBajada, 'lg:leading-[1.75]')
     assert.ok(heroHtml.indexOf('</h1>') < heroHtml.indexOf(hero.bajada))
     // Sin posición de celular: la foto, como en escritorio.
     assert.equal(hero.imagen.posicionMovil, undefined)
@@ -2703,13 +2948,27 @@ describe('Layout, header, menú y pie (sin base)', () => {
         const clase = parrafo.secundario ? 'text-muted' : 'text-paper'
         assert.match(html, new RegExp(`<p class="text-lg leading-\\[1\\.875rem\\] font-normal ${clase} [^"]*">${parrafo.texto}</p>`), parrafo.texto)
       }
-      // Dos columnas de 600 con 80 entre sí desde lg; la foto 10:7 con esquinas de 16, lazy y con prioridad baja.
-      assert.ok(html.includes('<div class="mt-12 grid gap-8 lg:grid-cols-2 lg:gap-x-20">'), b.id)
+      // Debajo de md, una columna; de md a lg, dos; desde lg, dos de 600 con 80 entre sí. La foto, 420 de alto debajo de
+      // lg y 10:7 desde ahí, con esquinas de 16, lazy y con prioridad baja.
+      assert.ok(html.startsWith(`<section aria-labelledby="${b.id}" class="${AIRE_CUADRO}">`), b.id)
+      assert.ok(html.includes(`<div class="${GRILLA_BLOQUE}">`), b.id)
       const fotos = html.match(/<img [^>]*>/g)
       assert.equal(fotos.length, 1, b.id)
-      for (const a of ['loading="lazy"', 'decoding="async"', 'fetchPriority="low"', `alt="${b.imagen.alt}"`, 'aspect-[10/7]', 'rounded-2xl', 'object-cover']) {
+      for (const a of ['loading="lazy"', 'decoding="async"', 'fetchPriority="low"', `alt="${b.imagen.alt}"`, `class="${FOTO_BLOQUE}"`, `sizes="${SIZES_FOTO_BLOQUE}"`]) {
         assert.ok(fotos[0].includes(a), `${b.id}: ${a}`)
       }
+      // Debajo de lg, otra foto (la de Circuitos, más abierta): la de escritorio, recortada en vertical, deja afuera la
+      // cabeza de la paleontóloga. Un <picture> que es UNA celda de la grilla (con display: contents, el <source> contaba
+      // como otra y la foto caía al renglón de abajo) con un solo <source>, el mismo sizes y la de escritorio en el <img>.
+      const picture = /<picture class="([^"]*)"><source ([^>]*)\/><img /.exec(html)
+      assert.ok(picture, `${b.id}: el <picture>`)
+      assert.equal(picture[1], 'block min-w-0', b.id)
+      assert.ok(picture[2].includes('media="(width &lt; 64rem)"'), picture[2])
+      assert.match(picture[2], /srcSet="[^"]*bloque-ciencia-600[^"]* 600w, [^"]*bloque-ciencia-880[^"]* 880w"/)
+      assert.ok(picture[2].includes(`sizes="${b.imagen.sizes}"`), picture[2])
+      assert.match(fotos[0], /src="[^"]*bloque-divulgacion-600/)
+      assert.equal(cuantas(html, '<picture'), 1, b.id)
+      assert.equal(cuantas(html, '<source'), 1, b.id)
     }
     // El alt de la foto de relleno, repetida en los cuatro bloques (T7 de la tanda 1, 16/11/2026): solo el primer
     // bloque lo lleva; en los otros tres va vacío (decorativa), así el lector de pantalla no la anuncia cuatro veces.
@@ -2746,12 +3005,13 @@ describe('Layout, header, menú y pie (sin base)', () => {
     const news = seccion(main, 'divulgacion-newsletter')
     assert.match(news, new RegExp(`<h2 id="divulgacion-newsletter" class="[^"]*font-thin[^"]*">${newsletter.titulo}</h2><p class="text-lg leading-7 font-normal text-muted text-pretty mt-4 max-w-none">${newsletter.bajada}</p>`))
     assert.equal(cuantas(news, 'font-mono text-sm leading-5 font-medium text-paper uppercase'), 0)
-    // El mismo margen de scroll que el h2 de "Recursos educativos" de Educación (SeccionRecursos.jsx: T6 de la tanda 1).
-    assert.deepEqual(clasesDe(news, /<h2 id="divulgacion-newsletter" class="([^"]*)"/).filter((c) => /(^|:)scroll-m/.test(c)), ['scroll-mt-25', 'lg:scroll-mt-29'])
+    // El mismo margen de scroll que el h2 con rótulo de SeccionRecursos.jsx ("Propuesta pedagógica y talleres" de
+    // Educación; T6 de la tanda 1).
+    assert.deepEqual(clasesDe(news, /<h2 id="divulgacion-newsletter" class="([^"]*)"/).filter((c) => /(^|:)scroll-m/.test(c)), ['scroll-mt-23', 'md:scroll-mt-25', 'lg:scroll-mt-29'])
     const tarjetas = [...news.matchAll(/<li class="([^"]*)"><span class="flex size-12 [^"]*bg-caja[^"]*"><svg [^>]*class="shrink-0 size-6 text-naranja"[\s\S]*?<\/svg><\/span><div class="flex flex-col gap-2"><h3 class="font-mono text-xs [^"]*">([^<]*)<\/h3><p class="text-base [^"]*text-muted[^"]*">([^<]*)<\/p><\/div><p class="flex items-center gap-2 font-mono text-sm leading-5 font-normal text-paper">([^<]*)<svg [^>]*aria-hidden="true"/g)]
     assert.deepEqual(tarjetas.map((m) => [m[2], m[3], m[4]]), newsletter.tarjetas.map((t) => [t.titulo, t.texto, t.accion]))
-    for (const m of tarjetas) for (const c of ['lg:px-6', 'lg:py-10', 'xl:px-10', 'gap-6']) assert.ok(m[1].split(' ').includes(c), c)
-    assert.ok(news.includes('<ul class="mt-12 grid gap-10 lg:grid-cols-3">'))
+    for (const m of tarjetas) assert.equal(m[1], TARJETA_RECURSOS)
+    assert.ok(news.includes(`<ul class="${LISTA_RECURSOS}">`))
     for (const t of ['<a', '<button', '<input', '<form']) assert.equal(cuantas(news, t), 0, t)
     // DV9: en todo el <main>, ningún enlace sin destino ni con "#" (sin novedades, el único es "Coordinar visita"), y
     // ningún botón (sin novedades no hay carrusel).
@@ -2838,12 +3098,13 @@ describe('Layout, header, menú y pie (sin base)', () => {
     }
   })
 
-  // --- Educación (tablero "Web", Figma 2846:1561; decisiones IN1 a IN10 del desarrollador, 06/11/2026) ---
+  // --- Educación (tablero "Web", Figma 2846:1561; decisiones IN1 a IN10 del desarrollador, 06/11/2026; desde el
+  // 22/12/2026, los cuadros de después de la reunión, 3766:2527 y 3766:3205: RE1, RE3) ---
   const educacionCon = (museo = MUSEO_VACIO) => pagina({ pagina: 'educacion', ruta: '/educacion', museo, datos: {} })
   /** Lo que nunca va en el <main>: el selector de idioma, las erratas, "pendiente" y controles sin destino. */
-  const NUNCA_EN_EDUCACION = ['Contenido pendiente', 'Es (Arg)', 'Tikets', 'Videos Educativos', 'triásico', 'href="#"', '<button', '<form', '<input']
+  const NUNCA_EN_EDUCACION = ['Contenido pendiente', 'Es (Arg)', 'Tikets', 'triásico', 'href="#"', '<a ', '<button', '<form', '<input']
 
-  test('Educación (IN1, IN6, IN7): el hero sin bajada, sobreFoto, y las tres secciones en el orden del tablero', () => {
+  test('Educación (RE1): el hero sin bajada, sobreFoto, y las dos secciones en el orden de los cuadros', () => {
     const { hero, escolares, recursos } = contenido.educacion
     const html = educacionCon()
     const main = delMain(html)
@@ -2861,7 +3122,8 @@ describe('Layout, header, menú y pie (sin base)', () => {
     assert.equal(cuantas(heroHtml, '<p'), 0)
     // sobreFoto: los logos del header no se invierten con colores forzados (A11Y-08).
     for (const img of logosDelHeader(html)) assert.ok(!img.includes('data-logo-blanco'), img.slice(0, 120))
-    // El orden: el hero, "Visitas Escolares" y "Recursos educativos"; 3 secciones, 2 h2 y 3 h3 (las tarjetas).
+    // El orden: el hero, "Visitas Escolares" y "Propuesta pedagógica y talleres", y nada más: 3 secciones, 2 h2 y 3 h3
+    // (las tarjetas).
     const ids = ['educacion-titulo', escolares.id, recursos.id]
     assert.deepEqual(ids, ['educacion-titulo', 'educacion-visitas', 'educacion-recursos'])
     const orden = ids.map((id) => main.indexOf(`<section aria-labelledby="${id}"`))
@@ -2869,15 +3131,17 @@ describe('Layout, header, menú y pie (sin base)', () => {
     assert.equal(cuantas(main, '<section'), 3)
     assert.equal(cuantas(main, '<h2'), 2)
     assert.equal(cuantas(main, '<h3'), 3)
+    assert.ok(main.endsWith('</section></main>'), main.slice(-120))
     // La página se marca en el menú (y no lee la base: sus datos son {}).
     assert.equal(cuantas(delHeader(html), 'aria-current="page"'), 2)
-    // (En el <main>: el header tiene el botón "Menú" del celular.)
+    // IN2 y RE3: en todo el <main>, ningún enlace ni botón. (El header tiene el botón "Menú" del celular.)
     for (const texto of NUNCA_EN_EDUCACION) assert.equal(cuantas(main, texto), 0, texto)
   })
 
-  test('Educación (IN1, IN2, IN6): "Visitas Escolares" con el rótulo, los párrafos, la lista, "Coordinar visita" a Contacto y la foto de los chicos', () => {
+  test('Educación (RE3): "Visitas Escolares" con el rótulo, los párrafos, la lista, "Reservar turno" como texto y la foto de los chicos', () => {
     const { escolares } = contenido.educacion
     const html = seccion(delMain(educacionCon()), 'educacion-visitas')
+    assert.ok(html.startsWith(`<section aria-labelledby="educacion-visitas" class="${AIRE_CUADRO}">`))
     assert.match(html, new RegExp(`<p class="font-mono text-sm leading-5 font-medium text-paper uppercase">${escolares.rotulo}</p>`))
     const h2 = /<h2 id="educacion-visitas" class="([^"]*)">([^<]*)<\/h2>/.exec(html)
     assert.ok(h2)
@@ -2885,7 +3149,9 @@ describe('Layout, header, menú y pie (sin base)', () => {
     for (const c of ['font-thin', 'min-[32rem]:text-[4rem]']) assert.ok(h2[1].split(' ').includes(c), c)
     // A 24 del rótulo desde lg y a 16 debajo.
     assert.deepEqual(margenesDeArriba(h2[1].split(' ')), ['mt-4', 'lg:mt-6'])
+    // El segundo párrafo, el de los cuadros (hasta el 21/12/2026, "Contactanos para coordinar fecha…").
     assert.equal(escolares.parrafos.length, 2)
+    assert.equal(escolares.parrafos[1].texto, 'Reservá el turno de tu escuela desde el formulario online.')
     for (const parrafo of escolares.parrafos) {
       const clase = parrafo.secundario ? 'text-muted' : 'text-paper'
       assert.match(html, new RegExp(`<p class="text-lg leading-\\[1\\.875rem\\] font-normal ${clase} [^"]*">${parrafo.texto}</p>`), parrafo.texto)
@@ -2895,13 +3161,26 @@ describe('Layout, header, menú y pie (sin base)', () => {
     assert.ok(lista, 'la lista')
     assert.deepEqual([...lista[2].matchAll(/<li>([^<]*)<\/li>/g)].map((m) => m[1]), ['Nivel inicial', 'Primaria', 'Secundaria', 'Nivel superior'])
     assert.ok(lista[1].replaceAll('&amp;', '&').replaceAll('&gt;', '>').split(' ').includes('[&>li]:before:size-1.5'))
-    // "Coordinar visita" a Contacto (IN2), con la flecha aria-hidden.
-    assert.match(html, /<a href="\/contacto" class="inline-flex min-h-11 [^"]* -my-2 self-start">Coordinar visita<svg [^>]*aria-hidden="true"/)
-    assert.equal(cuantas(html, '<a '), 1)
-    // La foto: los chicos de guardapolvo (R-B), 10:7, lazy y con prioridad baja, en 600 y 1140.
+    // "Reservar turno" (RE3): texto con la flecha, sin destino, ni enlace ni botón; ya no "Coordinar visita".
+    assert.deepEqual(escolares.enlace, { texto: 'Reservar turno', url: null })
+    assert.match(html, ACCION_COMO_TEXTO('Reservar turno'))
+    assert.equal(cuantas(html, 'Coordinar visita'), 0)
+    // Con una dirección en su fila pasa a ser el enlace de siempre, sin tocar la página.
+    try {
+      escolares.enlace.url = 'https://example.com/turnos'
+      const con = seccion(delMain(educacionCon()), 'educacion-visitas')
+      assert.match(con, /<a href="https:\/\/example\.com\/turnos" class="inline-flex min-h-11 [^"]* -my-2 self-start">Reservar turno<svg [^>]*aria-hidden="true"/)
+      assert.equal(cuantas(con, '<a '), 1)
+    } finally {
+      escolares.enlace.url = null
+    }
+    // La foto: los chicos de guardapolvo (R-B), 420 de alto debajo de lg y 10:7 desde ahí, lazy y con prioridad baja, en
+    // 600 y 1140, la misma en todos los anchos.
+    assert.ok(html.includes(`<div class="${GRILLA_BLOQUE}">`))
+    assert.equal(cuantas(html, '<picture'), 0)
     const fotos = html.match(/<img [^>]*>/g)
     assert.equal(fotos.length, 1)
-    for (const a of ['loading="lazy"', 'decoding="async"', 'fetchPriority="low"', `alt="${escolares.imagen.alt}"`, 'aspect-[10/7]', 'rounded-2xl', 'object-cover']) {
+    for (const a of ['loading="lazy"', 'decoding="async"', 'fetchPriority="low"', `alt="${escolares.imagen.alt}"`, `class="${FOTO_BLOQUE}"`, `sizes="${SIZES_FOTO_BLOQUE}"`]) {
       assert.ok(fotos[0].includes(a), a)
     }
     assert.match(escolares.imagen.alt, /guardapolvo/)
@@ -2909,71 +3188,44 @@ describe('Layout, header, menú y pie (sin base)', () => {
     assert.ok(fotos[0].includes('educacion-escolares-600'))
   })
 
-  test('Educación (IN1, IN2, IN3): "Recursos educativos" con el rótulo a 16, la bajada y tres tarjetas con el ícono en crema y la acción como texto', () => {
+  test('Educación (RE1): "Propuesta pedagógica y talleres" con sus tres tarjetas y sus acciones como texto; nada de los "Recursos educativos" de antes', () => {
     const { recursos } = contenido.educacion
-    const main = delMain(educacionCon())
-    const html = seccion(main, 'educacion-recursos')
-    // El rótulo y, 16 abajo en todos los anchos (mt-4 solo, sin el lg:mt-6 de las demás secciones), el h2; la bajada en
-    // gris a 16.
-    assert.match(html, /<p class="font-mono text-sm leading-5 font-medium text-paper uppercase">Recursos<\/p><h2 id="educacion-recursos" class="([^"]*)">Recursos educativos<\/h2>/)
-    const h2 = clasesDe(html, /<h2 id="educacion-recursos" class="([^"]*)"/)
-    assert.ok(h2.includes('font-thin'), h2.join(' '))
-    assert.deepEqual(margenesDeArriba(h2), ['mt-4'], h2.join(' '))
-    // El h2 es el ancla de la sección ("Recursos educativos" de la franja de la Home lleva a /educacion#educacion-recursos:
-    // T6 de la tanda 1, 16/11/2026). Su margen de scroll: los 36 del rótulo (el renglón de 20 y los 16 hasta el h2) más
-    // el aire de la sección (64; 80 desde lg), así al llegar la ventana arranca en el borde de la sección.
-    assert.deepEqual(h2.filter((c) => /(^|:)scroll-m/.test(c)), ['scroll-mt-25', 'lg:scroll-mt-29'], h2.join(' '))
-    assert.match(main, /<section aria-labelledby="educacion-recursos" class="py-16 lg:py-20">/)
-    // La cuenta de ese margen sale también del renglón del rótulo (VS-04 de la verificación de la tanda 1, 16/11/2026):
-    // leading-5 (20) + el mt-4 del h2 (16) + el aire de la sección (py-16, 64; lg:py-20, 80) = 100 y 116 px, que son
-    // scroll-mt-25 y lg:scroll-mt-29 (en unidades de Tailwind: 5 + 4 + 16 y 5 + 4 + 20). La expresión de arriba ya
-    // compara la clase entera del rótulo, pero no dice por qué importa: si cambia ROTULO_SECCION (tablero.js) y alguien
-    // pone al día esa expresión, esto avisa que hay que rehacer ANCLA (SeccionRecursos.jsx). El rótulo, sin margen ni
-    // padding propios arriba o abajo (sumarían a la cuenta).
-    const rotuloDeRecursos = clasesDe(html, /<p class="([^"]*)">Recursos<\/p><h2 id="educacion-recursos" /)
-    // Un solo renglón de 20 (leading-5, sin variantes: un lg:leading-7 lo cambiaría desde lg) y sin bordes arriba o
-    // abajo (un border-b-4 sumaría 4 px a la cuenta): RT-05 de la re-verificación, 17/11/2026, con includes() pasaban.
-    assert.deepEqual(
-      rotuloDeRecursos.filter((c) => /(^|:)(leading-|border(-[ytb])?(-\d+)?$)/.test(c)),
-      ['leading-5'],
-      `el renglón del rótulo ya no es solo leading-5, o tiene un borde arriba o abajo (${rotuloDeRecursos.join(' ')}): hay que rehacer el margen de scroll del h2 (ANCLA, en SeccionRecursos.jsx)`,
-    )
-    assert.deepEqual(rotuloDeRecursos.filter((c) => /(^|:)-?[mp][ytb]?-/.test(c)), [], 'el rótulo con margen o padding propios arriba o abajo: hay que rehacer el margen de scroll del h2 (ANCLA, en SeccionRecursos.jsx)')
-    // Lo que npm test no mira (también VS-04): estas pruebas leen el HTML del servidor, no el CSS construido. Que la
-    // tarjeta de los documentales de El Museo (T4 de la tanda 1; su prueba, más abajo) mida el ancho entero sin
-    // JavaScript y al imprimir depende de que noscript:w-full y print:w-full queden en el CSS después de
-    // w-[min(100%,24rem)] (al 16/11/2026, quedan): esos dos modos se comprueban en el navegador, no en npm test
-    // (tools/salida/tanda-1/v-sitio/herr/v-t4-geo.mjs, modos nojs e imprimir; no versionado).
-    assert.ok(html.includes(`<p class="text-lg leading-7 font-normal text-muted text-pretty mt-4 max-w-none">${recursos.bajada}</p>`))
-    // Las tarjetas: el ícono en crema (sin text-naranja), el h3, el texto en gris y la acción como texto con la flecha.
-    const tarjetas = [...html.matchAll(/<li class="([^"]*)"><span class="flex size-12 [^"]*bg-caja[^"]*text-paper"><svg [^>]*class="shrink-0 size-6"[\s\S]*?<\/svg><\/span><div class="flex flex-col gap-2"><h3 class="font-mono text-xs [^"]*">([^<]*)<\/h3><p class="text-base [^"]*text-muted[^"]*">([^<]*)<\/p><\/div><p class="flex items-center gap-2 font-mono text-sm leading-5 font-normal text-paper">([^<]*)<svg [^>]*aria-hidden="true"/g)]
-    assert.deepEqual(tarjetas.map((m) => [m[2], m[3], m[4]]), [
-      ['Guías didácticas', 'Material educativo descargable para docentes: nivel inicial, primaria, secundaria y universidad.', 'Ver guías'],
-      ['Videos educativos', 'Contenido audiovisual sobre paleontología y geología del Triásico: conferencias y documentales.', 'Ver videos'],
-      ['Biblioteca digital', 'Acceso a publicaciones científicas del MuPa: artículos, libros y tesis.', 'Explorar'],
-    ])
-    for (const m of tarjetas) for (const c of ['lg:px-6', 'lg:py-10', 'xl:px-10', 'gap-6']) assert.ok(m[1].split(' ').includes(c), c)
-    assert.equal(cuantas(html, 'text-naranja'), 0)
-    assert.ok(html.includes('<ul class="mt-12 grid gap-10 lg:grid-cols-3">'))
-    // IN3: cada tarjeta con la forma de una fila, sin url (la acción va como texto).
-    for (const t of recursos.tarjetas) assert.deepEqual(Object.keys(t), ['icono', 'titulo', 'texto', 'accion', 'url'])
-    assert.ok(recursos.tarjetas.every((t) => t.url === null))
-    for (const t of ['<a', '<button', '<input', '<form']) assert.equal(cuantas(html, t), 0, t)
-    // IN2: en todo el <main>, el único enlace es "Coordinar visita"; ningún botón ni "#".
-    assert.deepEqual(anclas(main), ['/contacto'])
-    assert.equal(cuantas(main, '<button'), 0)
-    for (const texto of NUNCA_EN_EDUCACION) assert.equal(cuantas(main, texto), 0, texto)
-  })
-
-  test('Educación (IN2): sin la página de Contacto, "Coordinar visita" va como texto (ningún control sin destino)', () => {
-    const contactoPagina = tabla.PAGINAS.contacto
+    for (const museo of [MUSEO_VACIO, MUSEO_MAXIMO]) {
+      const main = delMain(educacionCon(museo))
+      const html = seccion(main, 'educacion-recursos')
+      assert.ok(html.startsWith(`<section aria-labelledby="educacion-recursos" class="${AIRE_CUADRO}">`))
+      // El rótulo a 16 del h2 en todos los anchos (el cuadro de escritorio también) y la bajada en gris.
+      assert.match(html, /<p class="font-mono text-sm leading-5 font-medium text-paper uppercase">Recursos<\/p><h2 id="educacion-recursos" class="[^"]*">Propuesta pedagógica y talleres<\/h2>/)
+      assert.deepEqual(margenesDelH2(html, 'educacion-recursos'), ['mt-4'])
+      assert.ok(html.includes('>Material educativo para preparar la visita y talleres para toda la comunidad</p>'))
+      // Las tres tarjetas, con el ícono en crema en su cuadrado, el título en un h3, el texto y la acción con la flecha.
+      assert.ok(html.includes(`<ul class="${LISTA_RECURSOS}">`))
+      const tarjetas = [...html.matchAll(/<li class="([^"]*)"><span class="flex size-12 [^"]*bg-caja[^"]*"><svg [^>]*class="([^"]*)"[\s\S]*?<\/svg><\/span><div class="flex flex-col gap-2"><h3 class="font-mono text-xs [^"]*">([^<]*)<\/h3><p class="text-base [^"]*text-muted[^"]*">([^<]*)<\/p><\/div><p class="flex items-center gap-2 font-mono text-sm leading-5 font-normal text-paper">([^<]*)<svg [^>]*aria-hidden="true"/g)]
+      assert.deepEqual(tarjetas.map((m) => [m[3], m[4], m[5]]), [
+        ['Material educativo previo a la visita', 'Descargá guías y recursos para trabajar con tus estudiantes antes de venir al museo.', 'Descargar material'],
+        ['Talleres infantiles', 'Actividades para chicas y chicos, programadas para el primer semestre.', 'Ver talleres'],
+        ['Talleres comunitarios', 'Propuestas abiertas a toda la comunidad, programadas para el primer semestre.', 'Ver talleres'],
+      ])
+      for (const m of tarjetas) assert.equal(m[1], TARJETA_RECURSOS)
+      for (const m of tarjetas) assert.ok(!m[2].includes('text-naranja'), m[2])
+      // Lo de antes de la reunión (hasta el 21/12/2026) y lo que quedó para la segunda etapa, en ningún lado.
+      for (const texto of ['Recursos educativos', 'Guías didácticas', 'Videos educativos', 'Biblioteca digital', 'Aula Virtual', 'Capacitación docente', 'material gratuito']) {
+        assert.equal(cuantas(main, texto), 0, texto)
+      }
+      for (const texto of NUNCA_EN_EDUCACION) assert.equal(cuantas(main, texto), 0, texto)
+    }
+    // Cada tarjeta, una fila (IN3), sin destino: con una dirección pasa a ser un enlace, solo ella.
+    for (const t of recursos.tarjetas) {
+      assert.deepEqual(Object.keys(t), ['icono', 'titulo', 'texto', 'accion', 'url'])
+      assert.equal(t.url, null, t.titulo)
+    }
+    const [material] = recursos.tarjetas
     try {
-      delete tabla.PAGINAS.contacto
-      const main = delMain(educacionCon())
-      assert.equal(cuantas(main, '<a'), 0)
-      assert.match(seccion(main, 'educacion-visitas'), /<p class="flex items-center gap-2 font-mono text-base leading-\[1\.8\] text-blanco">Coordinar visita<svg [^>]*aria-hidden="true"/)
+      material.url = 'https://example.com/material.pdf'
+      const con = delMain(educacionCon())
+      assert.deepEqual(anclas(con), ['https://example.com/material.pdf'])
     } finally {
-      tabla.PAGINAS.contacto = contactoPagina
+      material.url = null
     }
   })
 
@@ -2992,8 +3244,8 @@ describe('Layout, header, menú y pie (sin base)', () => {
     assert.equal(hero.titulo, 'Circuitos\npaleontológicos')
     comprobarHero(main, 'circuitos-titulo', hero.titulo, hero.imagen)
     const heroHtml = seccion(main, 'circuitos-titulo')
-    // La bajada: a 16 del h1, en la caja de 840, con el halo, en 32/40 desde lg (no en 32/56, como Divulgación) y en
-    // 16/24 debajo de 32rem.
+    // La bajada: a 16 del h1, en la caja de 840, con el halo, en 32/40 desde lg (no en 32/56, como Divulgación) y oculta
+    // debajo de 32rem (el cuadro de celular, 3774:12087, no la trae).
     assert.equal(hero.bajada, 'Extendé tu visita al MuPa con otros destinos paleontológicos y urbanos de San Juan.')
     const bajada = new RegExp(`<p class="([^"]*)">${hero.bajada}</p>`).exec(heroHtml)
     assert.ok(bajada, 'la bajada')
@@ -3043,12 +3295,15 @@ describe('Layout, header, menú y pie (sin base)', () => {
       // "Coordinar visita" a Contacto (IN2), con la flecha aria-hidden; un solo enlace por circuito.
       assert.match(html, /<a href="\/contacto" class="inline-flex min-h-11 [^"]* -my-2 self-start">Coordinar visita<svg [^>]*aria-hidden="true"/)
       assert.equal(cuantas(html, '<a '), 1)
-      // Dos columnas desde lg; la foto 10:7 con esquinas de 16, lazy y con prioridad baja, en 600 y 880 (desde el
-      // original, R-C), con un alt que no nombra a nadie (IN5).
-      assert.ok(html.includes('<div class="mt-12 grid gap-8 lg:grid-cols-2 lg:gap-x-20">'), id)
+      // Una columna debajo de md y dos desde ahí; la foto, 420 de alto debajo de lg y 10:7 desde ahí, con esquinas de 16,
+      // lazy y con prioridad baja, en 600 y 880 (desde el original, R-C), con un alt que no nombra a nadie (IN5). La misma
+      // en todos los anchos: sin <picture>.
+      assert.ok(html.startsWith(`<section aria-labelledby="${id}" class="${AIRE_CUADRO}">`), id)
+      assert.ok(html.includes(`<div class="${GRILLA_BLOQUE}">`), id)
+      assert.equal(cuantas(html, '<picture'), 0, id)
       const fotos = html.match(/<img [^>]*>/g)
       assert.equal(fotos.length, 1, id)
-      for (const a of ['loading="lazy"', 'decoding="async"', 'fetchPriority="low"', `alt="${d.imagen.alt}"`, 'aspect-[10/7]', 'rounded-2xl', 'object-cover']) {
+      for (const a of ['loading="lazy"', 'decoding="async"', 'fetchPriority="low"', `alt="${d.imagen.alt}"`, `class="${FOTO_BLOQUE}"`, `sizes="${SIZES_FOTO_BLOQUE}"`]) {
         assert.ok(fotos[0].includes(a), `${id}: ${a}`)
       }
       assert.deepEqual([...fotos[0].matchAll(/ (\d+)w/g)].map((m) => Number(m[1])), [600, 880])
@@ -3108,14 +3363,15 @@ describe('Layout, header, menú y pie (sin base)', () => {
   // --- El Museo (tablero "Web", Figma 2823:10228; decisiones IN1 a IN10 del desarrollador, 06/11/2026) ---
   const elMuseoCon = (museo = MUSEO_VACIO) => pagina({ pagina: 'el-museo', ruta: '/el-museo', museo, datos: {} })
   /**
-   * Lo que nunca va en el <main>: el selector de idioma, las erratas del tablero ("Tikets", "Áreas de extensión",
-   * "Director Científico"), "Producción" (D3), la cifra de ejemplo "200" (IN1), el subtítulo de la nota que el tablero
-   * no dibuja, "pendiente" del plan 6.1 y controles sin destino (IN2). Los únicos botones son los dos del carrusel de
-   * documentales del celular (se prueban aparte).
+   * Lo que nunca va en el <main>: el selector de idioma, las erratas del tablero ("Tikets"), "Producción" (D3), la cifra
+   * de ejemplo "200" y los "[—]" de antes de la reunión, "pendiente" del plan 6.1, controles sin destino (IN2) y, desde
+   * el 22/12/2026 (RE1 del desarrollador), nada de Autoridades ni de Nuestro equipo, en ningún ancho. Los únicos botones
+   * son los dos del carrusel de documentales del celular (se prueban aparte).
    */
   const NUNCA_EN_EL_MUSEO = [
-    'Contenido pendiente', 'Es (Arg)', 'Tikets', 'Producción', '>200<', 'Áreas de extensión', 'Director Científico',
-    'Conocé quiénes están detrás', 'href="#"', '<form', '<input',
+    'Contenido pendiente', 'Es (Arg)', 'Tikets', 'Producción', '>200<', '[—]', 'href="#"', '<form', '<input',
+    'Autoridades', 'Liderazgo', 'Nuestro equipo', 'Quiénes trabajan', 'Alcober', 'Martínez', '[Nombre del integrante]', '[Rol]',
+    'el-museo-autoridades', 'el-museo-equipo', 'bg-caja',
   ]
   /**
    * El aire de cada sección (el cuadro de celular, 3123:19747): 120 desde lg, 48 de md a lg y, debajo de md, 64 entre
@@ -3126,23 +3382,18 @@ describe('Layout, header, menú y pie (sin base)', () => {
     'el-museo-cogestion': ['relative', 'overflow-x-clip', 'py-8', 'md:py-12', 'lg:py-30'],
     'el-museo-mision': ['py-8', 'md:py-12', 'lg:py-30'],
     'el-museo-documentales': ['py-8', 'md:py-12', 'lg:py-30'],
-    'el-museo-numeros': ['py-8', 'md:py-12', 'lg:py-30'],
-    'el-museo-autoridades': ['py-8', 'md:py-12', 'lg:py-30'],
-    'el-museo-equipo': ['pt-8', 'pb-10', 'md:py-12', 'lg:py-30'],
+    'el-museo-numeros': ['pt-8', 'pb-10', 'md:py-12', 'lg:py-30'],
   }
   const ID_SECCIONES_EL_MUSEO = [
     'el-museo-presentacion', 'el-museo-cogestion', 'el-museo-mision', 'el-museo-documentales', 'el-museo-numeros',
-    'el-museo-autoridades', 'el-museo-equipo',
   ]
   const h2De = (html, id) => {
     const m = new RegExp(`<h2 id="${id}" class="([^"]*)">([^<]*)</h2>`).exec(html)
     assert.ok(m, id)
     return { clases: m[1].split(' '), texto: m[2] }
   }
-  /** Los recuadros neutros en lugar de un retrato (IN5). */
-  const RECUADRO_EL_MUSEO = '<span aria-hidden="true" class="block size-30 shrink-0 rounded-[1.25rem] bg-caja"></span>'
 
-  test('El Museo (IN1, IN6, IN7): el hero sin bajada, sobreFoto, y las siete secciones en el orden del tablero, con 120 de aire desde lg y el del cuadro de celular debajo', () => {
+  test('El Museo (IN1, IN6, IN7 y RE1): el hero sin bajada, sobreFoto, y las cinco secciones en el orden del tablero, sin Autoridades ni equipo, con 120 de aire desde lg y el del cuadro de celular debajo', () => {
     const m = contenido.elMuseo
     for (const museo of [MUSEO_VACIO, MUSEO_MAXIMO]) {
       const html = elMuseoCon(museo)
@@ -3161,18 +3412,18 @@ describe('Layout, header, menú y pie (sin base)', () => {
       assert.ok(heroHtml.includes('hero-el-museo-1440'))
       // sobreFoto: los logos del header no se invierten con colores forzados (A11Y-08).
       for (const img of logosDelHeader(html)) assert.ok(!img.includes('data-logo-blanco'), img.slice(0, 120))
-      // El orden: el hero y las siete secciones; 8 secciones, 7 h2 y 10 h3 (las dos partes de la cogestión, Misión,
-      // Visión, Valores, los tres documentales y las dos autoridades: los integrantes del equipo, sin encabezado).
+      // El orden: el hero y las cinco secciones; 6 secciones, 5 h2 y 8 h3 (las dos partes de la cogestión, Misión,
+      // Visión, Valores y los tres documentales). "El MuPa en números" es la última.
       const ids = ['el-museo-titulo', ...ID_SECCIONES_EL_MUSEO]
       const orden = ids.map((id) => main.indexOf(`<section aria-labelledby="${id}"`))
       assert.ok(orden.every((i, n) => i >= 0 && (n === 0 || i > orden[n - 1])), orden.join(', '))
-      assert.equal(cuantas(main, '<section'), 8)
-      assert.equal(cuantas(main, '<h2'), 7)
-      assert.equal(cuantas(main, '<h3'), 10)
+      assert.equal(cuantas(main, '<section'), 6)
+      assert.equal(cuantas(main, '<h2'), 5)
+      assert.equal(cuantas(main, '<h3'), 8)
+      assert.ok(main.endsWith('</dl></div></section></main>'), main.slice(-120))
       const titulos = ID_SECCIONES_EL_MUSEO.map((id) => h2De(main, id).texto)
       assert.deepEqual(titulos, [
-        'El MuPa', 'Cómo nos organizamos', 'Misión y visión', 'Haciendo el MuPa', 'El MuPa en números', 'Autoridades',
-        'Nuestro equipo',
+        'El MuPa', 'Cómo nos organizamos', 'Misión y visión', 'Haciendo el MuPa', 'El MuPa en números',
       ])
       // 120 de aire arriba y abajo desde lg en todas (el tablero de esta página; las demás, 80); 48 de md a lg; debajo de
       // md, el del cuadro de celular (64 entre secciones, 48 arriba de la primera y 40 debajo de la última).
@@ -3180,19 +3431,15 @@ describe('Layout, header, menú y pie (sin base)', () => {
       for (const [id, aire] of Object.entries(AIRE_EL_MUSEO)) {
         assert.deepEqual(clasesDe(main, new RegExp(`<section aria-labelledby="${id}" class="([^"]*)"`)), aire, id)
       }
-      // El rótulo antes del h2: a 16 en todos los anchos (mt-4) en Cogestión, Haciendo el MuPa, Autoridades y Nuestro
-      // equipo; en El MuPa, a 24 desde lg y a 16 debajo, como las demás secciones del sitio; Misión y visión y los
-      // números, sin rótulo. El del equipo, centrado debajo de md (el cuadro de celular).
+      // El rótulo antes del h2: a 16 en todos los anchos (mt-4) en Cogestión y Haciendo el MuPa; en El MuPa, a 24 desde
+      // lg y a 16 debajo, como las demás secciones del sitio; Misión y visión y los números, sin rótulo.
       const rotulos = {
         'el-museo-presentacion': [m.presentacion.rotulo, ['mt-4', 'lg:mt-6']],
         'el-museo-cogestion': [m.cogestion.rotulo, ['mt-4']],
         'el-museo-documentales': [m.documentales.rotulo, ['mt-4']],
-        'el-museo-autoridades': [m.autoridades.rotulo, ['mt-4']],
-        'el-museo-equipo': [m.equipo.rotulo, ['mt-4']],
       }
       for (const [id, [rotulo, margenes]] of Object.entries(rotulos)) {
-        const centro = id === 'el-museo-equipo' ? ' max-md:text-center' : ''
-        assert.ok(seccion(main, id).includes(`<p class="font-mono text-sm leading-5 font-medium text-paper uppercase${centro}">${rotulo}</p><h2 id="${id}"`), id)
+        assert.ok(seccion(main, id).includes(`<p class="font-mono text-sm leading-5 font-medium text-paper uppercase">${rotulo}</p><h2 id="${id}"`), id)
         const { clases } = h2De(main, id)
         assert.ok(clases.includes('font-thin'), `${id}: ${clases.join(' ')}`)
         assert.deepEqual(margenesDeArriba(clases), margenes, `${id}: ${clases.join(' ')}`)
@@ -3273,7 +3520,7 @@ describe('Layout, header, menú y pie (sin base)', () => {
     for (const parte of cogestion.partes) assert.deepEqual(Object.keys(parte), ['rotulo', 'institucion', 'intro', 'items'])
   })
 
-  test('El Museo (IN1, IN2): Misión y visión con siete Valores que no son controles; los documentales en una fila desde md y, debajo, un carrusel de a uno con sus controles; el "play" decorado; los números con "[—]"', () => {
+  test('El Museo (IN1, IN2): Misión y visión con siete Valores que no son controles; los documentales en una fila desde md y, debajo, un carrusel de a uno con sus controles; el "play" decorado; los números, con sus cifras y sus etiquetas (RE1)', () => {
     const { mision, documentales, numeros } = contenido.elMuseo
     const main = delMain(elMuseoCon())
     // Misión y visión: el rótulo de cada una en h3 y su texto en 20/32; "Valores" en h3 Thin 40/52 y las siete píldoras,
@@ -3320,6 +3567,11 @@ describe('Layout, header, menú y pie (sin base)', () => {
     assert.deepEqual([...d.matchAll(/<h3 class="[^"]*">([^<]*)<\/h3>/g)].map((x) => x[1]), documentales.lista.map((x) => x.titulo))
     for (const doc of documentales.lista) assert.equal(cuantas(main, `>${doc.titulo}<`), 1, doc.titulo)
     assert.equal(cuantas(d, '<li class="group relative w-[min(100%,24rem)] min-w-0 shrink-0 snap-start noscript:w-full print:w-full md:w-auto">'), 3)
+    // Lo que npm test no mira (VS-04 de la verificación de la tanda 1; hasta el 21/12/2026 esta nota iba en la prueba de
+    // "Recursos educativos" de Educación): estas pruebas leen el HTML del servidor, no el CSS construido. Que la tarjeta
+    // mida el ancho entero sin JavaScript y al imprimir depende de que noscript:w-full y print:w-full queden en el CSS
+    // después de w-[min(100%,24rem)] (al 16/11/2026, quedan): esos dos modos se comprueban en el navegador, no en npm
+    // test (tools/salida/tanda-1/v-sitio/herr/v-t4-geo.mjs, modos nojs e imprimir; no versionado).
     // El tope es el de la tarjeta de Novedades (CarruselNovedades.jsx), y ninguna quedó con el ancho de antes.
     assert.match(seccion(home([novedad(1), novedad(2)]), 'novedades-titulo'), /<li class="w-\[min\(100%,24rem\)\] shrink-0 snap-start /)
     assert.equal(cuantas(d, '<li class="group relative w-full '), 0)
@@ -3365,114 +3617,188 @@ describe('Layout, header, menú y pie (sin base)', () => {
       assert.equal(doc.url, null)
     }
     // El MuPa en números: el h2 centrado y una lista de definiciones con la etiqueta (dt) y la cifra (dd, arriba con
-    // order-first); "[—]" en las cuatro (IN1: el tablero dice "200"); "Área de extensión" (la errata, corregida).
+    // order-first). Las cifras y las etiquetas, las de los cuadros del 22/12/2026 (3766:4432): las dos "a confirmar" lo
+    // dicen en todos los anchos (rutas-check las cuenta como relleno), y "m²" va con el espacio y el dos en alto.
     const n = seccion(main, 'el-museo-numeros')
     assert.ok(h2De(n, 'el-museo-numeros').clases.includes('text-center'))
-    assert.deepEqual([...n.matchAll(/<dt class="[^"]*">([^<]*)<\/dt>/g)].map((x) => x[1]), ['Área de extensión', 'Piezas fósiles', 'Dispositivos interactivos', 'Científicos e investigadores'])
+    assert.deepEqual([...n.matchAll(/<dt class="[^"]*">([^<]*)<\/dt>/g)].map((x) => x[1]), [
+      'Áreas de extensión', 'Piezas fósiles (cifra a confirmar)', 'Dispositivos interactivos (cifra a confirmar)', 'Científicos e investigadores',
+    ])
     const cifras = [...n.matchAll(/<dd class="([^"]*)">([^<]*)<\/dd>/g)]
-    assert.deepEqual(cifras.map((x) => x[2]), ['[—]', '[—]', '[—]', '[—]'])
-    // La cifra a 64/72 en todos los anchos (el cuadro de celular también; era 36 debajo de 32rem).
+    assert.deepEqual(cifras.map((x) => x[2]), ['12.000 m²', '+5.000', '+40', '+30'])
+    // El tamaño de la cifra, con su lista de clases ENTERA: "12.000 m²" (6,46 em) tiene que entrar en su columna en
+    // todos los anchos. 48 en el celular (40 o menos debajo de 23rem), 32 desde lg, 40 desde xl y 48 desde 1440, donde
+    // la columna de 320 la aguanta; con 64, como el cuadro de celular, se salía de la pantalla.
     for (const [, clases] of cifras) {
-      const lista = clases.split(' ')
-      for (const cl of ['order-first', 'font-hero', 'font-[weight:755]', 'text-[4rem]', 'leading-[1.125]']) assert.ok(lista.includes(cl), cl)
-      for (const cl of ['text-[2.25rem]', 'min-[32rem]:text-[4rem]']) assert.ok(!lista.includes(cl), cl)
+      assert.deepEqual(clases.split(' '), [
+        'order-first', 'font-hero', 'text-[length:min(2.5rem,14.5vw)]', 'leading-[1.5]', 'min-[23rem]:text-[3rem]', 'lg:text-[2rem]',
+        'xl:text-[2.5rem]', 'min-[90rem]:text-[3rem]', 'font-[weight:755]', '[font-stretch:130%]', 'text-paper', 'wrap-break-word',
+      ])
     }
     // Cuatro columnas desde lg, dos de md a lg y una debajo de md (el cuadro de celular; con una, los rótulos entran con
     // la letra agrandada, VDIS-01); 24 debajo del h2 en el celular. La palabra que igual no entre se parte.
     assert.ok(n.includes('<dl class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:mt-16 lg:grid-cols-4">'))
-    // Cada cifra: 40 arriba y abajo en todos los anchos (180 de alto en el celular), 8 a los costados debajo de lg y 24
-    // desde lg, con la línea entre columnas solo desde lg.
-    for (const [, clases] of n.matchAll(/<div class="([^"]*)"><dt/g)) {
-      assert.deepEqual(clases.split(' '), ['flex', 'min-w-0', 'flex-col', 'gap-2', 'px-2', 'py-10', 'text-center', 'lg:px-6', 'lg:not-last:border-r', 'lg:border-line'])
+    // Cada cifra: 40 arriba y abajo en todos los anchos (180 de alto en el celular), sin padding a los costados (la cifra
+    // más larga usa el ancho entero de su columna), con la línea entre columnas solo desde lg. La etiqueta, con 8 a los
+    // costados y balanceada: "Dispositivos interactivos / (cifra a confirmar)" en dos renglones, sin pisar a la vecina.
+    const columnas = [...n.matchAll(/<div class="([^"]*)"><dt class="([^"]*)">/g)]
+    assert.equal(columnas.length, 4)
+    for (const [, columna, etiqueta] of columnas) {
+      assert.deepEqual(columna.split(' '), ['flex', 'min-w-0', 'flex-col', 'gap-2', 'py-10', 'text-center', 'lg:not-last:border-r', 'lg:border-line'])
+      assert.deepEqual(etiqueta.split(' '), ['px-2', 'font-mono', 'text-sm', 'leading-5', 'font-medium', 'text-muted', 'uppercase', 'text-balance', 'wrap-break-word'])
     }
-    for (const [, clases] of n.matchAll(/<dt class="([^"]*)">/g)) assert.ok(clases.split(' ').includes('wrap-break-word'))
     assert.equal(cuantas(n, 'lg:not-last:border-r'), 4)
     for (const c of numeros.cifras) assert.deepEqual(Object.keys(c), ['cifra', 'rotulo'])
   })
 
-  test('El Museo (IN2, IN3, IN5): las autoridades y el equipo sin retrato (el recuadro neutro); con foto en la fila, la foto con su nombre; el equipo centrado debajo de md; ningún enlace y solo los dos botones del carrusel', () => {
-    const { autoridades, equipo, documentales } = contenido.elMuseo
-    const main = delMain(elMuseoCon())
-    // Autoridades: el recuadro (aria-hidden, en el color de la caja), el cargo, el nombre en h3 y la biografía; ninguna foto.
-    const a = seccion(main, 'el-museo-autoridades')
-    // En dos columnas desde md; debajo, una debajo de la otra, a 32 del h2 y con 32 entre sí (el cuadro de celular).
-    assert.ok(a.includes('<ul class="mt-8 grid gap-8 md:grid-cols-2 lg:mt-16 lg:gap-12 lg:gap-x-20">'))
-    assert.equal(cuantas(a, '<img'), 0)
-    assert.equal(cuantas(a, RECUADRO_EL_MUSEO), 2)
-    for (const persona of autoridades.personas) {
-      assert.ok(a.includes(`<p class="font-mono text-xs leading-4 font-medium text-paper uppercase">${persona.cargo}</p><h3 class="mt-2 text-[1.75rem] leading-9 font-medium text-paper wrap-break-word">${persona.nombre}</h3>`), persona.nombre)
-      assert.ok(a.includes(`<p class="text-base leading-[1.625rem] font-normal text-muted wrap-break-word text-pretty">${persona.bio}</p>`), persona.nombre)
-      assert.deepEqual(Object.keys(persona), ['cargo', 'nombre', 'bio', 'foto'])
-      assert.equal(persona.foto, null)
+  test('El Museo (RE1): sin Autoridades ni Nuestro equipo en ningún ancho, con sus textos guardados en content.js, en su propio export; ningún enlace y solo los dos botones del carrusel', () => {
+    // Decisión del desarrollador del 22/12/2026, con el cuadro de escritorio de después de la reunión (3766:4432), donde
+    // las dos secciones quedaron ocultas (en el de celular, 3774:11065, todavía están). Los textos no se borran: quedan
+    // en elMuseoPersonas, sin uso y aparte de elMuseo, así el bundler los saca del JS.
+    const { elMuseo, elMuseoPersonas } = contenido
+    const { autoridades, equipo } = elMuseoPersonas
+    for (const clave of ['autoridades', 'equipo']) assert.ok(!Object.hasOwn(elMuseo, clave), clave)
+    for (const museo of [MUSEO_VACIO, MUSEO_MAXIMO]) {
+      const html = elMuseoCon(museo)
+      const main = delMain(html)
+      for (const texto of [...autoridades.personas.flatMap((x) => [x.nombre, x.bio]), equipo.parrafo, ...NUNCA_EN_EL_MUSEO]) {
+        assert.equal(cuantas(main, texto), 0, texto)
+      }
+      assert.equal(cuantas(html, 'el-museo-equipo'), 0)
+      assert.equal(cuantas(html, 'el-museo-autoridades'), 0)
     }
+    // Lo guardado, con su forma de siempre (IN3), por si vuelven.
     assert.deepEqual(autoridades.personas.map((x) => [x.cargo, x.nombre]), [['Director', 'Oscar Alcober'], ['Director científico', 'Ricardo Martínez']])
-    // Nuestro equipo: el párrafo en gris (en su caja de 700) y cuatro integrantes de relleno, sin foto. Debajo de md, el
-    // rótulo, el h2 y el párrafo centrados (el cuadro de celular; el título y el párrafo, los de escritorio: O7) y los
-    // integrantes de a uno, con 32 entre sí; de md a lg, de a dos; desde lg, de a cuatro, a la izquierda.
-    const e = seccion(main, 'el-museo-equipo')
-    assert.ok(e.includes(`<p class="text-lg leading-[1.875rem] font-normal text-muted wrap-break-word text-pretty mt-4 max-w-[43.75rem] max-md:mx-auto max-md:text-center">${equipo.parrafo}</p>`))
-    assert.ok(h2De(e, 'el-museo-equipo').clases.includes('max-md:text-center'))
-    assert.deepEqual(margenesDeArriba(h2De(e, 'el-museo-equipo').clases), ['mt-4'])
-    assert.ok(e.includes('<ul class="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-6">'))
-    assert.equal(cuantas(e, '<img'), 0)
-    assert.equal(cuantas(e, RECUADRO_EL_MUSEO), 4)
-    assert.equal(cuantas(e, '>[Nombre del integrante]</p>'), 4)
-    assert.equal(cuantas(e, '>[Rol]</p>'), 4)
-    assert.equal(cuantas(e, '<h3'), 0)
+    for (const persona of autoridades.personas) assert.deepEqual(Object.keys(persona), ['cargo', 'nombre', 'bio', 'foto'])
+    assert.equal(equipo.personas.length, 4)
     for (const persona of equipo.personas) assert.deepEqual(Object.keys(persona), ['nombre', 'rol', 'foto'])
     // IN2: en todo el <main>, ningún enlace ni formulario y exactamente dos botones (Anterior y Siguiente del carrusel de
     // documentales del celular, que sí hacen algo); solo la foto del hero sin loading (las demás, lazy).
+    const main = delMain(elMuseoCon())
     assert.deepEqual(anclas(main), [])
     assert.equal(cuantas(main, '<button'), 2)
     assert.equal(cuantas(seccion(main, 'el-museo-documentales'), '<button'), 2)
     const imgs = main.match(/<img [^>]*>/g)
     assert.equal(imgs.filter((i) => !i.includes('loading="lazy"')).length, 1)
     assert.ok(imgs.find((i) => !i.includes('loading="lazy"')).includes('hero-el-museo'))
-    for (const texto of NUNCA_EN_EL_MUSEO) assert.equal(cuantas(main, texto), 0, texto)
-    // IN3: con la foto en la fila de una persona, la foto (con su nombre de alt) en lugar del recuadro; con la url de un
-    // documental, el título es el enlace, estirado sobre la tarjeta.
-    const martinez = autoridades.personas[1]
-    const doc = documentales.lista[0]
+    // IN3: con la url de un documental, el título es el enlace, estirado sobre la tarjeta.
+    const doc = elMuseo.documentales.lista[0]
     try {
-      martinez.foto = { src: '/retrato-de-prueba.webp' }
       doc.url = 'https://example.com/documental'
-      const con = delMain(elMuseoCon())
-      const ca = seccion(con, 'el-museo-autoridades')
-      assert.equal(cuantas(ca, RECUADRO_EL_MUSEO), 1)
-      assert.match(ca, /<img src="\/retrato-de-prueba.webp" width="120" height="120" alt="Ricardo Martínez" loading="lazy" decoding="async" fetchPriority="low" class="block size-30 shrink-0 rounded-\[1\.25rem\] object-cover"\/>/)
-      const cd = seccion(con, 'el-museo-documentales')
+      const cd = seccion(delMain(elMuseoCon()), 'el-museo-documentales')
       assert.match(cd, /<h3 class="[^"]*"><a href="https:\/\/example.com\/documental" class="[^"]*after:absolute after:inset-0[^"]*">El MuPa por dentro<\/a><\/h3>/)
       assert.equal(cuantas(cd, '<a '), 1)
     } finally {
-      martinez.foto = null
       doc.url = null
+    }
+  })
+
+  // --- Recorrer San Juan (Figma 3768:687 y 3768:1009, 22/12/2026; RE1 y RE4 del desarrollador) ---
+  const recorrerCon = (museo = MUSEO_VACIO) => pagina({ pagina: 'recorrer-san-juan', ruta: '/recorrer-san-juan', museo, datos: {} })
+  /** Lo que nunca va en el <main>: el selector de idioma, "pendiente" y ningún control (los tres "Ver…", como texto). */
+  const NUNCA_EN_RECORRER = ['Contenido pendiente', 'Es (Arg)', 'Tikets', 'href="#"', '<a ', '<button', '<form', '<input', '<iframe']
+
+  test('Recorrer San Juan (RE1, RE4): el hero con su foto y la bajada, los cuatro lugares en su orden; en el pie, y en ningún menú', () => {
+    const { hero, lugares } = contenido.recorrer
+    for (const museo of [MUSEO_VACIO, MUSEO_MAXIMO]) {
+      const html = recorrerCon(museo)
+      const main = delMain(html)
+      assert.equal(cuantas(html, '<h1'), 1)
+      assert.equal(cuantas(html, '<footer'), 1)
+      // El h1 con el espacio duro entre "San" y "Juan": donde no entra en un renglón corta "Recorrer / San Juan".
+      assert.equal(hero.titulo, 'Recorrer San\u00a0Juan')
+      comprobarHero(main, 'recorrer-san-juan-titulo', hero.titulo, hero.imagen)
+      const heroHtml = seccion(main, 'recorrer-san-juan-titulo')
+      assert.ok(heroHtml.includes('hero-recorrer-san-juan-1440'))
+      // Apoyada abajo, donde está el público de la foto: centrada, más allá de 1440 lo cortaba.
+      assert.equal(hero.imagen.posicion, '50% 100%')
+      assert.match(heroHtml, /style="object-position:50% 100%/)
+      // La bajada: la de Circuitos (32/40 desde lg), oculta debajo de 32rem (el cuadro de celular no la trae).
+      const bajada = /<p class="([^"]*)">Qué hacer cerca del MuPa<\/p>/.exec(heroHtml)
+      assert.ok(bajada, 'la bajada')
+      comprobarBajadaDeHero(bajada[1].split(' '), 'lg:leading-[1.25]')
+      assert.deepEqual(clasesDe(heroHtml, /<div class="(mx-auto lg:max-w-[^"]*)"/), ['mx-auto', 'lg:max-w-[58.25rem]'])
+      // sobreFoto: los logos del header no se invierten con colores forzados (A11Y-08).
+      for (const img of logosDelHeader(html)) assert.ok(!img.includes('data-logo-blanco'), img.slice(0, 120))
+      // El orden: el hero y los cuatro lugares; 5 secciones, 4 h2 y 1 h3 ("Conexión MuPa").
+      const ids = ['recorrer-san-juan-titulo', ...lugares.map((l) => `recorrer-${l.slug}`)]
+      assert.deepEqual(ids.slice(1), ['recorrer-parque-de-mayo', 'recorrer-centro-civico', 'recorrer-teatro-del-bicentenario', 'recorrer-agenda-oficial'])
+      assert.deepEqual([...main.matchAll(/<section aria-labelledby="([^"]*)"/g)].map((m) => m[1]), ids)
+      assert.equal(cuantas(main, '<h2'), 4)
+      assert.equal(cuantas(main, '<h3'), 1)
+      for (const texto of NUNCA_EN_RECORRER) assert.equal(cuantas(main, texto), 0, texto)
+      // RE4: la página se marca en el pie y no está en ningún menú (ni el ancho ni el del celular): el header no la nombra.
+      assert.equal(cuantas(delHeader(html), 'aria-current'), 0)
+      assert.equal(cuantas(delHeader(html), 'recorrer'), 0)
+      assert.match(delPie(html), /<a href="\/recorrer-san-juan" aria-current="page"[^>]*>Recorrer San Juan<\/a>/)
+      assert.equal(cuantas(html, 'aria-current="page"'), 1)
+    }
+  })
+
+  test('Recorrer San Juan (IN2, IN3, T7): cada lugar con su rótulo, su h2, sus párrafos y la foto; los "Ver…" como texto, y con url en su fila, un enlace', () => {
+    const { lugares } = contenido.recorrer
+    const main = delMain(recorrerCon())
+    for (const l of lugares) {
+      // IN3: cada lugar con la forma de una fila, las mismas claves en los cuatro.
+      assert.deepEqual(Object.keys(l), ['slug', 'rotulo', 'nombre', 'parrafos', 'lista', 'enlace', 'apartado', 'imagen'], l.slug)
+      const id = `recorrer-${l.slug}`
+      const html = seccion(main, id)
+      assert.ok(html.startsWith(`<section aria-labelledby="${id}" class="${AIRE_CUADRO}">`), id)
+      assert.ok(html.includes(`<p class="font-mono text-sm leading-5 font-medium text-paper uppercase">${l.rotulo}</p><h2 id="${id}"`), id)
+      assert.ok(html.includes(`>${l.nombre}</h2>`), id)
+      assert.ok(html.includes(`<div class="${GRILLA_BLOQUE}">`), id)
+      for (const parrafo of l.parrafos) assert.ok(html.includes(`>${parrafo.texto}</p>`), parrafo.texto)
+      // Sin destino en el archivo (IN2): texto con la flecha, ni enlace ni botón.
+      assert.equal(l.enlace.url, null, id)
+      assert.match(html, ACCION_COMO_TEXTO(l.enlace.texto), id)
+      // La foto de relleno (la de Circuitos), lazy y con prioridad baja, la misma en todos los anchos.
+      assert.equal(cuantas(html, '<picture'), 0, id)
+      const fotos = html.match(/<img [^>]*>/g)
+      assert.equal(fotos.length, 1, id)
+      for (const a of ['loading="lazy"', 'decoding="async"', 'fetchPriority="low"', 'bloque-ciencia-600', `class="${FOTO_BLOQUE}"`, `sizes="${SIZES_FOTO_BLOQUE}"`]) assert.ok(fotos[0].includes(a), `${id}: ${a}`)
+    }
+    assert.deepEqual(lugares.map((l) => [l.rotulo, l.nombre, l.enlace.texto]), [
+      ['Eje cívico cultural', 'Parque de Mayo', 'Ver en el mapa'],
+      ['Eje cívico cultural', 'Centro Cívico', 'Ver en el mapa'],
+      ['Eje cívico cultural', 'Teatro del Bicentenario', 'Ver cartelera'],
+      ['Agenda oficial', 'Qué hacer en San Juan', 'Ver agenda oficial'],
+    ])
+    // Parque de Mayo: la lista y, después de la acción, "Conexión MuPa" (h3) con su párrafo; los demás, sin una ni otra.
+    const parque = seccion(main, 'recorrer-parque-de-mayo')
+    assert.deepEqual([...parque.matchAll(/<li>([^<]*)<\/li>/g)].map((m) => m[1]), ['Paseos y áreas verdes', 'Plaza del Bicentenario', 'Parque Belgrano'])
+    const orden = [lugares[0].parrafos[0].texto, '<ul', '>Ver en el mapa<', '>Conexión MuPa</h3>', lugares[0].apartado.parrafos[0].texto, '<img '].map((t) => parque.indexOf(t))
+    assert.ok(orden.every((n, k) => n >= 0 && (k === 0 || n > orden[k - 1])), orden.join(', '))
+    for (const l of lugares.slice(1)) {
+      const html = seccion(main, `recorrer-${l.slug}`)
+      assert.equal(cuantas(html, '<ul'), 0, l.slug)
+      assert.equal(cuantas(html, '<h3'), 0, l.slug)
+    }
+    // El alt de la foto repetida (T7): solo la primera; un lugar que estrene la suya tiene que traer su alt.
+    const ALT_DE_RELLENO = 'Paleontóloga registrando un hallazgo en el campo con una cuadrícula de hilos sobre el fósil'
+    assert.deepEqual(lugares.map((l) => /<img [^>]*\salt="([^"]*)"/.exec(seccion(main, `recorrer-${l.slug}`))?.[1]), [ALT_DE_RELLENO, '', '', ''])
+    for (const l of lugares.slice(1)) assert.equal(l.imagen.src, lugares[0].imagen.src, `${l.slug}: con una foto propia, lleva su alt (y esta prueba cambia)`)
+    // Con la dirección en la fila, solo esa acción pasa a ser un enlace, sin tocar la página.
+    try {
+      lugares[2].enlace.url = 'https://example.com/cartelera'
+      const con = delMain(recorrerCon())
+      assert.deepEqual(anclas(con), ['https://example.com/cartelera'])
+      assert.match(seccion(con, 'recorrer-teatro-del-bicentenario'), /<a href="https:\/\/example\.com\/cartelera" class="inline-flex min-h-11 [^"]* -my-2 self-start">Ver cartelera<svg [^>]*aria-hidden="true"/)
+    } finally {
+      lugares[2].enlace.url = null
     }
   })
 
   test('HeroPagina y BloqueTextoFoto: sin bajadaJusta ni apartado, la bajada de Divulgación en 1,75 desde lg y sus bloques sin h3', async () => {
     const tablero = await vite.ssrLoadModule('/src/components/tablero.js')
-    // La bajada de Divulgación, carácter por carácter: debajo de 32rem, 16/24 con su halo en rem en una columna de 320
-    // (la de la Home de celular: así va siempre en dos renglones, VREN-01) y balanceada (sin «Juan» sola en el segundo
-    // renglón, RV-01); desde 32rem, 32 px a todo el ancho con el interlineado normal y el halo en em, como antes; desde
-    // lg, 840 de ancho y 1,75. La de Circuitos, la misma a todo el ancho también debajo de 32rem, sin el balance, y con
-    // 1,25 desde lg.
+    // La bajada de Divulgación, carácter por carácter: debajo de 32rem no se muestra (los cuadros de celular del
+    // 22/12/2026 no la traen; hasta ese día iba en 16/24); desde ahí, 32 px a todo el ancho con el interlineado normal y
+    // el halo en em, como antes; desde lg, 840 de ancho y 1,75. La de Circuitos y Recorrer San Juan, la misma con 1,25.
     const bajada =
-      'mx-auto mt-4 max-w-[20rem] min-[32rem]:max-w-none max-[32rem]:text-balance text-center text-base leading-6 font-normal text-paper ' +
-      '[text-shadow:0_0_1rem_rgb(0_0_0/0.25),0_0_0.125rem_rgb(1_1_1),0_0_0.25rem_rgb(1_1_1/0.9),0_0_0.5rem_rgb(1_1_1/0.8),0_0_0.75rem_rgb(1_1_1/0.6)] ' +
-      'min-[32rem]:text-[2rem] min-[32rem]:leading-normal ' +
-      'min-[32rem]:[text-shadow:0_0_1rem_rgb(0_0_0/0.25),0_0_0.125em_rgb(1_1_1/0.9),0_0_0.25em_rgb(1_1_1/0.8),0_0_0.5em_rgb(1_1_1/0.5)] ' +
+      'mx-auto mt-4 max-w-none max-[32rem]:hidden text-center text-[2rem] leading-normal font-normal text-paper ' +
+      '[text-shadow:0_0_1rem_rgb(0_0_0/0.25),0_0_0.125em_rgb(1_1_1/0.9),0_0_0.25em_rgb(1_1_1/0.8),0_0_0.5em_rgb(1_1_1/0.5)] ' +
       'lg:max-w-[52.5rem] lg:leading-[1.75]'
     assert.equal(tablero.BAJADA_HERO_PAGINA, bajada)
-    assert.equal(
-      tablero.BAJADA_HERO_PAGINA_JUSTA,
-      bajada
-        .replace('lg:leading-[1.75]', 'lg:leading-[1.25]')
-        .replace('max-w-[20rem] min-[32rem]:max-w-none max-[32rem]:text-balance', 'max-w-none'),
-    )
-    // El balance va solo debajo de 32rem y solo en la de Divulgación.
-    assert.equal(tablero.BAJADA_HERO_PAGINA.split(' ').filter((c) => c.endsWith('text-balance')).join(' '), 'max-[32rem]:text-balance')
-    assert.ok(!tablero.BAJADA_HERO_PAGINA_JUSTA.includes('text-balance'))
-    assert.ok(tablero.BAJADA_HERO_PAGINA_JUSTA.endsWith(' lg:max-w-[52.5rem] lg:leading-[1.25]'))
+    assert.equal(tablero.BAJADA_HERO_PAGINA_JUSTA, bajada.replace('lg:leading-[1.75]', 'lg:leading-[1.25]'))
     // En Divulgación, la bajada sigue en 1,75 y sus cuatro bloques sin h3 (los 3 h3 son las tarjetas del newsletter).
     const main = delMain(pagina({ pagina: 'divulgacion', ruta: '/divulgacion', museo: MUSEO_VACIO, datos: { novedades: [] } }))
     assert.ok(seccion(main, 'divulgacion-titulo').includes(`<p class="${bajada}">`))
@@ -3497,8 +3823,26 @@ describe('Layout, header, menú y pie (sin base)', () => {
     assert.ok(!clasesDe(naranja, /<h2 id="p" class="([^"]*)"/).includes('mt-4'))
     // Con rótulo o sin él, el h2 (el ancla de la sección) lleva su margen de scroll (T6 de la tanda 1, 16/11/2026).
     for (const [h, id] of [[html, 'prueba'], [naranja, 'p']]) {
-      assert.deepEqual(clasesDe(h, new RegExp(`<h2 id="${id}" class="([^"]*)"`)).filter((c) => /(^|:)scroll-m/.test(c)), ['scroll-mt-25', 'lg:scroll-mt-29'], id)
+      assert.deepEqual(clasesDe(h, new RegExp(`<h2 id="${id}" class="([^"]*)"`)).filter((c) => /(^|:)scroll-m/.test(c)), ['scroll-mt-23', 'md:scroll-mt-25', 'lg:scroll-mt-29'], id)
     }
+    // La cuenta de ese margen, con rótulo (VS-04 de la verificación de la tanda 1, 16/11/2026): el renglón del rótulo,
+    // leading-5 (20), + el mt-4 del h2 (16) + el aire de la sección (SECCION_CUADRO: py-14, 56; md:py-16, 64; lg:py-20,
+    // 80) = 92, 100 y 116 px, que son scroll-mt-23, md:scroll-mt-25 y lg:scroll-mt-29 (en unidades de Tailwind: 5 + 4 + 14,
+    // 5 + 4 + 16 y 5 + 4 + 20). Si cambia ROTULO_SECCION (tablero.js), el mt-4 del h2 o el aire de la sección, esto avisa
+    // que hay que rehacer ANCLA (SeccionRecursos.jsx).
+    assert.ok(html.startsWith(`<section aria-labelledby="prueba" class="${AIRE_CUADRO}">`), html.slice(0, 90))
+    const h2 = clasesDe(html, /<h2 id="prueba" class="([^"]*)"/)
+    assert.deepEqual(margenesDeArriba(h2), ['mt-4'], h2.join(' '))
+    const rotulo = clasesDe(html, /<p class="([^"]*)">Rótulo<\/p><h2 id="prueba" /)
+    assert.deepEqual(rotulo, ['font-mono', 'text-sm', 'leading-5', 'font-medium', 'text-paper', 'uppercase'])
+    // Un solo renglón de 20 (leading-5, sin variantes: un lg:leading-7 lo cambiaría desde lg) y sin bordes arriba o
+    // abajo (un border-b-4 sumaría 4 px a la cuenta): RT-05 de la re-verificación, 17/11/2026, con includes() pasaban.
+    assert.deepEqual(
+      rotulo.filter((c) => /(^|:)(leading-|border(-[ytb])?(-\d+)?$)/.test(c)),
+      ['leading-5'],
+      `el renglón del rótulo ya no es solo leading-5, o tiene un borde arriba o abajo (${rotulo.join(' ')}): hay que rehacer el margen de scroll del h2 (ANCLA, en SeccionRecursos.jsx)`,
+    )
+    assert.deepEqual(rotulo.filter((c) => /(^|:)-?[mp][ytb]?-/.test(c)), [], 'el rótulo con margen o padding propios arriba o abajo: hay que rehacer el margen de scroll del h2 (ANCLA, en SeccionRecursos.jsx)')
   })
 
   test('los respaldos del h1 de los hero debajo de lg (VHOM-04 y VREN-01): cada familia con sus caras, y cada cara con su size-adjust y sus métricas', async () => {
@@ -3703,6 +4047,7 @@ describe('Layout, header, menú y pie (sin base)', () => {
       divulgacion: pagina({ pagina: 'divulgacion', ruta: '/divulgacion', museo: MUSEO_MAXIMO, datos: { novedades: [1, 2].map((n) => novedad(n)) } }),
       educacion: pagina({ pagina: 'educacion', ruta: '/educacion', museo: MUSEO_MAXIMO, datos: {} }),
       circuitos: pagina({ pagina: 'circuitos', ruta: '/circuitos', museo: MUSEO_MAXIMO, datos: {} }),
+      'recorrer-san-juan': recorrerCon(MUSEO_MAXIMO),
       exposiciones: pagina({ pagina: 'exposiciones', ruta: '/exposiciones', museo: MUSEO_MAXIMO, datos: { muestras, salas } }),
       novedades: pagina({ pagina: 'novedades', ruta: '/novedades', museo: MUSEO_MAXIMO, datos: { proximas: [], noticias, pagina: 1, paginas: 1 } }),
       muestra: pagina({ pagina: 'muestra', ruta: '/exposiciones/muestra', museo: MUSEO_MAXIMO, datos: ficha }),
@@ -3721,9 +4066,10 @@ describe('Layout, header, menú y pie (sin base)', () => {
     assert.match(html, /<div class="mt-8 flex flex-col gap-x-12 gap-y-2 lg:flex-row lg:flex-wrap lg:items-start lg:justify-between">/)
     // Las dos listas: una grilla de dos columnas debajo de md (el pie de celular), cada una de 6,5rem como mínimo (si
     // dos no entran, con la letra del navegador agrandada, una: VMAR-03); desde md, envueltas en renglones como
-    // siempre, y desde lg las redes contra el borde derecho.
+    // siempre, y desde lg las redes contra el borde derecho. Las secciones, con 12 entre sí de lg a xl: con 24, las
+    // nueve no entran en un renglón hasta 1109 px y «Contacto» quedaba solo en el segundo (V22D-01, 28/12/2026).
     const LISTA_PIE = 'grid grid-cols-[repeat(auto-fit,minmax(max(6.5rem,calc(50%_-_0.8rem)),1fr))] gap-x-6 md:flex md:flex-wrap'
-    assert.ok(html.includes(`<nav aria-label="${contenido.pie.secciones}" class="min-w-0"><ul class="${LISTA_PIE}"><li>`))
+    assert.ok(html.includes(`<nav aria-label="${contenido.pie.secciones}" class="min-w-0"><ul class="${LISTA_PIE} lg:gap-x-3 xl:gap-x-6"><li>`))
     assert.ok(html.includes(`<ul aria-label="${contenido.pie.redes}" class="min-w-0 ${LISTA_PIE} lg:ml-auto"><li>`))
     assert.equal(cuantas(html, 'grid-cols-2'), 0)
     assert.equal(cuantas(html, 'class="flex flex-wrap gap-x-6"') + cuantas(html, 'class="flex min-w-0 flex-wrap gap-x-6 lg:ml-auto"'), 0)
@@ -3845,8 +4191,11 @@ describe('Layout, header, menú y pie (sin base)', () => {
     // acá se atan), una sola vez, con aire arriba al llegar.
     const ancla = /<a href="\/visitas#([^"]+)"/.exec(barras(visitas)[0])[1]
     assert.equal(cuantas(visitas, `id="${ancla}"`), 1)
-    assert.ok(delMain(visitas).includes(`<li id="${ancla}" class="flex min-w-0 scroll-mt-6 `))
-    assert.match(delMain(visitas), /<li id="visitas-horarios" class="flex min-w-0 scroll-mt-6 flex-col gap-5 [^"]*"><div class="flex items-center gap-4"><span [^>]*><svg [\s\S]*?<\/svg><\/span><h3 [^>]*>Horarios<\/h3>/)
+    // El aire al llegar lo da el padding de la tarjeta (24 o 40 debajo de md y 40 desde lg); de md a lg, donde no lo
+    // tiene, los 24 del margen de scroll.
+    const claseHorarios = clasesDe(delMain(visitas), new RegExp(`<li id="${ancla}" class="([^"]*)"`))
+    assert.deepEqual(claseHorarios.filter((x) => /(^|:)(p[xy]?|scroll-mt)-/.test(x)), ['p-6', 'min-[22.5rem]:p-10', 'md:scroll-mt-6', 'md:p-0', 'lg:px-6', 'lg:py-10', 'xl:px-10'])
+    assert.match(delMain(visitas), /<li id="visitas-horarios" class="flex min-w-0 flex-col gap-5 [^"]*"><div class="flex items-center gap-4"><span [^>]*><svg [\s\S]*?<\/svg><\/span><h3 [^>]*>Horarios<\/h3>/)
     // Las otras tarjetas, sin id; sin horario cargado no hay tarjeta Horarios (ni barra que lleve a ella).
     assert.equal(cuantas(delMain(visitas), '<li id='), 1)
     assert.equal(cuantas(pagina({ pagina: 'visitas', ruta: '/visitas', museo: MUSEO_VACIO, datos: { accesibilidad: null } }), 'visitas-horarios'), 0)
@@ -3968,6 +4317,7 @@ describe('Layout, header, menú y pie (sin base)', () => {
       'un hero sin bajada (Visitas)': [pagina({ pagina: 'visitas', ruta: '/visitas', museo: MUSEO_VACIO, datos: { accesibilidad: null } }), delHero, 'lg:pt-52'],
       'un hero con bajada (Divulgación)': [divulgacionCon(), delHero, 'lg:pt-[10.5rem]'],
       'un hero con la bajada justa (Circuitos)': [circuitosCon(), delHero, 'lg:pt-[10.5rem]'],
+      'otro con la bajada justa (Recorrer San Juan)': [recorrerCon(), delHero, 'lg:pt-[10.5rem]'],
       'una ficha': [pagina({ pagina: 'muestra', ruta: '/exposiciones/muestra', museo: MUSEO_VACIO, datos: ficha }), /<article class="(mx-auto w-full max-w-tablero [^"]*)"/, 'lg:pt-52'],
       'la 404': [pagina({ pagina: 'no-encontrada', ruta: '/no-existe', museo: MUSEO_VACIO }), /<main id="main" tabindex="-1" class="grow"><div class="(mx-auto w-full max-w-tablero [^"]*)"/, 'lg:pt-52'],
     }
@@ -3979,7 +4329,7 @@ describe('Layout, header, menú y pie (sin base)', () => {
     }
   })
 
-  test('el hero de las ocho páginas internas en el celular (O8): la caja de 350 con el texto abajo debajo de 32rem y arriba desde ahí, el degradé del cuadro y la posición de celular de la foto solo donde hace falta', () => {
+  test('el hero de las nueve páginas internas en el celular (O8): la caja de 350 con el texto abajo debajo de 32rem y arriba desde ahí, el degradé del cuadro y la posición de celular de la foto solo donde hace falta', () => {
     const c = contenido
     const casos = [
       ['el-museo-titulo', elMuseoCon(), c.elMuseo.hero, '62% 60%'],
@@ -3987,11 +4337,12 @@ describe('Layout, header, menú y pie (sin base)', () => {
       ['divulgacion-titulo', divulgacionCon(), c.divulgacion.hero, undefined],
       ['educacion-titulo', educacionCon(), c.educacion.hero, '25% 90%'],
       ['circuitos-titulo', circuitosCon(), c.circuitos.hero, undefined],
+      ['recorrer-san-juan-titulo', recorrerCon(), c.recorrer.hero, undefined],
       ['exposiciones-titulo', pagina({ pagina: 'exposiciones', ruta: '/exposiciones', museo: MUSEO_VACIO, datos: { muestras: [], salas: [] } }), c.paginas.exposiciones, undefined],
       ['novedades-titulo', pagina({ pagina: 'novedades', ruta: '/novedades', museo: MUSEO_VACIO, datos: { proximas: [], noticias: [], pagina: 1, paginas: 1 } }), c.paginas.novedades, undefined],
       ['contacto-titulo', pagina({ pagina: 'contacto', ruta: '/contacto', museo: MUSEO_VACIO, datos: { ...SIN_AVISOS, formulario: false } }), c.contacto, '100% 88%'],
     ]
-    assert.equal(casos.length, 8)
+    assert.equal(casos.length, 9)
     for (const [id, html, hero, posicionMovil] of casos) {
       const main = delMain(html)
       comprobarHero(main, id, hero.titulo, hero.imagen)
@@ -4041,7 +4392,7 @@ describe('Layout, header, menú y pie (sin base)', () => {
     assert.equal(img({ posicion: '50% 80%' }, { bajada: 'Una bajada', bajadaJusta: true }), img({ posicion: '50% 80%' }))
   })
 
-  test('el rótulo a 16 del h2 debajo de lg y a 24 desde lg (el cuadro de celular): Seccion y los h2 con rótulo escritos a mano; con cerca, a 16 en todos los anchos', async () => {
+  test('el rótulo a 16 del h2 debajo de lg y a 24 desde lg (el cuadro de celular): Seccion y los h2 con rótulo de las páginas; con cerca, a 16 en todos los anchos', async () => {
     const { default: Seccion } = await vite.ssrLoadModule('/src/components/Seccion.jsx')
     const h2 = (props) =>
       clasesDe(renderToStaticMarkup(createElement(Seccion, { id: 'x', titulo: 'X', ...props }, 'adentro')), /<h2 id="x" class="([^"]*)"/)
@@ -4050,21 +4401,28 @@ describe('Layout, header, menú y pie (sin base)', () => {
     // Sin rótulo no hay nada arriba del h2: sin margen, con cerca o sin ella.
     assert.deepEqual(margenesDeArriba(h2({})), [])
     assert.deepEqual(margenesDeArriba(h2({ cerca: true })), [])
-    // Los que no pasan por Seccion.jsx: los dos de Visitas, los dos de Contacto y el del bloque de texto y foto
-    // (Divulgación, Educación y Circuitos).
-    const visitas = delMain(pagina({ pagina: 'visitas', ruta: '/visitas', museo: museoComun(MUSEO_MAXIMO), datos: { accesibilidad: null } }))
+    // Los seis de Visitas (desde el 22/12/2026, con Seccion.jsx) y los que no pasan por ella: los dos de Contacto y el del
+    // bloque de texto y foto (Divulgación, Educación, Circuitos y Recorrer San Juan).
+    const visitas = delMain(
+      pagina({
+        pagina: 'visitas',
+        ruta: '/visitas',
+        museo: museoComun(MUSEO_MAXIMO),
+        datos: { accesibilidad: null, tarifas: [{ nombre: 'General', precio: null, condicion: null }] },
+      }),
+    )
     const contacto = delMain(pagina({ pagina: 'contacto', ruta: '/contacto', museo: MUSEO_MAXIMO, datos: SIN_AVISOS }))
-    const aMano = {
-      'visitas-practica': visitas,
-      'visitas-accesible': visitas,
+    const enPaginas = {
+      ...Object.fromEntries(TODAS_LAS_PARTES.slice(1).map((id) => [id, visitas])),
       'datos-contacto': contacto,
       'formulario-titulo': contacto,
       [contenido.divulgacion.bloques[0].id]: delMain(divulgacionCon()),
       'educacion-visitas': delMain(educacionCon()),
       [`circuito-${contenido.circuitos.destinos[0].slug}`]: delMain(circuitosCon()),
+      [`recorrer-${contenido.recorrer.lugares[0].slug}`]: delMain(recorrerCon()),
     }
-    assert.equal(Object.keys(aMano).length, 7)
-    for (const [id, main] of Object.entries(aMano)) {
+    assert.equal(Object.keys(enPaginas).length, 12)
+    for (const [id, main] of Object.entries(enPaginas)) {
       const clases = clasesDe(main, new RegExp(`<p class="font-mono text-sm leading-5 font-medium text-paper uppercase">[^<]*</p><h2 id="${id}" class="([^"]*)"`))
       assert.deepEqual(margenesDeArriba(clases), ['mt-4', 'lg:mt-6'], id)
     }
@@ -4084,6 +4442,7 @@ describe('Layout, header, menú y pie (sin base)', () => {
       divulgacion: divulgacionCon(),
       educacion: educacionCon(),
       circuitos: circuitosCon(),
+      recorrer: recorrerCon(),
       elMuseo: elMuseoCon(),
       contacto: pagina({ pagina: 'contacto', ruta: '/contacto', museo: MUSEO_MAXIMO, datos: SIN_AVISOS }),
     }

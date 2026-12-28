@@ -8,8 +8,10 @@
 // del mismo día: las subidas de una página van de a una (LIM-02) y el panel corta la que tarda demasiado en subir
 // (LIM-01). Desde la Visitas del tablero "Web" (03/11/2026, V2): lo que la pantalla Visitas sabe sin React
 // (panel/src/pantallas/visitas/partes.js, cuerpoHorario.js y cuerpoTextos.js), que pide y manda solo lo que el sitio
-// muestra.
+// muestra. Desde el 28/12/2026 (VPAN22-01 a VPAN22-05 de la verificación): guardar una tarifa cuando la respuesta de un alta
+// se pierde (guardarTarifa.js) y, leyendo la pantalla, que el resultado de cada acción salga en la tarjeta de esa tarifa.
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { describe, test } from 'node:test'
 import {
   crearApi,
@@ -32,6 +34,7 @@ import { esquemaCambioMuseo } from '../../compartido/esquemas/museo.js'
 import { validarCon } from '../../panel/src/formato.js'
 import { cuerpoDe as cuerpoDeHorario, estadoDe as estadoDeHorario } from '../../panel/src/pantallas/visitas/cuerpoHorario.js'
 import { cuerpoDeTextos, PREFIJO_TEXTOS, TEXTOS } from '../../panel/src/pantallas/visitas/cuerpoTextos.js'
+import { crearGuardado } from '../../panel/src/pantallas/visitas/guardarTarifa.js'
 import { CAMPOS_COMPRA, faltaGuardar, PARTES, PREFIJO_COMPRA } from '../../panel/src/pantallas/visitas/partes.js'
 import {
   CONTENIDOS,
@@ -564,12 +567,14 @@ describe('los textos de Visitas: lo que se manda (COD-09)', () => {
 })
 
 // Desde la Visitas del tablero "Web" (03/11/2026; V2 del desarrollador) la pantalla pide solo lo que el sitio muestra:
-// el horario (sin las notas), el texto de accesibilidad y la compra (sin el texto del botón). Lo que deja de pedir no se
-// manda vacío: queda como estaba (la prueba con la base, en visitas.test.js).
+// el horario (sin las notas), el texto de accesibilidad y la compra (sin el texto del botón) y, desde el 22/12/2026
+// (RE2), otra vez las tarifas (sin su nota), entre el horario y la accesibilidad. Lo que no pide no se manda vacío: queda
+// como estaba (la prueba con la base, en visitas.test.js).
 describe('la pantalla Visitas: solo lo que el sitio muestra (V2)', () => {
   test('las partes, en el orden de la pantalla; "Falta guardar" nombra solo esas', () => {
     assert.deepEqual(PARTES, [
       ['horario', 'Horario semanal'],
+      ['tarifa', 'la tarifa que estás escribiendo'],
       [`${PREFIJO_TEXTOS}accesibilidad`, 'Accesibilidad'],
       [PREFIJO_COMPRA, 'Compra de entradas'],
     ])
@@ -580,11 +585,158 @@ describe('la pantalla Visitas: solo lo que el sitio muestra (V2)', () => {
       faltaGuardar({ 'co-': true, horario: true, 'tx-accesibilidad': true }),
       'Falta guardar: Horario semanal, Accesibilidad y Compra de entradas.',
     )
-    // Las claves de lo que la pantalla ya no tiene (las tarifas, su nota, el aviso, los otros dos textos) no se nombran.
-    for (const vieja of ['tarifa', 'nt-', 'av-', 'tx-comoLlegar', 'tx-normas']) {
+    // Lo escrito en el diálogo de una tarifa (Tarifas.jsx avisa con la clave 'tarifa'), solo y con todo lo demás a la vez:
+    // una sola pregunta.
+    assert.equal(faltaGuardar({ tarifa: true }), 'Falta guardar: la tarifa que estás escribiendo.')
+    assert.equal(
+      faltaGuardar({ 'co-': true, tarifa: true, horario: true, 'tx-accesibilidad': true }),
+      'Falta guardar: Horario semanal, la tarifa que estás escribiendo, Accesibilidad y Compra de entradas.',
+    )
+    // Las claves de lo que la pantalla no tiene (la nota de las tarifas, el aviso, los otros dos textos) no se nombran.
+    for (const vieja of ['nt-', 'av-', 'tx-comoLlegar', 'tx-normas']) {
       assert.equal(faltaGuardar({ [vieja]: true }), null, vieja)
     }
     assert.equal(faltaGuardar({ 'av-': true, horario: true }), 'Falta guardar: Horario semanal.')
+  })
+
+  test('la pantalla y el Inicio usan lo de las tarifas: la clave de "Falta guardar", el pedido, la parte y "Para completar" (RE2)', () => {
+    const fuente = (...ruta) => readFileSync(new URL(`../../panel/src/pantallas/${ruta.join('/')}`, import.meta.url), 'utf8')
+    const pantalla = fuente('Visitas.jsx')
+    assert.match(pantalla, /api\.get\('\/tarifas', opciones\)/)
+    assert.match(pantalla, /<Tarifas tarifas=\{tarifas\} alCambiarSucio=\{marcar\} \/>/)
+    // Las cuatro partes, en el orden de PARTES.
+    assert.deepEqual([...pantalla.matchAll(/<Seccion id="([^"]*)" titulo="([^"]*)">/g)].map((m) => m[1]), ['visitas-horario', 'visitas-tarifas', 'visitas-accesible', 'visitas-compra'])
+    // Una sola pregunta para toda la pantalla (React Router admite un bloqueo por vez).
+    assert.equal(pantalla.split('useCambiosSinGuardar(').length - 1, 1)
+    const tarifas = fuente('visitas', 'Tarifas.jsx')
+    assert.match(tarifas, /alCambiarSucio\?\.\('tarifa', sucio\)/)
+    assert.doesNotMatch(tarifas, /useCambiosSinGuardar/)
+    // Los códigos de /estado (server/api/estado.js) tienen su texto en el Inicio: si no, el pendiente no se vería.
+    const inicio = fuente('Inicio.jsx')
+    const delServidor = [...readFileSync(new URL('../api/estado.js', import.meta.url), 'utf8').matchAll(/paraCompletar\.push\('([A-Za-z]+)'\)/g)].map((m) => m[1])
+    assert.deepEqual(delServidor, ['direccion', 'telefono', 'emailPublico', 'emailDestinoContacto', 'horario', 'tarifas'])
+    const tabla = inicio.slice(inicio.indexOf('const PARA_COMPLETAR = {'), inicio.indexOf('// Las tareas diarias'))
+    for (const codigo of delServidor) assert.match(tabla, new RegExp(`^  ${codigo}: \\{`, 'm'), codigo)
+  })
+
+  test('las tarifas: el resultado de cada acción, en la tarjeta de esa tarifa y a la vista; lo largo se parte; el 409 del orden dice que la lista ya está al día', () => {
+    const fuente = (ruta) => readFileSync(new URL(`../../panel/src/pantallas/${ruta}`, import.meta.url), 'utf8')
+    const tarifas = fuente('visitas/Tarifas.jsx')
+    // En la tarjeta de la tarifa (VPAN22-01): el error, o el "quedó" (que el lector escucha en la región de abajo). La
+    // página se corre lo justo para que se vea.
+    const tarjeta = tarifas.slice(tarifas.indexOf('{tarifas.map((t, i) => ('), tarifas.indexOf('</ol>'))
+    assert.match(tarjeta, /\{resultado\?\.id === t\.id \? \(\s*<div ref=\{aviso\} className="basis-full">\s*\{resultado\.tipo === 'error' \? \(\s*<Aviso tipo="error">\{resultado\.texto\}<\/Aviso>/)
+    assert.match(tarjeta, /<p aria-hidden="true" className="font-semibold wrap-anywhere text-ok">\s*\{resultado\.texto\}/)
+    assert.match(tarifas, /if \(!resultado\) return\s[^}]*\{ block: 'nearest' \}\)\s*aviso\.current\?\.scrollIntoView\(\{ block: 'nearest' \}\)\s*\}, \[resultado\]\)/)
+    // Ningún aviso arriba de la lista: ahí quedaba fuera de la pantalla.
+    assert.doesNotMatch(tarifas.slice(tarifas.indexOf('  return (\n    <div className="grid gap-4">'), tarifas.indexOf('<ol ')), /<Aviso /)
+    // La región viva, siempre en la página.
+    assert.match(tarifas, /<p role="status" className="min-h-6 font-semibold wrap-anywhere text-ok">/)
+    // Un nombre o una condición sin espacios no ensanchan la pantalla (VPAN22-02): break-words no alcanza en una fila flex.
+    assert.match(tarjeta, /<p className="font-bold wrap-anywhere">\s*\{t\.nombre\}/)
+    assert.match(tarjeta, /<p className="wrap-anywhere">\s*\{t\.gratuita \?/)
+    assert.doesNotMatch(tarifas, /break-words/)
+    // El mismo texto que Exposiciones, que explica el manual.
+    const alDia = 'La lista cambió mientras tanto (alguien agregó o eliminó una): ya está actualizada. Probá de nuevo.'
+    assert.ok(tarifas.includes(`'${alDia}'`))
+    assert.ok(fuente('Exposiciones.jsx').includes(`'${alDia}'`))
+  })
+
+  test('guardar una tarifa cuya alta quedó sin respuesta: no se repite, y lo que se corrigió mientras tanto se guarda (VPAN22-03)', async () => {
+    const sinConexion = () => new ErrorApi(0, SIN_CONEXION)
+    // Una API falsa con su lista. perder: el próximo pedido que guarda llega ('despues') o no ('antes'), pero su respuesta se pierde.
+    const apiFalsa = (tarifas = []) => {
+      const pedidos = []
+      let id = 100
+      const a = { tarifas, pedidos, perder: null }
+      const responder = (hacer) => {
+        const { perder } = a
+        a.perder = null
+        if (perder === 'antes') throw sinConexion()
+        const r = hacer()
+        if (perder === 'despues') throw sinConexion()
+        return structuredClone(r)
+      }
+      a.get = async (ruta) => (pedidos.push(`GET ${ruta}`), structuredClone(a.tarifas))
+      a.post = async (ruta, datos) => {
+        pedidos.push(`POST ${ruta}`)
+        return responder(() => (a.tarifas.push({ id: ++id, ...datos, orden: a.tarifas.length + 1 }), a.tarifas.at(-1)))
+      }
+      a.put = async (ruta, datos) => {
+        pedidos.push(`PUT ${ruta}`)
+        return responder(() => {
+          const t = a.tarifas.find((x) => `/tarifas/${x.id}` === ruta)
+          if (!t) throw new ErrorApi(404, 'No existe esa tarifa.')
+          return Object.assign(t, datos)
+        })
+      }
+      return a
+    }
+    const datos = (extra = {}) => ({ nombre: 'General', gratuita: false, precio: 2000, condicion: null, visible: true, ...extra })
+    const deLaBase = (a) => a.tarifas.map(({ id, orden, ...t }) => t)
+    const otra = { id: 7, ...datos({ nombre: 'Otra' }), orden: 1 }
+    const nuevo = (a) => crearGuardado(a, { idsAntes: a.tarifas.map((t) => t.id) })
+
+    // Con respuesta: un POST y nada más; una que existe, un PUT.
+    let a = apiFalsa([otra])
+    assert.equal((await nuevo(a)(datos())).tarifa.id, 101)
+    assert.deepEqual(a.pedidos, ['POST /tarifas'])
+    a = apiFalsa([structuredClone(otra)])
+    assert.equal((await crearGuardado(a, { id: 7, idsAntes: [7] })(datos({ precio: 1 }))).tarifa.precio, 1)
+    assert.deepEqual(a.pedidos, ['PUT /tarifas/7'])
+
+    // Se guardó y la respuesta se perdió; se reintenta sin tocar nada: queda una sola, sin otro pedido que guarde.
+    a = apiFalsa([structuredClone(otra)])
+    let guardar = nuevo(a)
+    a.perder = 'despues'
+    await assert.rejects(guardar(datos()), { status: 0 })
+    let r = await guardar(datos())
+    assert.equal(r.tarifa.id, 101)
+    assert.deepEqual(r.lista.map((t) => t.id), [7, 101])
+    assert.deepEqual(a.pedidos, ['POST /tarifas', 'GET /tarifas'])
+
+    // Lo mismo, pero corrigiendo el precio, la condición o el nombre: lo corregido va a esa misma, y la lista ya lo trae.
+    for (const correccion of [{ precio: 2500, condicion: 'Corregida' }, { nombre: 'General 2026' }, { gratuita: true, precio: null }, { visible: false }]) {
+      a = apiFalsa([structuredClone(otra)])
+      guardar = nuevo(a)
+      a.perder = 'despues'
+      await assert.rejects(guardar(datos()), { status: 0 })
+      r = await guardar(datos(correccion))
+      assert.deepEqual(a.pedidos, ['POST /tarifas', 'GET /tarifas', 'PUT /tarifas/101'])
+      assert.deepEqual(deLaBase(a), [datos({ nombre: 'Otra' }), datos(correccion)])
+      assert.deepEqual(r.lista, a.tarifas)
+    }
+
+    // También la corrección se queda sin respuesta: se reconoce haya llegado o no.
+    for (const como of ['antes', 'despues']) {
+      a = apiFalsa([structuredClone(otra)])
+      guardar = nuevo(a)
+      a.perder = 'despues'
+      await assert.rejects(guardar(datos()), { status: 0 })
+      a.perder = como
+      await assert.rejects(guardar(datos({ precio: 2500 })), { status: 0 })
+      await guardar(datos({ precio: 3000 }))
+      assert.deepEqual(deLaBase(a), [datos({ nombre: 'Otra' }), datos({ precio: 3000 })], como)
+    }
+
+    // No había llegado: se manda otra vez. Y una con los mismos datos que ya estaba al abrir el diálogo, o una de otra persona
+    // con el mismo nombre y otro precio, no son la del alta: nunca se les escribe encima.
+    a = apiFalsa([{ id: 7, ...datos(), orden: 1 }])
+    guardar = nuevo(a)
+    a.perder = 'antes'
+    await assert.rejects(guardar(datos()), { status: 0 })
+    a.tarifas.push({ id: 50, ...datos({ precio: 9 }), orden: 2 })
+    await guardar(datos({ precio: 2500 }))
+    assert.deepEqual(a.pedidos, ['POST /tarifas', 'GET /tarifas', 'POST /tarifas'])
+    assert.deepEqual(a.tarifas.map((t) => [t.id, t.precio]), [[7, 2000], [50, 9], [101, 2500]])
+
+    // Un error con respuesta (el tope de 50) no deja dudas: al reintentar no se mira la lista.
+    a = apiFalsa()
+    a.post = async () => { throw new ErrorApi(409, 'Ya hay 50 tarifas.') }
+    guardar = nuevo(a)
+    await assert.rejects(guardar(datos()), { status: 409 })
+    await assert.rejects(guardar(datos()), { status: 409 })
+    assert.deepEqual(a.pedidos, [])
   })
 
   test('un solo texto, el de accesibilidad, con la ayuda de lo que pasa si queda vacío; se manda solo ese', () => {

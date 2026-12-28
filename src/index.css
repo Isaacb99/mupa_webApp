@@ -291,14 +291,16 @@
   - Las internas (TITULO_HERO_PAGINA): con Arial Bold, "Acerca del MuPa" 133,71 %, "paleontologicos" 133,90 % y
     "divulgacion cientifica" 133,79 % (con el 132,18 % de --font-hero, un 1,2 % mas angostas: en un iPhone de 428 px el
     h1 de Divulgacion iba en dos renglones con el respaldo y en tres con la fuente, CLS de 0,026: VREN-01; y El Museo y
-    Circuitos, en otros anchos). Con 133,79 %, medido ancho por ancho de 320 a 1023, el unico ancho entero que cae entre
-    los dos es 701 (Divulgacion a 48 px, con los tres respaldos; con el de --font-hero, de 694 a 701, y ademas El Museo
-    de 556 a 561, Circuitos de 535 a 540 y Divulgacion de 941 a 950). Segoe UI y Roboto, con los de --font-hero: las
-    tres frases se desvian para lados distintos y no hay un valor que deje a todas sin un ancho entre los dos. Quedan, a
-    28 px, El Museo de 346 a 347 px con Segoe UI y de 348 a 350 con Roboto y Circuitos de 334 a 335 con los dos; y a 48
-    y 64 px, los mismos que antes del celular (El Museo de 558 a 561 con Segoe UI, de 562 a 566 y de 768 a 771 con
-    Roboto; Circuitos de 538 a 540 con Segoe UI y de 537 a 540 con Roboto; Divulgacion en 701 con los dos): anchos sin
-    ningun telefono comun.
+    Circuitos, en otros anchos). Con 133,79 %, medido ancho por ancho de 320 a 1023, el unico ancho entero de esas tres
+    paginas que cae entre los dos es 701 (Divulgacion a 48 px, con los tres respaldos; con el de --font-hero, de 694 a
+    701, y ademas El Museo de 556 a 561, Circuitos de 535 a 540 y Divulgacion de 941 a 950). Segoe UI y Roboto, con los
+    de --font-hero: las tres frases se desvian para lados distintos y no hay un valor que deje a todas sin un ancho
+    entre los dos. Quedan, a 28 px, El Museo de 346 a 347 px con Segoe UI y de 348 a 350 con Roboto y Circuitos de 334
+    a 335 con los dos; y a 48 y 64 px, los mismos que antes del celular (El Museo de 558 a 561 con Segoe UI, de 562 a
+    566 y de 768 a 771 con Roboto; Circuitos de 538 a 540 con Segoe UI y de 537 a 540 con Roboto; Divulgacion en 701
+    con los dos): anchos sin ningun telefono comun. Recorrer San Juan (desde el 22/12/2026) suma los suyos, tambien sin
+    telefonos comunes: con Arial, 379 a 381, 615 a 618 y 836 a 841 px; los de los tres respaldos, en el comentario de
+    recorrer.hero de src/content.js.
 */
 @font-face {
   font-family: "GSF Hero Portada Fallback";

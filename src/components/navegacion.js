@@ -2,7 +2,8 @@
 // Código puro (nada de React ni del DOM): lo mismo en el servidor y en el navegador.
 // Una sección se dibuja solo si su página existe (src/tablaDePaginas.js): navegacion.menu de src/content.js tiene las
 // cinco del tablero "Web" (02/11/2026) y existen todas: Visitas y, desde el 06/11/2026, El Museo, Divulgación, Educación
-// y Circuitos.
+// y Circuitos. Las que van solo en el pie y en la 404 están en navegacion.otras (desde el 22/12/2026, también Recorrer San
+// Juan: RE4).
 import { navegacion } from '../content.js'
 import { existePagina } from '../tablaDePaginas.js'
 
@@ -13,11 +14,10 @@ export const seccionesDelMenu = () => navegacion.menu.filter((s) => existePagina
 export const seccionesDelSitio = () => [...navegacion.menu, ...navegacion.otras].filter((s) => existePagina(s.pagina))
 
 /**
- * La sección de una página ({ pagina, ruta, texto }), solo si la página existe; si no, null. La usan los accesos de la
- * Home (HeroHome.jsx): "Recursos educativos" va porque existe Educación (desde el 06/11/2026), con su dirección del
- * menú y, desde el 16/11/2026 (T6 de la tanda 1), el ancla de su sección, que le suma HeroHome.jsx
- * (/educacion#educacion-recursos). El ancla no llega al servidor: allá estado.ruta es /educacion y el menú marca
- * Educación como la página actual (marcaActual).
+ * La sección de una página ({ pagina, ruta, texto }), solo si la página existe; si no, null. La usan los enlaces que
+ * llevan a otra página, que se dibujan solo si existe: los accesos de la Home (HeroHome.jsx: "Planificá tu visita"; del
+ * 06/11 al 21/12/2026 iba también "Recursos educativos", a /educacion#educacion-recursos), "Horarios" de la barra de
+ * hoy, "Ver todas las novedades", "Coordinar visita"…
  */
 export const seccionDe = (pagina) => seccionesDelSitio().find((s) => s.pagina === pagina) ?? null
 

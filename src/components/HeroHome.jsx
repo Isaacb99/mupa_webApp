@@ -1,5 +1,5 @@
 import { preload } from 'react-dom'
-import { educacion, home, navegacion } from '../content.js'
+import { home, navegacion } from '../content.js'
 import { seccionDe } from './navegacion.js'
 import { TITULO_HERO } from './tablero.js'
 
@@ -23,26 +23,25 @@ import { TITULO_HERO } from './tablero.js'
 //   flujo, y sube con un margen negativo de su propio alto (2,5 veces su letra: 80 a 1440) sobre el aire que el texto
 //   le deja abajo (su alto más 24 px). Si la franja crece (dos renglones), empuja lo que sigue; nunca tapa la bajada.
 // - La franja de accesos (D11), de 80 de alto, apoyada en el borde de abajo del hero, en el ancho del contenido (80 a
-//   1360): "Planificá tu visita" (celeste) y "Recursos educativos" (naranja) ocupan lo que queda, como en el auto layout
-//   del tablero (FILL), y "Tickets" (bordó) mide 200 (FIXED). Texto Regular 32/56 blanco centrado (3:1 o más sobre los
-//   tres fondos: texto grande, que nunca baja de 24 px; A11Y-08: sobre el naranja da 3,3:1); el verde de "Tienda
-//   virtual" no va (fuera del alcance, y 2:1). "Tickets" es la compra externa del panel (sin la compra activa no se
-//   dibuja; data-entradas: la mide la analítica con origen "home") y "Recursos educativos" va porque existe la página de
-//   Educación (desde el 06/11/2026; si no existiera no iría: navegacion.js) y lleva a su sección "Recursos educativos"
-//   (/educacion#educacion-recursos: la ruta, la del menú, y el ancla, el id de esa sección en content.js; hasta el
-//   16/11/2026 llevaba al principio de la página: T6 de la tanda 1). Si no queda ninguna, no hay franja. Foco,
-//   paso del puntero: no están en el tablero; contorno blanco por dentro (las cajas van pegadas) y subrayado. Desde lg
-//   el padding va en em de la letra de la franja (1em y 0,375em) y "Tickets" mide 12,5rem (200).
+//   1360): "Planificá tu visita" (celeste) ocupa lo que queda, como en el auto layout del tablero (FILL: 1080 a 1440), y
+//   "Tickets" (bordó) mide 200 (FIXED); sin la compra activa, la visita sola, a todo el ancho. Texto Regular 32/56
+//   blanco centrado (3:1 o más sobre los fondos: texto grande, que nunca baja de 24 px; A11Y-08: sobre el naranja de
+//   "Tickets" de debajo de lg da 3,3:1). "Tickets" es la compra externa del panel (sin la compra activa no se dibuja;
+//   data-entradas: la mide la analítica con origen "home"). Si no queda ninguna, no hay franja. Foco, paso del puntero:
+//   no están en el tablero; contorno blanco por dentro (las cajas van pegadas) y subrayado. Desde lg el padding va en em
+//   de la letra de la franja (1em y 0,375em) y "Tickets" mide 12,5rem (200).
+// - Sin "Recursos educativos" desde el 21/12/2026 (decisión del desarrollador, en el chat): la versión nueva de
+//   Educación de Figma (sección "Web" 3722:744, frame 3722:3542) deja solo el hero y "Visitas Escolares", y la sección a
+//   la que llevaba (/educacion#educacion-recursos, desde el 16/11/2026: T6 de la tanda 1; desde el 06/11/2026, a la
+//   página) salió. Desde el 22/12/2026 la página tiene otra en su lugar, "Propuesta pedagógica y talleres", y la franja
+//   queda como estaba (el cuadro de la Home no la vuelve a poner). Tampoco van "Aula Virtual" ni "Tienda Online", los
+//   textos nuevos de esas dos cajas en el cuadro de celular (Figma "Web Mobile" 3108:18893 y 3108:18895; en el tablero de
+//   escritorio, "Recursos educativos" y "Tienda virtual"): no tienen adónde llevar, y van recién cuando existan. Con eso
+//   se fue también el corte de renglón de "Recursos educativos" con tres cajas (COD-01 de la verificación de las
+//   internas): con dos, "Planificá tu visita" entra en un renglón desde lg. Lo de "Recursos educativos" en content.js
+//   (home.accesos.recursos) queda, sin uso.
 // - La franja nunca mide menos de lo que sube (desde lg, 5rem): con el espaciado de texto de WCAG 1.4.12
 //   (interlineado de 1,5) las cajas medían 72 y quedaban 8 px de foto debajo (A11Y-02 de la verificación de la Home).
-// - Con las tres cajas (la compra activa), de 1024 a 1081 px "Recursos educativos" va en dos renglones con Google
-//   Sans Flex; el respaldo, más angosto, entraba en uno desde 1062, y en la primera visita la franja crecía 56 px al
-//   llegar la fuente (CLS de 0,008 a 0,0095: COD-01 de la verificación de las internas). En ese tramo el corte va en
-//   el texto: un salto de línea después de la primera palabra, que respeta solo de lg a 67,625rem (1082 px, donde la
-//   fuente pasa a un renglón: CORTE), así los dos van en dos renglones; fuera de ese tramo el salto es un espacio. Sin
-//   un <span> ni un <br>: el enlace es flex, y un elemento adentro sería un ítem aparte (y Chrome contaba como
-//   corrimiento el del <span> centrado, de menos de 4 px, cuando llegaba la fuente). Debajo de lg, y con dos cajas, no
-//   hace falta: no lo lleva.
 // - Contraste de la bajada (A11Y-01): sobre la pared clara de la derecha de la foto, «Argentina» quedaba con un tercio
 //   de sus letras por debajo de 3:1. El degradé es el del tablero (D6, no se toca): la bajada lleva, además de la
 //   sombra del tablero, un halo oscuro pegado a las letras (tres sombras de 0,125, 0,25 y 0,5em, del 90 al 50 %), que
@@ -79,12 +78,13 @@ import { TITULO_HERO } from './tablero.js'
 //     Desde 32rem, la apaisada con su encuadre de siempre. Hasta el 11/11/2026 el corte iba en 30rem, y de 480 a 511
 //     px la bajada de 16 px quedaba sobre la parte clara de la apaisada (VHOM-01 de la verificación). El <picture> no
 //     arma caja (la <img> se acomoda como si no estuviera).
-//   - La franja, apilada y de borde a borde, en cajas de 64 (32/56; debajo de 22,5rem, 360 px, la letra baja a 24,
-//     porque a 32 «Recursos educativos» no entra en 320), con el orden y los colores del cuadro de celular: "Tickets"
-//     en naranja primero, la visita en celeste y "Recursos educativos" en bordó ("Tienda virtual" no va: M2). El
-//     orden cambia solo a la vista (en el <li> de "Tickets"): en el HTML, para el foco y para el lector de pantalla
-//     sigue siendo el de escritorio. Y de 32rem a lg, lo mismo con el texto de 64 y 32, que pasa la reserva y hace
-//     crecer el hero (sin cuadro: las tablets).
+//   - La franja, apilada y de borde a borde, en cajas de 64 (32/56; debajo de 22,5rem, 360 px, la letra baja a 24:
+//     se puso porque a 32 «Recursos educativos» no entraba en 320; «Planificá tu visita» y "Tickets" sí entran a 32 en
+//     un renglón a 320, medido el 21/12/2026, y quedó como estaba: subirla es a decidir), con el orden y los colores
+//     del cuadro de celular: "Tickets" en naranja primero y la visita en celeste ("Aula Virtual" y "Tienda Online", las
+//     otras dos del cuadro, no van: ver arriba; "Tienda virtual" ya no iba, M2). El orden cambia solo a la vista (en el
+//     <li> de "Tickets"): en el HTML, para el foco y para el lector de pantalla sigue siendo el de escritorio. Y de
+//     32rem a lg, lo mismo con el texto de 64 y 32, que pasa la reserva y hace crecer el hero (sin cuadro: las tablets).
 // - z-10: las piedritas de "El MuPa en imágenes" (GaleriaHome.jsx) suben 87 px por encima de su sección; sin el carrusel
 //   de Novedades en el medio ya no suben (pegadaAlHero, PAN-03), pero si algo de la galería llegara a tocar el hero,
 //   queda detrás y no encima de la franja.
@@ -120,14 +120,10 @@ const ACCESO =
   'font-normal text-blanco wrap-break-word decoration-1 underline-offset-[0.2em] hover:underline ' +
   'focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-blanco ' +
   'min-[22.5rem]:text-[2rem] lg:min-h-20 lg:px-[1em] lg:py-[0.375em]'
-// Los fondos: los del cuadro de celular debajo de lg y los del tablero desde lg ("Tickets" y "Recursos educativos" los
-// tienen cruzados).
+// Los fondos: los del cuadro de celular debajo de lg y los del tablero desde lg ("Tickets", naranja en el cuadro de
+// celular y bordó en el tablero).
 const FONDO_VISITA = 'bg-celeste'
 const FONDO_ENTRADAS = 'bg-naranja lg:bg-bordo'
-const FONDO_RECURSOS = 'bg-bordo lg:bg-naranja'
-// El corte de "Recursos educativos" con las tres cajas (ver arriba): el salto de línea del texto vale solo de lg a
-// 1081 px.
-const CORTE = 'lg:whitespace-pre-line min-[67.625rem]:whitespace-normal'
 
 /**
  * @param {{ compra: { url: string } | null }} props  compra: estado.museo.compra (solo viene si
@@ -136,7 +132,7 @@ const CORTE = 'lg:whitespace-pre-line min-[67.625rem]:whitespace-normal'
 export default function HeroHome({ compra }) {
   const { titulo, bajada, imagen } = home.hero
   const visita = seccionDe('visitas')
-  const recursos = seccionDe('educacion')
+  // Sin "Recursos educativos", "Aula Virtual" ni "Tienda Online" (21/12/2026: ver arriba).
   const accesos = [
     visita ? { clave: 'visita', href: visita.ruta, texto: home.accesos.visita, caja: CAJA, fondo: FONDO_VISITA } : null,
     compra
@@ -148,18 +144,6 @@ export default function HeroHome({ compra }) {
           fondo: FONDO_ENTRADAS,
           // El clic lo mide la analítica (clic_entradas, con origen "home": src/analitica.js).
           extra: { 'data-entradas': '' },
-        }
-      : null,
-    recursos
-      ? {
-          clave: 'recursos',
-          // A la sección "Recursos educativos" de Educación: el ancla es el id de su h2 (SeccionRecursos.jsx).
-          href: `${recursos.ruta}#${educacion.recursos.id}`,
-          // Con la compra (tres cajas), el salto después de la primera palabra (CORTE).
-          texto: compra ? home.accesos.recursos.replace(' ', '\n') : home.accesos.recursos,
-          caja: CAJA,
-          fondo: FONDO_RECURSOS,
-          corte: Boolean(compra),
         }
       : null,
   ].filter(Boolean)
@@ -217,7 +201,7 @@ export default function HeroHome({ compra }) {
           <ul className="mx-auto flex max-w-tablero flex-col lg:flex-row lg:px-20">
             {accesos.map((a) => (
               <li key={a.clave} className={a.caja}>
-                <a href={a.href} {...a.extra} className={[ACCESO, a.fondo, a.corte ? CORTE : ''].filter(Boolean).join(' ')}>
+                <a href={a.href} {...a.extra} className={`${ACCESO} ${a.fondo}`}>
                   {a.texto}
                 </a>
               </li>

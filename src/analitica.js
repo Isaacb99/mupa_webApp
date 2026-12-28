@@ -70,8 +70,8 @@ function medirPie() {
 /**
  * De dónde viene un clic en un enlace de compra (data-entradas): "menu" si está en el header (el botón "Tickets" del
  * menú y el del menú del celular), "home" si es "Tickets" de la franja de accesos de la Home y "pagina" si es el de
- * adentro de otra página. Desde la Visitas del tablero "Web" (03/11/2026, decisión V9) ninguna página lleva uno adentro
- * ("Comprar entradas" de Visitas ya no está): salen "menu" y "home"; "pagina" queda para cuando alguna lo vuelva a tener.
+ * adentro de otra página: "Comprar tickets" de Visitas, desde el 22/12/2026 (entre el 03/11, V9, y esa fecha ninguna
+ * página llevaba uno adentro).
  * @param {Element} enlace
  * @param {string} pagina  estado.pagina
  */
@@ -81,9 +81,9 @@ export const origenDeEntradas = (enlace, pagina) => {
 }
 
 // "Comprar entradas" (E4.7, plan 6.6): el clic en cualquier enlace de compra (los que llevan data-entradas: "Tickets"
-// del menú, del menú del celular y de la franja de la Home; hasta el 03/11/2026, también "Comprar entradas" de
-// Visitas), en todas las páginas. El enlace lleva a otro sitio y la página se va enseguida: GA4 manda sus eventos con
-// sendBeacon, que sale aunque la página se cierre (no hace falta pedirlo). origen: origenDeEntradas.
+// del menú, del menú del celular y de la franja de la Home, y "Comprar tickets" de Visitas), en todas las páginas. El
+// enlace lleva a otro sitio y la página se va enseguida: GA4 manda sus eventos con sendBeacon, que sale aunque la página
+// se cierre (no hace falta pedirlo). origen: origenDeEntradas.
 function medirEntradas(estado) {
   document.addEventListener(
     'click',

@@ -1,7 +1,8 @@
 import { paginas } from '../content.js'
 
-// Sin uso desde la Visitas del tablero "Web" de la diseñadora (03/11/2026, decisión V1: el tablero no trae las
-// tarifas): queda sin borrar (C1 del desarrollador, 09/11/2026).
+// Sin uso desde la Visitas del tablero "Web" de la diseñadora (03/11/2026, decisión V1): queda sin borrar (C1 del
+// desarrollador, 09/11/2026). Las tarifas volvieron a Visitas el 22/12/2026 (RE2), con otro dibujo: las tarjetas de
+// "Cuadro tarifario" (src/paginas/Visitas.jsx), que no usan esta lista.
 //
 // Las tarifas visibles de Visitas, en el orden del panel: el nombre y la condición a la izquierda, el precio a la
 // derecha ("$ 3.000", ya como texto del servidor; null es una tarifa gratuita: "Gratis").

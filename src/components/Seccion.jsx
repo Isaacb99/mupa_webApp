@@ -10,10 +10,9 @@ import { CONTENEDOR_TABLERO, ROTULO_SECCION, SECCION_TABLERO, TITULO_SECCION } f
 //   arriba de cada circuito: así no hace falta ningún texto nuevo (D13). Sin rotulo, solo el h2.
 // - contenedor: false dentro de algo que ya tiene el ancho del contenido (la galería de una ficha, Ficha.jsx), con su
 //   propio className (el aire de arriba).
-// - cerca: el h2 a 16 del rótulo también desde lg, en vez de 24 (mt-4: El Museo, Figma 2823:10228, en Cogestión,
-//   Haciendo el MuPa y Autoridades, 06/11/2026; Nuestro equipo lo escribe a mano con el mismo margen, para centrar el
-//   encabezado en el celular; como "Recursos educativos" de Educación, SeccionRecursos.jsx). Sin ella, el de siempre
-//   (Exposiciones, Novedades y las fichas).
+// - cerca: el h2 a 16 del rótulo también desde lg, en vez de 24 (mt-4: El Museo, Figma 2823:10228, en Cogestión y
+//   Haciendo el MuPa, 06/11/2026; como el rótulo de SeccionRecursos.jsx, el de Educación). Sin ella, el de siempre
+//   (Exposiciones, Novedades, las fichas y Visitas).
 // La sección con una grilla de tarjetas (Exposiciones y Novedades) está en SeccionDeTarjetas.jsx.
 
 /** El h2 debajo del rótulo: a 24 desde lg y a 16 debajo (el de siempre), o a 16 en todos los anchos (cerca). */

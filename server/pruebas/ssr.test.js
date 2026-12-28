@@ -16,8 +16,8 @@
 //   QR válido y la página de la audioguía con el permiso y ?v= (especificación de las audioguías, 3.3 y 3.6): con la
 //   audioguía prendida, el resto del sitio y sus rutas sin la cookie de día tampoco la ponen (24/11/2026, 9.3).
 // - Sin base (sin la base de prueba también corre): con la base caída la Home sale (200, con el año del © del pie en el
-//   estado, que pone el servidor), como Divulgación, El Museo, Educación y Circuitos, y las demás, la 503 simple (con
-//   su <main>: BCOD-03 del cierre de E6.3); el cálculo de las precargas (modulepreload) a partir del
+//   estado, que pone el servidor), como Divulgación, El Museo, Educación, Circuitos y Recorrer San Juan, y las demás, la 503
+//   simple (con su <main>: BCOD-03 del cierre de E6.3); el cálculo de las precargas (modulepreload) a partir del
 //   manifiesto; cada página de la tabla tiene su archivo.
 // - La Home del tablero "Web" (02/11/2026): con base, las 6 últimas novedades publicadas en orden (sin borradores ni
 //   actividades realizadas) y una sin portada sin foto; sin base, con 0, 1 y 6 novedades de un lector falso, y con la
@@ -27,8 +27,9 @@
 //   Home (COD-03/PAN-04).
 // - Visitas del tablero "Web" (03/11/2026, V1 y V8): con base, las tarjetas con los datos cargados por la API y el texto
 //   "Accesibilidad", sin nada de lo que ya no muestra aunque esté cargado, y la descripción nueva; sin base, cargarVisitas
-//   (solo el texto de accesibilidad, y la 503 sin el museo de ahora) y la página con el museo máximo y el vacío (la foto
-//   del hero precargada con prioridad).
+//   (y la 503 sin el museo de ahora) y la página con el museo máximo y el vacío (la foto del hero precargada con
+//   prioridad). Desde el 22/12/2026 (RE2), también las tarifas visibles del panel, en su orden y ya como texto, solo en
+//   los datos de esta página: ocultar una, moverla o borrarla se ve en el pedido siguiente, y ninguna otra página las lleva.
 // - Exposiciones, Novedades y sus fichas con el lenguaje del tablero (04/11/2026, R1 a R3): en las listas la foto del
 //   hero es la única precargada con prioridad (las de las tarjetas, lazy y sin precargar, también en la página 2 de
 //   Novedades); las fichas, sin hero y con la portada como única foto precargada.
@@ -54,6 +55,9 @@
 //   título del menú, "El Museo · MuPa", el canonical, la descripción y el JSON-LD); en el sitemap, primera después de
 //   la Home y sin lastmod; IndexNow no la avisa; la foto del hero primera en el <head> y las demás (el patio, los
 //   documentales, los logos y las piedritas), lazy y sin precargar; /el-museo/algo, 404.
+// - Recorrer San Juan (22/12/2026, RE1 y RE4), igual: con la base caída, 200 con datos {}; su <head>; en el sitemap,
+//   después de Circuitos y sin lastmod; IndexNow no la avisa; la foto del hero primera en el <head> y las de los cuatro
+//   lugares, lazy; /recorrer-san-juan/algo, 404. Y, del mismo día, las descripciones nuevas de Educación y de El Museo.
 // - La barra de hoy del celular (10/11/2026, M3): estado.abiertoHoy lo resuelve el servidor con el reloj del pedido
 //   (inyectado: crearSsr({ reloj })) y el horario del museo, en la Home, las internas, la 404 y el POST /contacto que
 //   vuelve a dibujar la página; la medianoche de San Juan; sin horario, null y sin barra; con el último museo bueno, la
@@ -368,20 +372,28 @@ describe('las páginas internas con base', { skip: base.motivo ?? false }, () =>
     }
   })
 
-  test('/visitas (tablero "Web", V1): las tarjetas con los datos cargados y el texto de accesibilidad; nada de lo que ya no muestra', async () => {
+  test('/visitas (RE1 y RE2): las tarjetas con los datos cargados, las tarifas visibles y el texto de accesibilidad; nada de lo que no muestra', async () => {
     const r = await s.pedir('GET', '/visitas')
     assert.equal(r.status, 200)
     const { datos, museo, pagina } = estadoDe(r.texto)
     assert.equal(pagina, 'visitas')
-    // Los datos de la página: solo el texto "Accesibilidad" (V1: ni el horario de la semana, ni las tarifas, ni las
-    // notas, ni el aviso, ni la compra, ni "Cómo llegar", ni las normas). Lo demás de las tarjetas viene en estado.museo.
-    assert.deepEqual(datos, { accesibilidad: parrafo('Hay rampa en la entrada.') })
+    // Los datos de la página: el texto "Accesibilidad" y las tarifas visibles, en el orden del panel y con el precio como
+    // texto (RE2), sin su id ni su orden; ni el horario de la semana, ni las notas, ni el aviso, ni "Cómo llegar", ni las
+    // normas (V1). Lo demás de las tarjetas, y la compra, vienen en estado.museo.
+    assert.deepEqual(datos, {
+      accesibilidad: parrafo('Hay rampa en la entrada.'),
+      tarifas: [
+        { nombre: 'General', precio: '$ 3.000', condicion: null },
+        { nombre: 'Menores', precio: null, condicion: null },
+      ],
+    })
     assert.ok(!('comoLlegar' in museo) && !('accesibilidad' in museo))
-    // El museo común tampoco lleva lo que el sitio ya no muestra (COD-01 y PAN-01): ni las tarifas, ni sus notas, ni
-    // la nota de cada día; el HTML entero (también el estado), ninguno de esos textos.
+    // El museo común, el de todas las páginas, no lleva las tarifas ni lo que el sitio no muestra (COD-01 y PAN-01): ni
+    // las notas, ni la de cada día; el HTML entero (también el estado), ninguno de esos textos.
     for (const campo of ['tarifas', 'notaTarifas', 'notaHorarios', 'aviso']) assert.ok(!(campo in museo), campo)
     assert.ok(museo.horarios.every((h) => !('nota' in h)))
-    for (const fuera of ['Visitas guiadas', 'Nota de las tarifas', '"General"', '"Menores"', 'Así se llega.']) {
+    // ("Visitas guiadas" es la nota del domingo; las "visitas guiadas aranceladas" de "Cuándo visitar", del diseño, no.)
+    for (const fuera of ['Visitas guiadas', 'Nota de las tarifas', 'Así se llega.', 'Tarifa escondida']) {
       assert.equal(cuantas(r.texto, fuera), 0, fuera)
     }
     // Lo dibujado (sin el estado).
@@ -405,15 +417,55 @@ describe('las páginas internas con base', { skip: base.motivo ?? false }, () =>
     assert.equal(cuantas(app, '<li id="visitas-horarios"'), 1)
     // Sin "Insertar mapa" cargado, sin el mapa.
     assert.equal(cuantas(app, '<iframe'), 0)
-    for (const fuera of ['Visitas guiadas', 'Nota de las tarifas', 'Gratis', '$ 3.000', '>General<', 'Así se llega.', 'aria-current="date"', 'data-entradas="" class="inline-block']) {
-      assert.equal(cuantas(app, fuera), 0, fuera)
-    }
-    assert.ok(!r.texto.includes('Tarifa escondida'))
-    // La descripción nueva (V8): sin las tarifas.
+    // "Cuadro tarifario": las dos visibles, en su orden; la gratuita dice "Gratis".
+    const tarifario = app.slice(app.indexOf('<section aria-labelledby="visitas-tarifas"'), app.indexOf('<section aria-labelledby="visitas-servicios"'))
+    assert.deepEqual([...tarifario.matchAll(/<h3 [^>]*>([^<]*)<\/h3><p [^>]*>([^<]*)<\/p>/g)].map((m) => [m[1], m[2]]), [
+      ['General', '$ 3.000'],
+      ['Menores', 'Gratis'],
+    ])
+    // Sin la compra activa, ni "Tickets" ni "Comprar tickets".
+    assert.equal(cuantas(app, 'data-entradas'), 0)
+    assert.equal(cuantas(app, 'aria-current="date"'), 0)
+    // La descripción, con las palabras de la página (a validar con el museo).
     assert.equal(
       meta(r.texto, 'description'),
-      'Cómo llegar, horarios, contacto y recursos de accesibilidad para visitar el Museo Paleontológico de San Juan.',
+      'Entradas, horarios, tarifas, cómo llegar y recursos de accesibilidad para visitar el Museo Paleontológico de San Juan.',
     )
+  })
+
+  test('/visitas: ocultar, mover, cambiar o borrar una tarifa se ve en el pedido siguiente; sin ninguna visible, sin "Cuadro tarifario" (RE2)', async () => {
+    const enElSitio = async () => {
+      const r = await s.pedir('GET', '/visitas')
+      assert.equal(r.status, 200)
+      const { tarifas } = estadoDe(r.texto).datos
+      assert.equal(r.texto.includes('aria-labelledby="visitas-tarifas"'), tarifas.length > 0)
+      assert.equal(r.texto.includes('Cuadro tarifario'), tarifas.length > 0)
+      return tarifas.map((t) => [t.nombre, t.precio, t.condicion])
+    }
+    const [general, escondida, menores] = await ok(api('GET', '/tarifas'))
+    const { id, orden, ...datos } = general
+    // Mover: el orden es el del panel, con la oculta en el medio (que no sale).
+    await ok(api('PUT', '/tarifas/orden', { ids: [menores.id, escondida.id, id] }))
+    assert.deepEqual(await enElSitio(), [['Menores', null, null], ['General', '$ 3.000', null]])
+    // Cambiar el precio y la condición.
+    await ok(api('PUT', `/tarifas/${id}`, { ...datos, precio: 12500, condicion: 'Con documento' }))
+    assert.deepEqual(await enElSitio(), [['Menores', null, null], ['General', '$ 12.500', 'Con documento']])
+    // Ocultar una; ocultar las dos: la sección no se dibuja.
+    await ok(api('PUT', `/tarifas/${id}`, { ...datos, visible: false }))
+    assert.deepEqual(await enElSitio(), [['Menores', null, null]])
+    const { id: idMenores, orden: _o, ...deMenores } = menores
+    await ok(api('PUT', `/tarifas/${idMenores}`, { ...deMenores, visible: false }))
+    assert.deepEqual(await enElSitio(), [])
+    // Una nueva, y borrarla.
+    const nueva = await ok(api('POST', '/tarifas', { nombre: 'Nueva', precio: 1 }), 201)
+    assert.deepEqual(await enElSitio(), [['Nueva', '$ 1', null]])
+    await ok(api('DELETE', `/tarifas/${nueva.id}`))
+    assert.deepEqual(await enElSitio(), [])
+    // Como estaban, para las demás pruebas.
+    await ok(api('PUT', `/tarifas/${id}`, datos))
+    await ok(api('PUT', `/tarifas/${idMenores}`, deMenores))
+    await ok(api('PUT', '/tarifas/orden', { ids: [id, escondida.id, menores.id] }))
+    assert.deepEqual(await enElSitio(), [['General', '$ 3.000', null], ['Menores', null, null]])
   })
 
   test('/novedades: las próximas actividades y 12 noticias por página; ?pagina=1 da 301; lo que no es una página, 404', async () => {
@@ -594,6 +646,7 @@ describe('las páginas internas con base', { skip: base.motivo ?? false }, () =>
       ['/divulgacion', 'Divulgación · MuPa'],
       ['/educacion', 'Educación · MuPa'],
       ['/circuitos', 'Circuitos · MuPa'],
+      ['/recorrer-san-juan', 'Recorrer San Juan · MuPa'],
       ['/el-museo', 'El Museo · MuPa'],
       ['/novedades', 'Novedades · MuPa'],
     ]) {
@@ -609,21 +662,27 @@ describe('las páginas internas con base', { skip: base.motivo ?? false }, () =>
       meta((await s.pedir('GET', '/divulgacion')).texto, 'description'),
       'Investigación y divulgación científica del Museo Paleontológico de San Juan y la Universidad Nacional de San Juan.',
     )
-    // La de Educación: con las palabras de la página (IN8, a validar con el museo).
+    // La de Educación: con las palabras de la página (IN8, a validar con el museo). Desde el 22/12/2026, sin el "material
+    // gratuito para educadores y estudiantes", que la página ya no tiene (E21-01).
     assert.equal(
       meta((await s.pedir('GET', '/educacion')).texto, 'description'),
-      'Visitas escolares y recursos educativos del Museo Paleontológico de San Juan: material gratuito para educadores y estudiantes.',
+      'Visitas escolares, material educativo para preparar la visita y talleres del Museo Paleontológico de San Juan.',
     )
     // La de Circuitos: con las palabras de la página (IN8, a validar con el museo); el título es el del menú (R-G).
     assert.equal(
       meta((await s.pedir('GET', '/circuitos')).texto, 'description'),
       'Circuitos paleontológicos para extender la visita al Museo Paleontológico de San Juan: el Valle de la Luna (Ischigualasto) y el Parque las Huellas.',
     )
+    // La de Recorrer San Juan: con las palabras de la página (IN8, a validar con el museo).
+    assert.equal(
+      meta((await s.pedir('GET', '/recorrer-san-juan')).texto, 'description'),
+      'Qué hacer cerca del Museo Paleontológico de San Juan: el Parque de Mayo, el Centro Cívico, el Teatro del Bicentenario y la agenda oficial de la provincia.',
+    )
     // La de El Museo: con las palabras de la página (IN8, a validar con el museo); el título es el del menú (R-G), no el
-    // h1 ("Acerca del MuPa").
+    // h1 ("Acerca del MuPa"). Desde el 22/12/2026, sin "su equipo", que salió de la página (RE1).
     assert.equal(
       meta((await s.pedir('GET', '/el-museo')).texto, 'description'),
-      'Qué es el Museo Paleontológico de San Juan, cómo se organiza con la UNSJ y el Gobierno de San Juan, su misión, su visión, sus valores y su equipo.',
+      'Qué es el Museo Paleontológico de San Juan, cómo se organiza con la UNSJ y el Gobierno de San Juan, su misión, su visión y sus valores.',
     )
     // La Home sigue con WebSite + Museum, ahora con los datos cargados.
     const home = await s.pedir('GET', '/')
@@ -672,12 +731,12 @@ describe('las páginas internas con base', { skip: base.motivo ?? false }, () =>
         '"estado":"borrador"',
         'Editora del sitio',
         'actualizadoPor',
-        // Lo que el sitio ya no muestra ni el panel deja cambiar (la Visitas del tablero, V1 y V2): ni en lo dibujado ni
-        // en el estado (COD-01 y PAN-01 de la verificación de Visitas).
+        // Lo que el sitio no muestra ni el panel deja cambiar (V1 y V2): ni en lo dibujado ni en el estado (COD-01 y
+        // PAN-01 de la verificación de Visitas).
         'Nota de las tarifas',
         'Visitas guiadas',
-        '"General"',
-        '"tarifas"',
+        // Las tarifas, solo en /visitas (RE2): las demás páginas no las publican.
+        ...(ruta === '/visitas' ? [] : ['"General"', '"tarifas"', '$ 3.000']),
       ]) {
         assert.ok(!r.texto.includes(prohibido), `${ruta}: ${prohibido}`)
       }
@@ -715,7 +774,7 @@ describe('las páginas internas con base', { skip: base.motivo ?? false }, () =>
     assert.equal(r.status, 200)
     assert.match(r.h['content-type'], /application\/xml/)
     const locs = [...r.texto.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
-    for (const fija of ['/', '/el-museo', '/exposiciones', '/visitas', '/divulgacion', '/educacion', '/circuitos', '/novedades', '/contacto']) assert.ok(locs.includes(`https://mupa.ar${fija}`), fija)
+    for (const fija of ['/', '/el-museo', '/exposiciones', '/visitas', '/divulgacion', '/educacion', '/circuitos', '/recorrer-san-juan', '/novedades', '/contacto']) assert.ok(locs.includes(`https://mupa.ar${fija}`), fija)
     // El Museo (IN8), en el orden de la tabla de rutas (justo después de la Home, como en el menú) y sin lastmod.
     assert.equal(locs.indexOf('https://mupa.ar/el-museo'), locs.indexOf('https://mupa.ar/') + 1)
     assert.match(r.texto, /<loc>https:\/\/mupa\.ar\/el-museo<\/loc>\s*<\/url>/)
@@ -726,6 +785,9 @@ describe('las páginas internas con base', { skip: base.motivo ?? false }, () =>
     assert.ok(locs.indexOf('https://mupa.ar/educacion') < locs.indexOf('https://mupa.ar/circuitos'))
     assert.ok(locs.indexOf('https://mupa.ar/circuitos') < locs.indexOf('https://mupa.ar/novedades'))
     assert.match(r.texto, /<loc>https:\/\/mupa\.ar\/circuitos<\/loc>\s*<\/url>/)
+    // Recorrer San Juan (22/12/2026), justo después de Circuitos, también sin lastmod.
+    assert.equal(locs.indexOf('https://mupa.ar/recorrer-san-juan'), locs.indexOf('https://mupa.ar/circuitos') + 1)
+    assert.match(r.texto, /<loc>https:\/\/mupa\.ar\/recorrer-san-juan<\/loc>\s*<\/url>/)
     // Divulgación, con la misma fecha que la Home (DV7: muestra las mismas últimas novedades).
     const fechaDe = (loc) => new RegExp(`<loc>${loc.replaceAll('.', '\\.')}</loc>\\s*<lastmod>([^<]+)</lastmod>`).exec(r.texto)?.[1]
     assert.ok(fechaDe('https://mupa.ar/divulgacion'))
@@ -888,6 +950,7 @@ describe('IndexNow (E4.6): avisa lo publicado, nunca un borrador, sin pedidos de
       assert.ok(!pedidos[0].cuerpo.urlList.includes('https://mupa.ar/educacion'))
       assert.ok(!pedidos[0].cuerpo.urlList.includes('https://mupa.ar/circuitos'))
       assert.ok(!pedidos[0].cuerpo.urlList.includes('https://mupa.ar/el-museo'))
+      assert.ok(!pedidos[0].cuerpo.urlList.includes('https://mupa.ar/recorrer-san-juan'))
       // Cambiar algo publicado, despublicar: un aviso cada uno, también con la Home y Divulgación (que muestran las
       // últimas novedades: DV7). Publicar otra vez lo ya publicado: nada.
       assert.equal((await api('PUT', `/novedades/${alta.id}`, { ...cuerpo, slug: alta.slug, resumen: 'Otro' })).status, 200)
@@ -951,7 +1014,7 @@ describe('IndexNow (E4.6): avisa lo publicado, nunca un borrador, sin pedidos de
 })
 
 describe('sin base', () => {
-  test('con la base caída: la Home, Divulgación, El Museo, Educación y Circuitos salen (200) y las demás rutas, la 503 simple; el sitemap, 503', async () => {
+  test('con la base caída: la Home, Divulgación, El Museo, Educación, Circuitos y Recorrer San Juan salen (200) y las demás rutas, la 503 simple; el sitemap, 503', async () => {
     const config = leerConfig({
       NODE_ENV: 'production',
       URL_PUBLICA: 'https://mupa.ar/',
@@ -994,6 +1057,8 @@ describe('sin base', () => {
       assert.equal(estadoDe(educacion.texto).pagina, 'educacion')
       assert.deepEqual(estadoDe(educacion.texto).datos, {})
       assert.equal(cuantas(educacion.texto, '<h1'), 1)
+      assert.match(educacion.texto, /aria-labelledby="educacion-visitas"/)
+      // Desde el 22/12/2026, con "Propuesta pedagógica y talleres" (RE1, Figma 3766:2527).
       assert.match(educacion.texto, /aria-labelledby="educacion-recursos"/)
       // Circuitos tampoco lee la base (cargarFija): 200 con todo, datos vacíos.
       const circuitos = await pedir(puerto, 'GET', '/circuitos')
@@ -1008,7 +1073,14 @@ describe('sin base', () => {
       assert.equal(estadoDe(elMuseo.texto).pagina, 'el-museo')
       assert.deepEqual(estadoDe(elMuseo.texto).datos, {})
       assert.equal(cuantas(elMuseo.texto, '<h1'), 1)
-      assert.match(elMuseo.texto, /aria-labelledby="el-museo-equipo"/)
+      assert.match(elMuseo.texto, /aria-labelledby="el-museo-numeros"/)
+      // Recorrer San Juan (22/12/2026) tampoco lee la base (cargarFija): 200 con todo, datos vacíos.
+      const recorrer = await pedir(puerto, 'GET', '/recorrer-san-juan')
+      assert.equal(recorrer.status, 200)
+      assert.equal(estadoDe(recorrer.texto).pagina, 'recorrer-san-juan')
+      assert.deepEqual(estadoDe(recorrer.texto).datos, {})
+      assert.equal(cuantas(recorrer.texto, '<h1'), 1)
+      assert.match(recorrer.texto, /aria-labelledby="recorrer-agenda-oficial"/)
       for (const ruta of ['/exposiciones', '/exposiciones/una', '/visitas', '/novedades', '/novedades/una', '/contacto']) {
         const r = await pedir(puerto, 'GET', ruta)
         assert.equal(r.status, 503, ruta)
@@ -1142,6 +1214,7 @@ describe('sin base', () => {
       assert.equal((await pedir(puerto, 'GET', '/educacion/algo')).status, 404)
       assert.equal((await pedir(puerto, 'GET', '/circuitos/algo')).status, 404)
       assert.equal((await pedir(puerto, 'GET', '/el-museo/algo')).status, 404)
+      assert.equal((await pedir(puerto, 'GET', '/recorrer-san-juan/algo')).status, 404)
     } finally {
       await new Promise((r) => servidor.close(r))
     }
@@ -1310,14 +1383,35 @@ describe('sin base', () => {
     }
   })
 
-  test('cargarVisitas (V1): solo el texto de accesibilidad del museo de ahora; con el último bueno, BASE_NO_DISPONIBLE', async () => {
+  test('cargarVisitas (RE2): el texto de accesibilidad y las tarifas del museo de ahora, con el precio como texto; con el último bueno, BASE_NO_DISPONIBLE', async () => {
     const museo = (estado) => async () => estado
     assert.deepEqual(await cargarVisitas({ museo: museo({ museo: MUSEO_MAXIMO, alDia: true }) }), {
       accesibilidad: MUSEO_MAXIMO.accesibilidad,
+      tarifas: TARIFAS_DEL_MAXIMO,
     })
-    assert.deepEqual(await cargarVisitas({ museo: museo({ museo: MUSEO_VACIO, alDia: true }) }), { accesibilidad: null })
+    assert.deepEqual(await cargarVisitas({ museo: museo({ museo: MUSEO_VACIO, alDia: true }) }), { accesibilidad: null, tarifas: [] })
+    // Una gratuita, sin precio aunque la fila conserve uno; una sin precio, tampoco dice "$ null".
+    const raras = [
+      { id: 1, nombre: 'Gratuita con precio viejo', gratuita: true, precio: 500, condicion: null },
+      { id: 2, nombre: 'Sin precio', gratuita: false, precio: null, condicion: undefined },
+      { id: 3, nombre: 'Cara', gratuita: false, precio: 99999999, condicion: 'Con documento' },
+      { id: 4, nombre: 'Cero', gratuita: false, precio: 0, condicion: null },
+    ]
+    assert.deepEqual((await cargarVisitas({ museo: museo({ museo: { ...MUSEO_VACIO, tarifas: raras }, alDia: true }) })).tarifas, [
+      { nombre: 'Gratuita con precio viejo', precio: null, condicion: null },
+      { nombre: 'Sin precio', precio: null, condicion: null },
+      { nombre: 'Cara', precio: '$ 99.999.999', condicion: 'Con documento' },
+      { nombre: 'Cero', precio: '$ 0', condicion: null },
+    ])
     await assert.rejects(cargarVisitas({ museo: museo({ museo: MUSEO_MAXIMO, alDia: false }) }), { code: 'BASE_NO_DISPONIBLE' })
   })
+
+  // Las tarifas de MUSEO_MAXIMO (server/museo.js), como van en los datos de /visitas.
+  const TARIFAS_DEL_MAXIMO = [
+    { nombre: 'EJEMPLO · General', precio: '$ 3.000', condicion: null },
+    { nombre: 'EJEMPLO · Estudiantes y jubilados', precio: '$ 1.500', condicion: 'EJEMPLO · Con credencial' },
+    { nombre: 'EJEMPLO · Menores de 6 años', precio: null, condicion: null },
+  ]
 
   test('horarioDeLaSemana (sin uso desde la Visitas del tablero, sin borrar: C1): "Hoy" con la fecha de San Juan', () => {
     const filas = horarioDeLaSemana(MUSEO_MAXIMO.horarios, '2026-11-03')
@@ -1344,7 +1438,7 @@ describe('sin base', () => {
     try {
       let r = await pedir(puerto, 'GET', '/visitas')
       assert.equal(r.status, 200)
-      assert.deepEqual(estadoDe(r.texto).datos, { accesibilidad: MUSEO_MAXIMO.accesibilidad })
+      assert.deepEqual(estadoDe(r.texto).datos, { accesibilidad: MUSEO_MAXIMO.accesibilidad, tarifas: TARIFAS_DEL_MAXIMO })
       let app = dibujado(r.texto)
       assert.equal(cuantas(app, '<h1'), 1)
       assert.match(app, /<section aria-labelledby="visitas-practica"/)
@@ -1366,9 +1460,10 @@ describe('sin base', () => {
       ahora = { museo: MUSEO_VACIO, alDia: true }
       r = await pedir(puerto, 'GET', '/visitas')
       assert.equal(r.status, 200)
-      assert.deepEqual(estadoDe(r.texto).datos, { accesibilidad: null })
+      assert.deepEqual(estadoDe(r.texto).datos, { accesibilidad: null, tarifas: [] })
       app = dibujado(r.texto)
       assert.equal(cuantas(app, 'visitas-practica'), 0)
+      assert.equal(cuantas(app, 'visitas-tarifas'), 0)
       assert.match(app, /<section aria-labelledby="visitas-accesible"/)
       assert.match(app, /El MuPa cuenta con recursos de accesibilidad autónoma/)
       // Sin el museo de ahora (la base no respondió: el último bueno), la 503 simple, como antes del tablero.
@@ -1539,7 +1634,7 @@ describe('sin base', () => {
 
   test('sitemap: la Home lleva la fecha más nueva entre el build y la última novedad publicada (COD-03/PAN-04)', () => {
     const urlPublica = 'https://mupa.ar/'
-    const fijas = ['/', '/el-museo', '/exposiciones', '/visitas', '/divulgacion', '/educacion', '/circuitos', '/novedades']
+    const fijas = ['/', '/el-museo', '/exposiciones', '/visitas', '/divulgacion', '/educacion', '/circuitos', '/recorrer-san-juan', '/novedades']
     const lastmod = (contenidos, fechaHome) =>
       Object.fromEntries(entradasDelSitemap({ urlPublica, fijas, contenidos, fechaHome }).map((e) => [e.loc, e.lastmod]))
     // Divulgación muestra las mismas últimas novedades que la Home y textos fijos (DV7): en todos los casos, la misma
@@ -1554,6 +1649,9 @@ describe('sin base', () => {
       // El Museo, igual (IN8).
       assert.ok(Object.hasOwn(fechas, 'https://mupa.ar/el-museo'))
       assert.equal(fechas['https://mupa.ar/el-museo'], undefined)
+      // Recorrer San Juan, igual.
+      assert.ok(Object.hasOwn(fechas, 'https://mupa.ar/recorrer-san-juan'))
+      assert.equal(fechas['https://mupa.ar/recorrer-san-juan'], undefined)
       return fechas
     }
     const build = new Date('2026-10-30T15:00:00Z')
@@ -1608,6 +1706,7 @@ describe('sin base', () => {
       divulgacion: ['/assets/Divulgacion-e.js', '/assets/HeroPagina-d.js'],
       educacion: ['/assets/Educacion-f.js', '/assets/HeroPagina-d.js'],
       circuitos: ['/assets/Circuitos-g.js', '/assets/HeroPagina-d.js'],
+      'recorrer-san-juan': ['/assets/RecorrerSanJuan-r.js', '/assets/HeroPagina-d.js'],
       'el-museo': ['/assets/ElMuseo-h.js', '/assets/HeroPagina-d.js'],
     }
     const conVite = async () => ({ partes: partir(plantilla), render: entrada.render, precargas })
@@ -1651,6 +1750,9 @@ describe('sin base', () => {
       assert.ok(headD.indexOf('rel="stylesheet"') < headD.indexOf('/assets/Divulgacion-e.js'))
       assert.equal((d.texto.match(/<img [^>]*bloque-divulgacion[^>]*loading="lazy"/g) ?? []).length, 4, 'las cuatro fotos de los bloques, lazy')
       assert.ok(!/<link rel="preload" as="image"[^>]*bloque-divulgacion/.test(d.texto))
+      // Desde el 22/12/2026, debajo de lg esos bloques llevan otra foto (la de Circuitos, en un <picture>): tampoco se precarga.
+      assert.equal((d.texto.match(/<source media="\(width &lt; 64rem\)"[^>]*bloque-ciencia/g) ?? []).length, 4)
+      assert.ok(!/<link rel="preload" as="image"[^>]*bloque-ciencia/.test(d.texto))
       // Educación (06/11/2026), igual: la foto de su hero primero; la de "Visitas Escolares", lazy y sin precargar.
       const e = await pedir(servidor.address().port, 'GET', '/educacion')
       assert.equal(e.status, 200)
@@ -1673,6 +1775,17 @@ describe('sin base', () => {
       assert.ok(headC.indexOf('rel="stylesheet"') < headC.indexOf('/assets/Circuitos-g.js'))
       assert.equal((c.texto.match(/<img [^>]*bloque-ciencia[^>]*loading="lazy"/g) ?? []).length, 2)
       assert.ok(!/<link rel="preload" as="image"[^>]*bloque-ciencia/.test(c.texto))
+      // Recorrer San Juan (22/12/2026), igual: la foto de su hero primero; las de los cuatro lugares, lazy y sin precargar.
+      const rsj = await pedir(servidor.address().port, 'GET', '/recorrer-san-juan')
+      assert.equal(rsj.status, 200)
+      const headRsj = rsj.texto.slice(0, rsj.texto.indexOf('</head>'))
+      const fotoRsj = rsj.texto.match(/<link rel="preload" as="image"[^>]*fetchPriority="high"[^>]*>/gi) ?? []
+      assert.equal(fotoRsj.length, 1, fotoRsj.join('\n'))
+      assert.match(fotoRsj[0], /hero-recorrer-san-juan-/)
+      assert.ok(headRsj.indexOf(fotoRsj[0]) > 0 && headRsj.indexOf(fotoRsj[0]) < headRsj.indexOf('<title>'))
+      assert.ok(headRsj.indexOf('rel="stylesheet"') < headRsj.indexOf('/assets/RecorrerSanJuan-r.js'))
+      assert.equal((rsj.texto.match(/<img [^>]*bloque-ciencia[^>]*loading="lazy"/g) ?? []).length, 4)
+      assert.ok(!/<link rel="preload" as="image"[^>]*bloque-ciencia/.test(rsj.texto))
       // El Museo (06/11/2026), igual: la foto de su hero primero; las demás (el patio, los documentales, los logos de la
       // cogestión y las piedritas), lazy y sin precargar.
       const m = await pedir(servidor.address().port, 'GET', '/el-museo')

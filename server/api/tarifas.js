@@ -1,6 +1,6 @@
-// /administracion/api/tarifas (plan 3.2, 4.3 y 5.3): las tarifas, para cualquier rol. Desde la Visitas del tablero
-// "Web" (03/11/2026, V1 y V2) ninguna pantalla del panel la usa y el sitio no muestra las tarifas: la ruta y la tabla
-// quedan sin usar, sin borrar (C1, 09/11/2026).
+// /administracion/api/tarifas (plan 3.2, 4.3 y 5.3): las tarifas, para cualquier rol. Las usa la pantalla Visitas del
+// panel (panel/src/pantallas/visitas/Tarifas.jsx) y las visibles salen en "Cuadro tarifario" de /visitas (RE2 del
+// desarrollador, 22/12/2026; del 03/11/2026 a esa fecha no las mostraba nadie, V1 y V2).
 // - GET /tarifas: todas (también las ocultas), en su orden.
 // - POST /tarifas { nombre, gratuita, precio, condicion, visible }: la crea al final (201). Hasta TARIFAS_MAX.
 // - PUT /tarifas/orden { ids }: el orden nuevo, con TODAS las tarifas (las bloquea mientras tanto); si la lista no
@@ -63,8 +63,9 @@ async function crear(req, res, { sequelize }) {
       'SELECT count(*)::int AS cuantas, coalesce(max(orden), 0)::int AS ultimo FROM tarifas',
       { type: QueryTypes.SELECT, transaction },
     )
+    // El tope cuenta también las ocultas: ocultar una no libera un lugar.
     if (cuantas >= TARIFAS_MAX) {
-      throw httpError(409, `Ya hay ${TARIFAS_MAX} tarifas: borrá u ocultá alguna antes de agregar otra.`)
+      throw httpError(409, `Ya hay ${TARIFAS_MAX} tarifas: eliminá alguna que no uses antes de agregar otra.`)
     }
     if (ultimo !== cuantas) {
       await sequelize.query(

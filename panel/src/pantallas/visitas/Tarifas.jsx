@@ -1,20 +1,26 @@
-// Sin uso desde la Visitas del tablero "Web" de la diseñadora (03/11/2026; V1 y V2 del desarrollador): el sitio ya no
-// muestra las tarifas y la pantalla Visitas ya no las pide. Queda sin usar, con la API y la tabla, sin borrar (C1,
-// 09/11/2026); las tarifas cargadas siguen en la base.
-//
 // Las tarifas de Visitas (plan 5.3 y 5.4): la lista en el orden del sitio, con Editar, Subir, Bajar y Eliminar en
-// cada una y "Agregar una tarifa" (un diálogo con el formulario). Cada acción se guarda en el momento y se anuncia en
-// una región role="status" ("«General» quedó en el lugar 1 de 3"). El orden va con botones, sin arrastrar (WCAG
-// 2.5.7); después de mover una, el foco se queda en su botón (o en el otro, si ese ya no se puede usar).
+// cada una y "Agregar una tarifa" (un diálogo con el formulario). Cada acción se guarda en el momento. El orden va con
+// botones, sin arrastrar (WCAG 2.5.7); después de mover una, el foco se queda en su botón (o en el otro, si ese ya no se
+// puede usar).
+// El resultado de una acción ("«General» quedó en el lugar 1 de 3", o el error) se muestra en la tarjeta de esa tarifa,
+// debajo de sus botones, y la página se corre lo justo para que se vea, como en Usuarios: arriba de la lista (el error) o
+// debajo (el "quedó"), con varias tarifas o en el celular quedaba fuera de la pantalla y parecía que no había pasado nada
+// (VPAN22-01 de la verificación, 28/12/2026). Si la tarifa ya no está (se eliminó, o la borró otra persona), debajo de la
+// lista. Para el lector, el "quedó" va siempre en la misma región role="status", debajo de la lista: la tarjeta cambia de
+// lugar al moverla, y una región viva que se mueve puede no anunciarse.
 // Eliminar pregunta antes y propone ocultarla en vez de borrarla: el id de la tarifa lo va a usar la venta de entradas
 // (plan 3.6).
+// En el sitio, las visibles son las tarjetas de "Cuadro tarifario" de la página de Visitas (RE2 del desarrollador,
+// 22/12/2026; del 03/11 a esa fecha, V2, la pantalla no las pedía y el sitio no las mostraba). Sin ninguna visible, esa
+// parte de la página no se dibuja.
 // Una oculta tiene "Mostrar en el sitio" (el mismo cambio que Editar → "Visible en el sitio", en un botón).
 // Lo escrito en el diálogo de una tarifa cuenta como cambio sin guardar de la pantalla (alCambiarSucio): irse a otra
 // pantalla pregunta, cerrar o recargar la pestaña lo avisa el navegador y Escape pregunta antes de cerrar el diálogo.
 // Cancelar lo descarta a propósito.
-// Si un alta se queda sin respuesta (sin conexión o un error del servidor de por medio), puede haberse guardado igual:
-// antes de mandarla de nuevo, el formulario mira la lista y, si ya está, no la repite (si no, quedaba dos veces). Si
-// la persona cierra el diálogo, la lista se vuelve a pedir.
+// Si un pedido del diálogo se queda sin respuesta (sin conexión o un error del servidor de por medio), puede haberse
+// guardado igual: un alta no se repite, y lo que se corrigió mientras tanto se guarda (guardarTarifa.js). Si la persona
+// cierra el diálogo, la lista se vuelve a pedir; también después de editar una que otra persona ya había borrado
+// (VPAN22-04 de la verificación).
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { esquemaTarifa } from '../../../../compartido/esquemas/tarifas.js'
 import { leerPrecio, textoPrecio } from '../../../../compartido/precios.js'
@@ -27,6 +33,7 @@ import { Confirmar } from '../../componentes/Confirmar.jsx'
 import { Modal } from '../../componentes/Modal.jsx'
 import { ResumenErrores, useEnvio } from '../../componentes/formulario.jsx'
 import { aTexto, iguales, validarCon } from '../../formato.js'
+import { crearGuardado } from './guardarTarifa.js'
 
 const PREFIJO = 't-'
 const ETIQUETAS = {
@@ -37,13 +44,15 @@ const ETIQUETAS = {
   visible: 'Visible',
 }
 const MENSAJE_PRECIO = 'Escribí el precio en pesos, sin centavos (por ejemplo 3000).'
+// El 409 de cambiar el orden, cuando la lista ya se volvió a pedir (el mismo texto que Exposiciones).
+const LISTA_AL_DIA = 'La lista cambió mientras tanto (alguien agregó o eliminó una): ya está actualizada. Probá de nuevo.'
 
 /**
  * El formulario de una tarifa (nueva o existente), dentro del diálogo (se monta al abrirse).
- * idsAntes: las tarifas que había al abrirlo (para reconocer un alta que se guardó sin respuesta); alQuizas: avisa que
- * un alta quedó sin respuesta.
+ * idsAntes: las tarifas que había al abrirlo (para reconocer un alta que se guardó sin respuesta); alDudar: avisa que la
+ * lista puede haber quedado vieja (un pedido sin respuesta, o una tarifa que ya no existe).
  */
-function FormularioTarifa({ tarifa, idsAntes, alGuardar, alCancelar, alCambiarSucio, alQuizas }) {
+function FormularioTarifa({ tarifa, idsAntes, alGuardar, alCancelar, alCambiarSucio, alDudar }) {
   const [inicial] = useState(() => ({
     nombre: aTexto(tarifa?.nombre),
     gratuita: tarifa?.gratuita ?? false,
@@ -60,8 +69,7 @@ function FormularioTarifa({ tarifa, idsAntes, alGuardar, alCancelar, alCambiarSu
   useEffect(() => () => alCambiarSucio?.('tarifa', false), [alCambiarSucio])
   const envio = useEnvio(null)
   const poner = (campo, valor) => setV((x) => ({ ...x, [campo]: valor }))
-  const [antes] = useState(() => new Set(idsAntes))
-  const sinRespuesta = useRef(false)
+  const [guardar] = useState(() => crearGuardado(api, { id: tarifa?.id ?? null, idsAntes }))
 
   async function alEnviar(e) {
     e.preventDefault()
@@ -75,24 +83,9 @@ function FormularioTarifa({ tarifa, idsAntes, alGuardar, alCancelar, alCambiarSu
       envio.mostrar(r0.errores, r0.general)
       return
     }
-    const r = await envio.enviar(async () => {
-      if (tarifa) return { tarifa: await api.put(`/tarifas/${tarifa.id}`, r0.datos) }
-      if (sinRespuesta.current) {
-        // El alta anterior no tuvo respuesta: si se guardó igual, ya está en la lista.
-        const lista = await api.get('/tarifas')
-        const ya = lista.find((t) => !antes.has(t.id) && t.nombre === r0.datos.nombre)
-        if (ya) return { tarifa: ya, lista }
-      }
-      return { tarifa: await api.post('/tarifas', r0.datos) }
-    })
-    if (r.ok) {
-      alGuardar(r.datos.tarifa, r.datos.lista)
-      return
-    }
-    if (!tarifa && quizasGuardo(r.error)) {
-      sinRespuesta.current = true
-      alQuizas?.()
-    }
+    const r = await envio.enviar(() => guardar(r0.datos))
+    if (r.ok) alGuardar(r.datos.tarifa, r.datos.lista)
+    else if (quizasGuardo(r.error) || r.error?.status === 404) alDudar?.()
   }
 
   return (
@@ -102,7 +95,7 @@ function FormularioTarifa({ tarifa, idsAntes, alGuardar, alCancelar, alCambiarSu
         id={`${PREFIJO}nombre`}
         etiqueta="Nombre"
         obligatorio
-        ayuda="Por ejemplo «General», «Estudiantes y jubilados» o «Menores de 6 años»."
+        ayuda="Por ejemplo «Residentes locales», «Turistas nacionales» o «Jubilados y menores»."
         maxLength={80}
         autoComplete="off"
         value={v.nombre}
@@ -172,10 +165,10 @@ export function Tarifas({ tarifas: iniciales, alCambiarSucio }) {
     },
     [alCambiarSucio],
   )
-  // Un alta quedó sin respuesta: al cerrar el diálogo, la lista se vuelve a pedir (puede haberse guardado).
-  const altaDudosa = useRef(false)
-  const [anuncio, setAnuncio] = useState('')
-  const [error, setError] = useState(null)
+  // Un pedido del diálogo quedó sin respuesta (o la tarifa ya no existe): al cerrarlo, la lista se vuelve a pedir.
+  const listaDudosa = useRef(false)
+  // El resultado de la última acción: { id, tipo: 'ok' | 'error', texto } (id: la tarifa, para mostrarlo en su tarjeta).
+  const [resultado, setResultado] = useState(null)
   const [editando, setEditando] = useState(null) // null | 'nueva' | tarifa
   const [borrando, setBorrando] = useState(null)
   const [ocupado, setOcupado] = useState(false)
@@ -187,15 +180,42 @@ export function Tarifas({ tarifas: iniciales, alCambiarSucio }) {
     document.getElementById(foco)?.focus()
     setFoco(null)
   }, [foco])
+  // Después del foco, y sin moverlo: que queden a la vista el botón que lo tiene (una tarifa nueva empuja "Agregar una
+  // tarifa" para abajo) y el resultado; si no entran los dos, el resultado.
+  const aviso = useRef(null)
+  useEffect(() => {
+    if (!resultado) return
+    const enfocado = document.activeElement
+    if (enfocado !== document.body) enfocado?.scrollIntoView({ block: 'nearest' })
+    aviso.current?.scrollIntoView({ block: 'nearest' })
+  }, [resultado])
 
   const idBoton = (accion, t) => `${PREFIJO}${accion}-${t.id}`
+  const listo = (t, texto) => setResultado({ id: t.id, tipo: 'ok', texto })
+  const fallo = (t, texto) => setResultado({ id: t.id, tipo: 'error', texto })
+  // En su tarjeta; si la tarifa ya no está, debajo de la lista.
+  const enSuTarjeta = resultado !== null && tarifas.some((t) => t.id === resultado.id)
 
+  // Al abrir un diálogo, el resultado de la acción anterior ya no hace falta.
+  function abrir(poner, valor) {
+    setResultado(null)
+    poner(valor)
+  }
+
+  /** Vuelve a pedir la lista: la devuelve, o null si no se pudo (queda la que había). */
   async function recargar() {
     try {
-      setTarifas(await api.get('/tarifas'))
+      const lista = await api.get('/tarifas')
+      setTarifas(lista)
+      return lista
     } catch {
-      // Ya se mostró el error del pedido anterior.
+      return null
     }
+  }
+
+  /** Después de volver a pedir la lista: si la tarifa ya no está, su botón tampoco, y el foco va a "Agregar una tarifa". */
+  const enfocarSiNoEsta = (t, lista) => {
+    if (lista && !lista.some((x) => x.id === t.id)) setFoco(`${PREFIJO}agregar`)
   }
 
   async function mover(t, delta) {
@@ -206,59 +226,62 @@ export function Tarifas({ tarifas: iniciales, alCambiarSucio }) {
     const ids = tarifas.map((x) => x.id)
     ;[ids[i], ids[j]] = [ids[j], ids[i]]
     setOcupado(true)
-    setError(null)
+    setResultado(null)
     try {
       const lista = await api.put('/tarifas/orden', { ids })
       setTarifas(lista)
       const lugar = lista.findIndex((x) => x.id === t.id)
-      setAnuncio(`«${t.nombre}» quedó en el lugar ${lugar + 1} de ${lista.length}.`)
+      listo(t, `«${t.nombre}» quedó en el lugar ${lugar + 1} de ${lista.length}.`)
       // El foco, en el mismo botón; si ya no se puede usar (llegó arriba o abajo de todo), en el otro.
       const mismo = delta < 0 ? 'subir' : 'bajar'
       const otro = delta < 0 ? 'bajar' : 'subir'
       const extremo = delta < 0 ? lugar === 0 : lugar === lista.length - 1
       setFoco(idBoton(extremo ? otro : mismo, t))
     } catch (err) {
-      setError(err?.message ?? 'No se pudo cambiar el orden.')
-      if (err?.status === 409) await recargar()
+      const lista = err?.status === 409 ? await recargar() : null
+      fallo(t, lista ? LISTA_AL_DIA : (err?.message ?? 'No se pudo cambiar el orden.'))
+      enfocarSiNoEsta(t, lista)
     } finally {
       setOcupado(false)
     }
   }
 
   // Al cerrarse el diálogo, el foco vuelve solo a "Editar" o a "Agregar una tarifa".
-  // lista: la que se leyó para reconocer un alta sin respuesta (ya la trae). Si hubo un alta sin respuesta y después
-  // se guardó otra (p. ej. con el nombre cambiado), la lista se vuelve a pedir: la primera puede estar guardada.
+  // lista: la que se leyó para reconocer un alta sin respuesta (ya la trae). Si hubo un pedido sin respuesta y no hizo
+  // falta leerla, se vuelve a pedir.
   function alGuardarTarifa(t, lista) {
     const nueva = editando === 'nueva'
-    const dudosa = altaDudosa.current
-    altaDudosa.current = false
+    const dudosa = listaDudosa.current
+    listaDudosa.current = false
     setEditando(null)
     setTarifas((l) => lista ?? (nueva ? [...l, t] : l.map((x) => (x.id === t.id ? t : x))))
     if (dudosa && !lista) recargar()
-    setAnuncio(nueva ? `Se agregó la tarifa «${t.nombre}» al final de la lista.` : `Se guardó la tarifa «${t.nombre}».`)
+    listo(t, nueva ? `Se agregó la tarifa «${t.nombre}» al final de la lista.` : `Se guardó la tarifa «${t.nombre}».`)
   }
 
-  function cerrarFormulario() {
+  async function cerrarFormulario() {
+    const t = editando
     setEditando(null)
-    if (altaDudosa.current) {
-      altaDudosa.current = false
-      recargar()
-    }
+    if (!listaDudosa.current) return
+    listaDudosa.current = false
+    const lista = await recargar()
+    if (t !== 'nueva') enfocarSiNoEsta(t, lista)
   }
 
   async function eliminar(t) {
     setOcupado(true)
-    setError(null)
+    setResultado(null)
     try {
       await api.delete(`/tarifas/${t.id}`)
       setBorrando(null)
       setTarifas((lista) => lista.filter((x) => x.id !== t.id))
-      setAnuncio(`Se eliminó la tarifa «${t.nombre}».`)
+      listo(t, `Se eliminó la tarifa «${t.nombre}».`)
       setFoco(`${PREFIJO}agregar`)
     } catch (err) {
+      const lista = err?.status === 404 ? await recargar() : null
       setBorrando(null)
-      setError(err?.message ?? 'No se pudo eliminar la tarifa.')
-      if (err?.status === 404) await recargar()
+      fallo(t, err?.message ?? 'No se pudo eliminar la tarifa.')
+      enfocarSiNoEsta(t, lista)
     } finally {
       setOcupado(false)
     }
@@ -268,23 +291,24 @@ export function Tarifas({ tarifas: iniciales, alCambiarSucio }) {
   async function cambiarVisible(t, visible) {
     if (ocupado) return
     setOcupado(true)
-    setError(null)
+    setResultado(null)
     try {
       const { id, orden, ...datos } = t
       const cambiada = await api.put(`/tarifas/${id}`, { ...datos, visible })
       setBorrando(null)
       setTarifas((lista) => lista.map((x) => (x.id === t.id ? cambiada : x)))
       if (visible) {
-        setAnuncio(`La tarifa «${t.nombre}» se volvió a mostrar en el sitio.`)
+        listo(t, `La tarifa «${t.nombre}» se volvió a mostrar en el sitio.`)
         // El botón que tenía el foco ya no está.
         setFoco(idBoton('editar', t))
       } else {
-        setAnuncio(`La tarifa «${t.nombre}» quedó oculta: sigue guardada, pero el sitio no la muestra.`)
+        listo(t, `La tarifa «${t.nombre}» quedó oculta: sigue guardada, pero el sitio no la muestra.`)
       }
     } catch (err) {
+      const lista = err?.status === 404 ? await recargar() : null
       setBorrando(null)
-      setError(err?.message ?? (visible ? 'No se pudo mostrar la tarifa.' : 'No se pudo ocultar la tarifa.'))
-      if (err?.status === 404) await recargar()
+      fallo(t, err?.message ?? (visible ? 'No se pudo mostrar la tarifa.' : 'No se pudo ocultar la tarifa.'))
+      enfocarSiNoEsta(t, lista)
     } finally {
       setOcupado(false)
     }
@@ -293,13 +317,13 @@ export function Tarifas({ tarifas: iniciales, alCambiarSucio }) {
   return (
     <div className="grid gap-4">
       <p className="text-tenue">
-        El sitio las muestra en este orden. Las ocultas quedan guardadas pero no se muestran.
+        La página de Visitas las muestra en este orden, en «Cuadro tarifario»: el nombre, el precio y la condición. Las
+        ocultas quedan guardadas pero no se muestran. Si no hay ninguna visible, esa parte de la página no aparece.
       </p>
       <p>
         Cada cambio en las tarifas se guarda en el momento: al apretar «Guardar la tarifa», «Subir», «Bajar» o
-        «Eliminar». La nota de las tarifas, más abajo, tiene su propio botón.
+        «Eliminar».
       </p>
-      {error ? <Aviso tipo="error">{error}</Aviso> : null}
       {tarifas.length ? (
         <ol className="grid gap-3">
           {tarifas.map((t, i) => (
@@ -308,13 +332,13 @@ export function Tarifas({ tarifas: iniciales, alCambiarSucio }) {
               className={`flex flex-wrap items-center gap-x-4 gap-y-2 rounded-md border-2 p-3 ${t.visible ? 'border-suave' : 'border-dashed border-linea bg-fondo-2'}`}
             >
               <div className="min-w-0 flex-1 basis-60">
-                <p className="font-bold break-words">
+                <p className="font-bold wrap-anywhere">
                   {t.nombre}
                   {t.visible ? null : (
                     <span className="ml-2 rounded-sm bg-blanco px-1.5 text-sm font-semibold text-tenue">Oculta</span>
                   )}
                 </p>
-                <p>
+                <p className="wrap-anywhere">
                   {t.gratuita ? 'Gratuita' : textoPrecio(t.precio)}
                   {t.condicion ? <span className="text-tenue"> · {t.condicion}</span> : null}
                 </p>
@@ -325,7 +349,7 @@ export function Tarifas({ tarifas: iniciales, alCambiarSucio }) {
                     Mostrar en el sitio<span className="sr-only"> «{t.nombre}»</span>
                   </Boton>
                 )}
-                <Boton id={idBoton('editar', t)} variante="secundario" onClick={() => setEditando(t)}>
+                <Boton id={idBoton('editar', t)} variante="secundario" onClick={() => abrir(setEditando, t)}>
                   Editar<span className="sr-only"> «{t.nombre}»</span>
                 </Boton>
                 <Boton
@@ -348,21 +372,39 @@ export function Tarifas({ tarifas: iniciales, alCambiarSucio }) {
                 >
                   Bajar<span className="sr-only"> «{t.nombre}»</span>
                 </Boton>
-                <Boton variante="secundario" onClick={() => setBorrando(t)}>
+                <Boton variante="secundario" onClick={() => abrir(setBorrando, t)}>
                   Eliminar<span className="sr-only"> «{t.nombre}»</span>
                 </Boton>
               </div>
+              {resultado?.id === t.id ? (
+                <div ref={aviso} className="basis-full">
+                  {resultado.tipo === 'error' ? (
+                    <Aviso tipo="error">{resultado.texto}</Aviso>
+                  ) : (
+                    // El lector lo escucha en la región de abajo.
+                    <p aria-hidden="true" className="font-semibold wrap-anywhere text-ok">
+                      {resultado.texto}
+                    </p>
+                  )}
+                </div>
+              ) : null}
             </li>
           ))}
         </ol>
       ) : (
         <p>Todavía no hay tarifas.</p>
       )}
-      <p role="status" className="min-h-6 font-semibold text-ok">
-        {anuncio}
+      {/* La región del "quedó" está siempre (vacía): así el lector la anuncia al cambiar. */}
+      <p role="status" className="min-h-6 font-semibold wrap-anywhere text-ok">
+        {resultado?.tipo === 'ok' ? <span className={enSuTarjeta ? 'sr-only' : undefined}>{resultado.texto}</span> : null}
       </p>
+      {resultado?.tipo === 'error' && !enSuTarjeta ? (
+        <div ref={aviso}>
+          <Aviso tipo="error">{resultado.texto}</Aviso>
+        </div>
+      ) : null}
       <div>
-        <Boton id={`${PREFIJO}agregar`} onClick={() => setEditando('nueva')}>
+        <Boton id={`${PREFIJO}agregar`} onClick={() => abrir(setEditando, 'nueva')}>
           Agregar una tarifa
         </Boton>
       </div>
@@ -379,8 +421,8 @@ export function Tarifas({ tarifas: iniciales, alCambiarSucio }) {
           alGuardar={alGuardarTarifa}
           alCancelar={cerrarFormulario}
           alCambiarSucio={marcarSucio}
-          alQuizas={() => {
-            altaDudosa.current = true
+          alDudar={() => {
+            listaDudosa.current = true
           }}
         />
       </Modal>

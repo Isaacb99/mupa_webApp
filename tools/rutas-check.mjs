@@ -46,12 +46,13 @@
 //   127.0.0.1 o localhost falta y es solo un aviso; para probarla en local, tools/servir.mjs --proxy delante.
 // - ninguna página con las MARCAS del relleno ni del contenido de ejemplo (16/11/2026; DV10 e IN4: antes del corte
 //   del dominio hay que reemplazarlos o sacarlos). Se buscan en el HTML completo de cada página (el <head>, lo que se
-//   ve y el estado del SSR) los huecos de src/content.js («[—]», «[Nombre del integrante]», «[Rol]» y «[Título
-//   pendiente]») y el comienzo de lo que cargan la semilla de ejemplo, el museo de SIN_BASE=maximo y las pruebas
-//   («EJEMPLO ·» y «PRUEBA ·»): MARCAS_DE_RELLENO, más abajo. Es una FALLA cuando el sitio se revisa como el público e
-//   indexable (no se espera noindex) y la URL canónica no es local: https://mupa.ar/ después del corte, y también su
-//   ensayo en local con --host mupa.ar. En los demás casos (Render antes del corte, la producción local con su
-//   canónica local) es un solo AVISO, con cuántas páginas, cuáles y qué marcas. --relleno falla|avisa|no (o
+//   ve y el estado del SSR) los huecos de src/content.js («[—]», «[Nombre del integrante]», «[Rol]», «[Título
+//   pendiente]» y, desde el 22/12/2026, «Contenido a confirmar» y «(cifra a confirmar)») y el comienzo de lo que cargan
+//   la semilla de ejemplo, el museo de SIN_BASE=maximo y las pruebas («EJEMPLO ·» y «PRUEBA ·»): MARCAS_DE_RELLENO,
+//   más abajo. Es una FALLA cuando el sitio se revisa como el público e indexable (no se espera noindex) y la URL
+//   canónica no es local: https://mupa.ar/ después del corte, y también su ensayo en local con --host mupa.ar. En los
+//   demás casos (Render antes del corte, la producción local con su canónica local) es un solo AVISO, con cuántas
+//   páginas, cuáles y qué marcas. --relleno falla|avisa|no (o
 //   --relleno=falla) lo fuerza: contra Render ANTES del corte, para que frene, --relleno falla.
 //   Cómo se buscan (desde la corrección del 16/11/2026, VH-04 de la verificación de la tanda 1; hasta entonces, tal
 //   cual en el HTML): en el texto de la página sin sus etiquetas y, aparte, dentro de cada etiqueta (los atributos),
@@ -77,13 +78,12 @@
 //   [Rol]», «PRUEBA · Simulacro…») cuenta igual: hay que cambiarle el texto (o --relleno avisa|no, que apaga toda la
 //   guarda). El «×N» de cada marca son las VECES que aparece en el HTML de esa página (un título cuenta en el <title>,
 //   las etiquetas para compartir, el JSON-LD, lo que se ve y el estado), no cuántos contenidos la tienen. En modo
-//   aviso, las páginas con marcas no son comprobaciones (van juntas en el aviso): por eso el total cambia con el modo
-//   (486 y 495 con el museo máximo).
+//   aviso, las páginas con marcas no son comprobaciones (van juntas en el aviso): por eso el total cambia con el modo.
 // - lo que esa comprobación NO ve (VH-01): el relleno que es texto corrido, sin marca (los bloques copiados del tablero
-//   en Divulgación, Educación y Circuitos, las fotos). «ok» en esa sección quiere decir «sin las marcas», no «sin
-//   relleno». Por eso la herramienta lee src/content.js de ESTA copia del repo (como lee server/rutas-publicas.js),
-//   cuenta sus comentarios «RELLENO DEL TABLERO:» y lo dice siempre: en la información del final y, mientras quede
-//   alguno, con un AVISO. Nunca es una falla (que falle por ellos en el corte es una decisión pendiente del
+//   en Divulgación, Educación, Circuitos y Recorrer San Juan, las fotos). «ok» en esa sección quiere decir «sin las
+//   marcas», no «sin relleno». Por eso la herramienta lee src/content.js de ESTA copia del repo (como lee
+//   server/rutas-publicas.js), cuenta sus comentarios «RELLENO DEL TABLERO:» y lo dice siempre: en la información del
+//   final y, mientras quede alguno, con un AVISO. Nunca es una falla (que falle por ellos en el corte es una decisión pendiente del
 //   desarrollador), y el número es el de esta copia del repo, que puede no ser lo publicado.
 //
 // Opciones:
@@ -141,9 +141,10 @@ if (!opcion('--url') || tiene('--ayuda') || tiene('-h')) {
   console.log('     [--host HOST] [--esperar-noindex|--esperar-indexable] [--relleno falla|avisa|no] [--sin-base]')
   console.log('     [--redirige URL]… [--sin-otros-hosts] [--tope-js 342000] [--max-paginas N] [--detalle] [--json archivo]')
   console.log('')
-  console.log('  --relleno   las marcas del relleno («[—]», «[Nombre del integrante]», «[Rol]», «[Título pendiente]») y del')
-  console.log('              contenido de ejemplo («EJEMPLO ·», «PRUEBA ·») en el HTML de las páginas: "falla" (una por')
-  console.log('              página que las tiene), "avisa" (un solo aviso) o "no" (no las busca); vale también')
+  console.log('  --relleno   las marcas del relleno («[—]», «[Nombre del integrante]», «[Rol]», «[Título pendiente]»,')
+  console.log('              «Contenido a confirmar», «(cifra a confirmar)») y del contenido de ejemplo («EJEMPLO ·»,')
+  console.log('              «PRUEBA ·») en el HTML de las páginas: "falla" (una por página que las tiene), "avisa" (un')
+  console.log('              solo aviso) o "no" (no las busca); vale también')
   console.log('              --relleno=falla. Por defecto, falla si se espera indexable y la canónica no es local')
   console.log('              (https://mupa.ar/ después del corte) y avisa en los demás casos (Render antes del corte, la')
   console.log('              producción local). El relleno sin marca no lo ve: dice cuántos comentarios «RELLENO DEL')
@@ -237,20 +238,24 @@ function rutaDeLaTabla(ruta) {
 }
 
 // Las marcas del relleno y del contenido de ejemplo, que no pueden llegar al sitio público (DV10 e IN4). Literales:
-// - los huecos entre corchetes de src/content.js, cada uno al lado de su comentario «RELLENO DEL TABLERO:» (al
-//   16/11/2026, los cuatro en El Museo: las cifras «[—]», el equipo «[Nombre del integrante]» y «[Rol]», y los
-//   documentales «[Título pendiente]»). Un hueco nuevo de ese tipo en content.js se suma acá;
+// - los huecos entre corchetes de src/content.js, cada uno al lado de su comentario «RELLENO DEL TABLERO:» (los cuatro
+//   de El Museo: desde el 22/12/2026 el sitio publica solo los documentales «[Título pendiente]»; las cifras «[—]» ya
+//   tienen su número, y «[Nombre del integrante]» y «[Rol]» quedan en elMuseoPersonas, sin uso: siguen en la lista por si
+//   vuelven). Un hueco nuevo de ese tipo en content.js se suma acá;
+// - los textos «a confirmar» de src/content.js, también junto a su «RELLENO DEL TABLERO:» (22/12/2026, los cuadros de
+//   después de la reunión): «Contenido a confirmar», en las tres tarjetas de «Servicios, normas y transporte» de Visitas,
+//   y «(cifra a confirmar)», en las cifras de El Museo;
 // - «EJEMPLO ·», con lo que empieza todo lo que cargan la semilla de ejemplo (server/db/semillas/ejemplo.js) y el
 //   museo de SIN_BASE=maximo (server/museo.js), y «PRUEBA ·», con lo que titulan su contenido las pruebas y los
 //   recorridos de verificación.
 // Se buscan en el HTML completo de la página: una novedad «EJEMPLO · …» cuenta en el <title>, las etiquetas para
 // compartir, el JSON-LD, lo que se ve y el estado del SSR. El slug no lleva la marca: ni el sitemap ni las direcciones.
 // La lista tiene su guarda en npm test (server/pruebas/herramientas.test.js, VH-06, 16/11/2026): un hueco entre
-// corchetes de src/content.js que no esté acá, o una constante de ejemplo (server/museo.js, la semilla) que deje de
-// empezar con una de estas marcas, la hace fallar. Esa prueba lee este renglón como texto: la lista va en un renglón.
+// corchetes o un texto «a confirmar» de src/content.js que no esté acá, o una constante de ejemplo (server/museo.js, la
+// semilla) que deje de empezar con una de estas marcas, la hace fallar. Esa prueba lee este renglón como texto: la lista va en un renglón.
 // Y otra (RT-02, 19/11/2026; con VD-01 a VD-03 desde el 26/11/2026) corre la búsqueda: toma el código de acá a
 // «const textoDeMarcas» y lo ejecuta suelto, así que ese tramo no puede usar nada que se declare afuera de él.
-const MARCAS_DE_RELLENO = ['[—]', '[Nombre del integrante]', '[Rol]', '[Título pendiente]', 'EJEMPLO ·', 'PRUEBA ·']
+const MARCAS_DE_RELLENO = ['[—]', '[Nombre del integrante]', '[Rol]', '[Título pendiente]', 'Contenido a confirmar', '(cifra a confirmar)', 'EJEMPLO ·', 'PRUEBA ·']
 // Las dos que son el comienzo de un texto cargado valen también en minúsculas («Ejemplo · …», «prueba · borrar»:
 // VH-04), pero solo al COMIENZO de un texto (RT-02, 19/11/2026): lo que va antes, sin los espacios ni los invisibles de
 // ancho cero, es nada, el corte entre dos textos, una comilla o un > (ABRE_UN_TEXTO, más abajo), o termina en un signo
@@ -783,10 +788,12 @@ function relleno() {
   }
   if (con.length) {
     const halladas = new Set(con.flatMap((ruta) => conRelleno.get(ruta).map(([marca]) => marca)))
-    if ([...halladas].some((marca) => marca.startsWith('['))) {
-      info.push('relleno: los huecos entre corchetes se reemplazan o se sacan en src/content.js (cada uno, al lado de su «RELLENO DEL TABLERO:»)')
+    // Las de ejemplo (las que terminan en «·») las carga el panel; las demás están escritas en src/content.js.
+    const deEjemplo = (marca) => SIN_DISTINGUIR_MAYUSCULAS.has(marca)
+    if ([...halladas].some((marca) => !deEjemplo(marca))) {
+      info.push('relleno: los huecos entre corchetes y los textos «a confirmar» se reemplazan o se sacan en src/content.js (cada uno, al lado de su «RELLENO DEL TABLERO:»)')
     }
-    if ([...halladas].some((marca) => !marca.startsWith('['))) {
+    if ([...halladas].some(deEjemplo)) {
       info.push('relleno: lo que empieza con «EJEMPLO ·» o «PRUEBA ·» se cambia o se elimina en el panel (con SIN_BASE=maximo, es el museo de ejemplo)')
     }
     // VH-07: el número no es una cantidad de contenidos.

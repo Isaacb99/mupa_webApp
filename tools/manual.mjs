@@ -607,9 +607,9 @@ async function cargarEjemplos(api) {
     ],
     mapaEmbedUrl: 'https://www.google.com/maps/embed?pb=EJEMPLO',
     mapaUrl: 'https://example.com/mapa',
-    // Lo de Visitas que pide el panel desde la Visitas del tablero "Web" (03/11/2026): el texto de accesibilidad y la
-    // compra (activa y su dirección). Las tarifas, sus notas, el aviso, los otros dos textos y el texto del botón ya no
-    // se ven en el panel ni en el sitio: no se cargan.
+    // Lo de Visitas que pide el panel (V2, 03/11/2026): el texto de accesibilidad y la compra (activa y su dirección) y,
+    // más abajo, el horario y, otra vez desde el 22/12/2026 (RE2), las tarifas. Las notas, el aviso, los otros dos textos
+    // y el texto del botón no se ven en el panel ni en el sitio: no se cargan.
     accesibilidad: {
       type: 'doc',
       content: [
@@ -649,6 +649,15 @@ async function cargarEjemplos(api) {
       { dia: 7, abierto: true, franjas: [{ abre: '10:00', cierra: '19:00' }], nota: null },
     ],
   })
+  // Con las categorías del diseño; la última, oculta. Sin ninguna visible, el Inicio con todo cargado las pediría.
+  for (const t of [
+    { nombre: `${EJEMPLO}Residentes locales`, gratuita: false, precio: 3000, condicion: null, visible: true },
+    { nombre: `${EJEMPLO}Turistas nacionales`, gratuita: false, precio: 6000, condicion: null, visible: true },
+    { nombre: `${EJEMPLO}Jubilados y menores`, gratuita: true, precio: null, condicion: `${EJEMPLO}Con documento`, visible: true },
+    { nombre: `${EJEMPLO}Tarifa de temporada`, gratuita: false, precio: 2500, condicion: null, visible: false },
+  ]) {
+    await api.post('/tarifas', t)
+  }
 
   // Fotos y contenidos.
   const id = {}
@@ -805,12 +814,22 @@ async function recorrido({ url, smtp }) {
     await clic(c, 'Seguir editando', 'dialog[open]')
     await poner(c, '#telefono', '+54 264 000-0000')
 
-    // --- Visitas (desde el 03/11/2026: el horario, el texto de accesibilidad y la compra) ---
+    // --- Visitas (el horario, las tarifas, el texto de accesibilidad y la compra) ---
     log('Visitas')
     await ir(c, '/visitas', 'Visitas')
     // Desde el título hasta las franjas del martes (el lunes cerrado y el martes de mañana y de tarde); con el margen,
     // hasta el borde de su recuadro, sin la leyenda del miércoles.
     await capturar(c, 'visitas-horario', { de: ['#visitas-horario'], desde: `${MAIN} h1`, hasta: '[id="h-dias.1.franjas"]', margen: 32, x: [128, 960] })
+    await capturar(c, 'visitas-tarifas', { de: ['#visitas-tarifas', '#t-agregar'], desde: '#visitas-tarifas', x: [128, 960] })
+    await clic(c, 'Agregar una tarifa')
+    await c.esperar(`!!document.querySelector('dialog[open] #t-nombre')`)
+    await poner(c, '#t-nombre', `${EJEMPLO}Grupos escolares`)
+    await c.evaluar(`__m.el('#t-gratuita').click() || true`)
+    await poner(c, '#t-condicion', `${EJEMPLO}Con reserva previa`)
+    await sleep(200)
+    await capturar(c, 'visitas-tarifa-nueva', { vista: true, de: ['dialog[open]'], margen: 12, resaltar: ['texto:Guardar la tarifa'] })
+    await clic(c, 'Guardar la tarifa', 'dialog[open]')
+    await c.esperar(`!__m.dialogoAbierto() && document.body.innerText.includes('Grupos escolares')`)
     // El editor se carga aparte (EditorTexto): se espera a que muestre el texto de ejemplo.
     await c.esperar(`!!document.querySelector('#tx-accesibilidad')?.textContent.includes('Recurso de prueba dos')`, { que: 'el editor del texto de accesibilidad' })
     await capturar(c, 'visitas-accesibilidad', { de: ['#visitas-accesible'], hasta: 'section[aria-labelledby="visitas-accesible"] button[type=submit]', x: [128, 960], margen: 24 })

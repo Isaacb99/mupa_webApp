@@ -32,6 +32,7 @@
 // (VD-01); los textos con formato del estado del SSR (el JSON de TipTap) leídos como en la página, con un estado escrito
 // como lo escribe el servidor (VD-02); y « MuPa» exceptuado solo cuando cierra el texto, también en mayúsculas (VD-03).
 import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { test } from 'node:test'
@@ -157,11 +158,12 @@ function marcasDeRelleno(codigo) {
 // Cuántos renglones más abajo de su comentario «RELLENO DEL TABLERO:» puede estar un hueco para ser «el de al lado»
 // (hoy, hasta 19: los tres documentales de El Museo).
 const CERCA = 30
-// Literales entre corchetes de src/content.js que NO son un hueco de relleno (hoy, ninguno).
+// Literales entre corchetes, o que dicen «a confirmar», de src/content.js que NO son un hueco de relleno (hoy, ninguno).
 const NO_SON_HUECOS = new Set([])
 
 /**
- * Los huecos de un content.js: los textos del código que son solo algo entre corchetes ('[—]', "[Rol]"), cada uno
+ * Los huecos de un content.js: los textos del código que son solo algo entre corchetes ('[—]', "[Rol]") y, desde el
+ * 22/12/2026, los que dicen «a confirmar» ('Contenido a confirmar', 'Dispositivos (cifra a confirmar)'), cada uno
  * con su renglón y si tiene arriba, cerca, un comentario «RELLENO DEL TABLERO:». Lo que está en un renglón de
  * comentario no cuenta (los comentarios nombran los huecos): ni un renglón «//» ni uno de adentro de un comentario de
  * bloque («/* … *\/» o «/** … *\/», que pueden ocupar varios renglones; lo que sigue en el renglón después del cierre sí
@@ -186,7 +188,7 @@ function huecosDe(codigo) {
       if (renglon.includes('RELLENO DEL TABLERO:')) comentario = i
       continue
     }
-    for (const m of renglon.matchAll(/(['"`])(\[[^\]'"`]{1,80}\])\1/g)) {
+    for (const m of renglon.matchAll(/(['"`])(\[[^\]'"`]{1,80}\]|[^'"`]*\ba confirmar\b[^'"`]*)\1/g)) {
       huecos.push({ hueco: m[2], renglon: i + 1, conComentario: i - comentario <= CERCA })
     }
   }
@@ -201,12 +203,14 @@ function problemasDeLaGuarda({ marcas, contenido, deEjemplo }) {
   const problemas = []
   const vistos = new Set()
   for (const { hueco, renglon, conComentario } of huecosDe(contenido)) {
-    if (marcas.includes(hueco) || NO_SON_HUECOS.has(hueco) || vistos.has(hueco)) continue
+    // Un hueco entre corchetes es la marca entera; un texto «a confirmar» puede tenerla adentro.
+    const marcado = hueco.startsWith('[') ? marcas.includes(hueco) : marcas.some((marca) => hueco.includes(marca))
+    if (marcado || NO_SON_HUECOS.has(hueco) || vistos.has(hueco)) continue
     vistos.add(hueco)
     problemas.push(
       conComentario
         ? `src/content.js, renglón ${renglon}: el hueco «${hueco}» es relleno (está junto a un «RELLENO DEL TABLERO:») y no está en MARCAS_DE_RELLENO de tools/rutas-check.mjs: sumalo ahí, o rutas-check no lo ve en el sitio`
-        : `src/content.js, renglón ${renglon}: «${hueco}» es un texto entre corchetes sin su comentario «RELLENO DEL TABLERO:» cerca: si es relleno, ponele el comentario (DV10 e IN4) y sumalo a MARCAS_DE_RELLENO de tools/rutas-check.mjs; si no lo es, a NO_SON_HUECOS de esta prueba`,
+        : `src/content.js, renglón ${renglon}: «${hueco}» es un texto ${hueco.startsWith('[') ? 'entre corchetes' : '«a confirmar»'} sin su comentario «RELLENO DEL TABLERO:» cerca: si es relleno, ponele el comentario (DV10 e IN4) y sumalo a MARCAS_DE_RELLENO de tools/rutas-check.mjs; si no lo es, a NO_SON_HUECOS de esta prueba`,
     )
   }
   for (const [archivo, codigo] of Object.entries(deEjemplo)) {
@@ -241,6 +245,22 @@ test('el control de la guarda del relleno: un hueco sin marca o una constante de
   assert.match(problemasDeLaGuarda({ marcas, contenido: nuevo, deEjemplo }).join('\n'), /^src\/content\.js, renglón 7: el hueco «\[Foto pendiente\]» es relleno.*$/)
   const lejos = `${contenido}\n${'\n'.repeat(CERCA + 1)}export const algo = { titulo: \`[Sin título]\` }`
   assert.match(problemasDeLaGuarda({ marcas, contenido: lejos, deEjemplo }).join('\n'), /^src\/content\.js, renglón \d+: «\[Sin título\]» es un texto entre corchetes sin su comentario.*$/)
+  // Un texto «a confirmar» (22/12/2026): vale con la marca entera o adentro de un texto más largo; sin ella, falla.
+  const porConfirmar = [
+    '// RELLENO DEL TABLERO: falta el texto del museo.',
+    "export const tarjeta = { titulo: 'Transporte', texto: 'Contenido a confirmar' }",
+    "export const cifra = { rotulo: 'Dispositivos interactivos (cifra a confirmar)' }",
+  ].join('\n')
+  const conLasDos = [...marcas, 'Contenido a confirmar', '(cifra a confirmar)']
+  assert.deepEqual(problemasDeLaGuarda({ marcas: conLasDos, contenido: porConfirmar, deEjemplo }), [])
+  const sinLasDos = problemasDeLaGuarda({ marcas, contenido: porConfirmar, deEjemplo })
+  assert.equal(sinLasDos.length, 2, sinLasDos.join('\n'))
+  assert.match(sinLasDos[0], /renglón 2: el hueco «Contenido a confirmar» es relleno/)
+  assert.match(sinLasDos[1], /renglón 3: el hueco «Dispositivos interactivos \(cifra a confirmar\)» es relleno/)
+  assert.match(
+    problemasDeLaGuarda({ marcas, contenido: "export const x = { dato: 'Valor a confirmar' }", deEjemplo }).join('\n'),
+    /^src\/content\.js, renglón 1: «Valor a confirmar» es un texto «a confirmar» sin su comentario.*$/,
+  )
   // No son huecos: una clase de Tailwind, un texto que tiene corchetes adentro y un arreglo.
   const noSon = "const a = { clase: 'w-[10rem]', texto: 'Sala [A] del museo', lista: ['a', 'b'] }"
   assert.deepEqual(huecosDe(noSon), [])
@@ -305,6 +325,21 @@ function busquedaDeMarcas(codigo) {
   const { marcasDeRelleno: buscar, MARCAS_DE_RELLENO: MARCAS, estado } = new Function(`${codigo.slice(desde, hasta)}\n${devolver}`)()
   return { marcas: (html) => Object.fromEntries(buscar(html)), MARCAS, estadoComoLaPagina: estado }
 }
+
+test('rutas-check: «Contenido a confirmar» y «(cifra a confirmar)» cuentan en el HTML, y un texto real parecido no', () => {
+  const { marcas } = busquedaDeMarcas(leer('tools', 'rutas-check.mjs'))
+  assert.deepEqual(marcas('<li><p>Información</p><h3>Transporte público</h3><p class="x">Contenido a confirmar</p></li>'.repeat(3)), { 'Contenido a confirmar': 3 })
+  assert.deepEqual(marcas('<dt>Dispositivos interactivos (cifra a confirmar)</dt>'), { '(cifra a confirmar)': 1 })
+  assert.deepEqual(marcas('<p>Confirmá la asistencia 15 días antes.</p><p>Horario a confirmar con la sala.</p>'), {})
+})
+
+// Al sumar esas dos, la ayuda siguió nombrando las de antes, y al encontrarlas la información del final mandaba a arreglar
+// «los huecos entre corchetes» (VCO-04 de la verificación, 28/12/2026).
+test('rutas-check --ayuda nombra todas las marcas que busca', () => {
+  const { MARCAS } = busquedaDeMarcas(leer('tools', 'rutas-check.mjs'))
+  const ayuda = execFileSync(process.execPath, [join(TOOLS, 'rutas-check.mjs'), '--url', 'http://127.0.0.1/', '--ayuda'], { encoding: 'utf8' })
+  for (const marca of MARCAS) assert.ok(ayuda.includes(`«${marca}»`), `la ayuda no nombra «${marca}»`)
+})
 
 test('rutas-check: «ejemplo ·» y «prueba ·» en minúsculas cuentan solo al comienzo de un texto; las mayúsculas, en cualquier lugar (RT-02)', () => {
   const { marcas, MARCAS } = busquedaDeMarcas(leer('tools', 'rutas-check.mjs'))

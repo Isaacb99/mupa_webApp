@@ -838,7 +838,10 @@ describe('GET y PUT /museo, y el museo en las páginas', { skip: base.motivo ?? 
     assert.ok(!r.texto.includes('<script>alert(1)'), 'el texto no sale como HTML')
     const { datos, museo } = estadoDe(r.texto)
     assert.ok(!('comoLlegar' in museo))
-    assert.deepEqual(datos, { accesibilidad: unParrafo(malicioso) })
+    // Con las tarifas visibles, que también van solo en los datos de esta página (RE2, 22/12/2026; ssr.test.js).
+    assert.deepEqual(Object.keys(datos), ['accesibilidad', 'tarifas'])
+    assert.deepEqual(datos.accesibilidad, unParrafo(malicioso))
+    assert.ok(!('tarifas' in museo))
     assert.ok(!r.texto.includes('No se come en las salas'))
     // Lo que alguien escribió a mano en la base y el esquema no admite no se publica.
     await sql(

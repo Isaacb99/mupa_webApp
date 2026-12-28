@@ -9,14 +9,16 @@ import { marcaActual, seccionesDelSitio } from './navegacion.js'
 //   costados (contenido de 1280 a 1440, como las secciones). El año lo pone el servidor en el estado (estado.anio, la
 //   fecha de San Juan): nunca se calcula en el navegador (la hidratación compararía dos años distintos el 31/12).
 // - Debajo, una fila discreta que el tablero no tiene (desvío a confirmar con la diseñadora): la navegación "Secciones
-//   del sitio (pie de página)" con todas las páginas que existen (navegacion.js: desde el 06/11/2026 las ocho, las cinco
-//   del menú más Exposiciones, Novedades y Contacto; una nueva se suma sola) y las redes que cargó el museo
-//   (estado.museo.redes; si no hay, nada), en Roboto Mono 14 gris. Desde lg van en una fila si entran (desde ~1240 px
-//   con tres redes); si no, las redes pasan enteras al renglón de abajo, contra el borde derecho (lg:flex-wrap y
-//   lg:ml-auto: hasta el cierre de E6.3 las dos listas se achicaban a la vez, iban en dos renglones cada una y las redes
-//   terminaban antes del borde, BDIS-01 del barrido de diseño, 09/11/2026). Andan sin JavaScript (el botón del menú de
-//   debajo de xl no se ve sin él) y antes de que cargue, cuando ese botón todavía no abre nada (A11Y-03 de la
-//   verificación de E4). Sin dirección, horario, teléfono ni correo: los muestran Visitas y Contacto.
+//   del sitio (pie de página)" con todas las páginas que existen (navegacion.js: desde el 22/12/2026 las nueve, las cinco
+//   del menú más Recorrer San Juan, Exposiciones, Novedades y Contacto; una nueva se suma sola) y las redes que cargó el
+//   museo (estado.museo.redes; si no hay, nada), en Roboto Mono 14 gris. Desde lg van en una fila si entran (con las nueve
+//   secciones y tres redes, desde ~1405 px); si no, las redes pasan enteras al renglón de abajo, contra el borde derecho
+//   (lg:flex-wrap y lg:ml-auto: hasta el cierre de E6.3 las dos listas se achicaban a la vez, iban en dos renglones cada
+//   una y las redes terminaban antes del borde, BDIS-01 del barrido de diseño, 09/11/2026). De lg a xl, 12 entre las
+//   secciones y no 24: con 24 las nueve miden 948 y hasta 1108 px de ventana «Contacto» quedaba solo en un segundo
+//   renglón (V22D-01 de la verificación, 28/12/2026). Andan sin JavaScript (el botón del menú de debajo de xl no se ve
+//   sin él) y antes de que cargue, cuando ese botón todavía no abre nada (A11Y-03 de la verificación de E4). Sin
+//   dirección, horario, teléfono ni correo: los muestran Visitas y Contacto.
 // - Debajo de lg, el pie del cuadro de celular (Figma "Web Mobile", 3108:17538, 10/11/2026): una columna con 16 entre
 //   bloques (la marca, el © y los logos, que entran en una fila desde 320 px). Y debajo, la fila de las secciones y las
 //   redes, que el cuadro tampoco tiene: debajo de md, cada lista en una grilla de dos columnas con renglones de 44 (un
@@ -47,6 +49,8 @@ const ENLACE_ACTUAL = `${ENLACE_BASE} text-paper underline decoration-naranja de
 // Las dos listas: debajo de md, dos columnas de 6,5rem como mínimo (si no entran, una: ver arriba); desde md, en
 // renglones.
 const LISTA = 'grid grid-cols-[repeat(auto-fit,minmax(max(6.5rem,calc(50%_-_0.8rem)),1fr))] gap-x-6 md:flex md:flex-wrap'
+// La de las secciones, más junta de lg a xl: así las nueve entran en un renglón desde 1024 px.
+const LISTA_SECCIONES = `${LISTA} lg:gap-x-3 xl:gap-x-6`
 
 /**
  * @param {{ museo: object | null | undefined, ruta?: string | null, anio?: number | null }} props  museo: estado.museo
@@ -103,7 +107,7 @@ export default function Pie({ museo, ruta = null, anio = null }) {
           <div className="mt-8 flex flex-col gap-x-12 gap-y-2 lg:flex-row lg:flex-wrap lg:items-start lg:justify-between">
             {secciones.length > 0 ? (
               <nav aria-label={pie.secciones} className="min-w-0">
-                <ul className={LISTA}>
+                <ul className={LISTA_SECCIONES}>
                   {secciones.map((s) => {
                     const actual = marcaActual(ruta, s.ruta)
                     return (

@@ -1,7 +1,7 @@
 // Los datos de cada página interna del sitio (E4.2 a E4.5; plan 6.1 y 6.2): lo que devuelve el cargar() de cada ruta de
-// server/rutas-publicas.js, que va a estado.datos. Objetos planos y con todo lo que se muestra ya como texto (fechas y
-// situaciones): el navegador no calcula nada que pueda cambiar entre el servidor y él (la fecha, la zona horaria), así
-// la hidratación dibuja lo mismo.
+// server/rutas-publicas.js, que va a estado.datos. Objetos planos y con todo lo que se muestra ya como texto (fechas,
+// situaciones y precios): el navegador no calcula nada que pueda cambiar entre el servidor y él (la fecha, la zona
+// horaria), así la hidratación dibuja lo mismo.
 //
 // Cada cargar(ctx) recibe { params, consulta, hoy, ahora, lector, museo }: params de la ruta (el slug), consulta
 // (req.query), hoy ("AAAA-MM-DD" en San Juan) y ahora (Date), los dos del pedido; lector: los contenidos publicados
@@ -10,7 +10,7 @@
 // Devuelve los datos, null (404 real) o redirigir(destino) (301). Si la base falla, la consulta tira
 // BASE_NO_DISPONIBLE y la página sale con la 503 simple (server/ssr.js), salvo la Home y Divulgación, que salen sin el
 // carrusel de novedades (ultimasNovedadesPara), y las fijas del tablero (El Museo, Educación y Circuitos, desde el
-// 06/11/2026), que no leen la base (cargarFija).
+// 06/11/2026, y Recorrer San Juan, desde el 22/12/2026), que no leen la base (cargarFija).
 //
 // Reglas del plan 6.1: un borrador da 404 (el lector no lo ve); lo finalizado o realizado da 200 en su página pero no
 // se lista; una sección sin contenido no se dibuja (las listas vacías y los textos null los saltea cada página).
@@ -18,6 +18,7 @@ import { urlPublica } from '../compartido/contenidos.js'
 import { actividadRealizada, situacionDeMuestra, SITUACIONES_MUESTRA } from '../compartido/estados.js'
 import { cuandoEs, diaDeLaSemana, fechaLarga, hoyEnSanJuan, localDeInstante, nombreDelDia, periodo } from '../compartido/fechas.js'
 import { DIAS, textoFranjas } from '../compartido/horarios.js'
+import { textoPrecio } from '../compartido/precios.js'
 import { esMarcaDeEnviado } from './contacto.js'
 import { NOVEDADES_POR_PAGINA } from './contenido-publico.js'
 import { log } from './log.js'
@@ -103,13 +104,14 @@ export const cargarHome = (ctx) => ultimasNovedadesPara('home_sin_novedades', ct
  */
 export const cargarDivulgacion = (ctx) => ultimasNovedadesPara('divulgacion_sin_novedades', ctx)
 
-// --- Las páginas fijas del tablero "Web" (El Museo, Educación y Circuitos, 06/11/2026; decisiones IN1 a IN10) ---
+// --- Las páginas fijas del tablero "Web" (El Museo, Educación y Circuitos, 06/11/2026, IN1 a IN10; y Recorrer San Juan,
+// 22/12/2026, RE1) ---
 
 /**
- * Las páginas fijas del tablero "Web" (desde el 06/11/2026, El Museo, Educación y Circuitos): todo su texto y sus fotos
- * están en src/content.js (IN3) y no leen la base, así que salen igual con la base caída (la compra del header viaja en
- * el estado común, server/museo.js; con la base colgada, como toda página, esperan el museo hasta TOPE_MUSEO_MS). Datos
- * vacíos. Una página fija nueva que no lea la base usa esta misma.
+ * Las páginas fijas del tablero "Web" (desde el 06/11/2026, El Museo, Educación y Circuitos; desde el 22/12/2026, Recorrer
+ * San Juan): todo su texto y sus fotos están en src/content.js (IN3) y no leen la base, así que salen igual con la base
+ * caída (la compra del header viaja en el estado común, server/museo.js; con la base colgada, como toda página, esperan
+ * el museo hasta TOPE_MUSEO_MS). Datos vacíos. Una página fija nueva que no lea la base usa esta misma.
  */
 export async function cargarFija() {
   return {}
@@ -191,18 +193,29 @@ export function horarioDeLaSemana(horarios, hoy) {
 }
 
 /**
- * /visitas (tablero "Web", decisión V1): el texto con formato "Accesibilidad" del museo (los textos con formato van
- * solo en los datos de esta página: COD-04 de E3), que la página dibuja en "Museo accesible" (null: los párrafos del
- * tablero, src/content.js). Las tarjetas Dirección, Horarios y Contacto y el mapa salen de estado.museo, que ya lleva
- * todo eso (server/museo.js, museoComun). Lo que la página dejó de mostrar ya no se carga: el horario de la semana con
- * "Hoy", las notas de horario, las tarifas y su nota, el aviso, la compra (sigue en el header, desde estado.museo),
- * "Cómo llegar" y las normas. Sale del museo del pedido: si la base no respondió (el último bueno), la 503 simple
- * (plan 6.3), como siempre.
+ * /visitas: lo del museo que va solo en los datos de esta página.
+ * - accesibilidad: el texto con formato "Accesibilidad" (los textos con formato no van en el estado común: COD-04 de E3),
+ *   que la página dibuja en "Museo accesible" (null: los párrafos del tablero, src/content.js).
+ * - tarifas: las visibles, en el orden del panel (leerMuseo ya las trae así), para "Cuadro tarifario" (RE2 del
+ *   desarrollador, 22/12/2026; del 03/11 a esa fecha el sitio no las mostraba, V1). Van acá y no en museoComun: las
+ *   demás páginas no las publican. precio, ya como texto ("$ 3.000"); null es una gratuita ("Gratis" lo pone la página),
+ *   aunque la fila conserve un precio. El id y el orden no salen.
+ * Las tarjetas Dirección, Horarios y Contacto, el mapa y la compra de entradas salen de estado.museo (server/museo.js,
+ * museoComun), y "Cuándo visitar" y "Servicios, normas y transporte" son fijos (src/content.js). Lo que la página no
+ * muestra no se carga: el horario de la semana con "Hoy", las notas, el aviso, "Cómo llegar" y las normas.
+ * Sale del museo del pedido: si la base no respondió (el último bueno), la 503 simple (plan 6.3), como siempre.
  */
 export async function cargarVisitas({ museo: leerMuseo }) {
   const { museo, alDia } = await leerMuseo()
   if (!alDia) throw sinDatosAlDia()
-  return { accesibilidad: museo.accesibilidad ?? null }
+  return {
+    accesibilidad: museo.accesibilidad ?? null,
+    tarifas: (museo.tarifas ?? []).map((t) => ({
+      nombre: t.nombre,
+      precio: t.gratuita || !Number.isInteger(t.precio) ? null : textoPrecio(t.precio),
+      condicion: t.condicion ?? null,
+    })),
+  }
 }
 
 // --- Novedades (E4.4) ---

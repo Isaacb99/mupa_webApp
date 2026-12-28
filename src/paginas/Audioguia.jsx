@@ -35,11 +35,11 @@ import { audioguia as textos } from '../content.js'
 // - el índice de espacios (<nav> con su nombre y <ul role="list">), con enlaces de 44 px al h2 de cada uno;
 // - un párrafo con la bajada, y un role="status" vacío, el único anuncio de la página (el error de un audio);
 // - el recorrido (<ol role="list">): un <li> por espacio, con su h2 (el destino de las anclas: enfocable sin
-//   JavaScript, con el margen de ANCLA de SeccionRecursos.jsx), el título y el lema del guion y un <ol role="list"> con
-//   sus estaciones. El espacio actual lleva el borde naranja, el rótulo «Estás en este espacio» (aria-hidden) y, adentro
-//   del h2, «, estás en este espacio» para el lector; la segunda Recepción, «, al final del recorrido» a la vista. Así
-//   los 13 h2 dicen cosas distintas. La marca la pone el servidor: sin target: ni has-[:target], no se mueve al tocar el
-//   índice;
+//   JavaScript, con su propio margen, ANCLA: 100 px y, desde lg, 116), el título y el lema del guion y un
+//   <ol role="list"> con sus estaciones. El espacio actual lleva el borde naranja, el rótulo «Estás en este espacio»
+//   (aria-hidden) y, adentro del h2, «, estás en este espacio» para el lector; la segunda Recepción, «, al final del
+//   recorrido» a la vista. Así los 13 h2 dicen cosas distintas. La marca la pone el servidor: sin target: ni
+//   has-[:target], no se mueve al tocar el índice;
 // - cada estación: el h3 con el número a la vista (aria-hidden) y «Estación 7: » para el lector, la duración, el <audio>
 //   nativo (preload="none": sin él, 35 pedidos de metadatos al cargar; nodownload; con el nombre del h3), un
 //   <p data-aviso> vacío sin aria-live (el efecto escribe ahí el error, al lado del audio que falló) y la transcripción

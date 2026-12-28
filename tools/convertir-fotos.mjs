@@ -171,6 +171,16 @@ const JOBS = [
   ['Id. Vision - IMG_1676.jpg',   'hero-el-museo-1920',         1920,  640, 0.05, 0.95, 0, 0.45],
   ['Id. Vision - IMG_1676.jpg',   'hero-el-museo-1440',         1440,  480, 0.05, 0.95, 0, 0.45],
   ['Id. Vision - IMG_1676.jpg',   'hero-el-museo-960',           960,  320, 0.05, 0.95, 0, 0.45],
+  // Recorrer San Juan (Figma 3768:687, "Web ajustes reunión 1": su foto, de campo, de unos 1000 px y la misma de
+  // Divulgación y de Circuitos, no alcanza; IN6, 22/12/2026): la proyección al aire libre, de noche, con el público en el
+  // césped frente al museo (Acordeon - Produccion, 2640x1680, la banda Producción de la landing, que master no usaba),
+  // 3:1 a todo el ancho y las filas del 22 al 74,38 % (2640x880: la de 2880 la agranda un 9 %). Es un render y no una
+  // foto: relleno, a validar con el museo. En WebP 60: entre 60 y 70 no se ve la diferencia y la de 2880 queda en 193 kB,
+  // como la de Novedades.
+  ['Acordeon - Produccion.png',   'hero-recorrer-san-juan-2880', 2880, 960, 0, 1, 0.22, 0.7438, 60],
+  ['Acordeon - Produccion.png',   'hero-recorrer-san-juan-1920', 1920, 640, 0, 1, 0.22, 0.7438, 60],
+  ['Acordeon - Produccion.png',   'hero-recorrer-san-juan-1440', 1440, 480, 0, 1, 0.22, 0.7438, 60],
+  ['Acordeon - Produccion.png',   'hero-recorrer-san-juan-960',   960, 320, 0, 1, 0.22, 0.7438, 60],
 ];
 (async () => {
   let total = 0;

@@ -1,8 +1,9 @@
 // Visitas (E2.4; plan 3.2, 4.3 y 5.3): el horario semanal (GET y PUT /horarios) y las tarifas (GET y POST /tarifas,
 // PUT y DELETE /tarifas/:id, PUT /tarifas/orden). Las notas, el aviso y la compra externa son del museo
 // (museo.test.js). Sin base: los esquemas y los precios. Con base: la API y, desde la Visitas del tablero "Web"
-// (03/11/2026, V2), que lo que manda la pantalla del panel (que ya no pide las tarifas, las notas, el aviso, los otros
-// dos textos ni el texto del botón de compra) no borra lo que el museo cargó ahí.
+// (03/11/2026, V2), que lo que manda la pantalla del panel (que no pide las notas, el aviso, los otros dos textos ni el
+// texto del botón de compra) no borra lo que el museo cargó ahí, y que guardar una parte no toca las otras (tampoco las
+// tarifas, que la pantalla vuelve a pedir desde el 22/12/2026: RE2).
 // Que estas rutas piden sesión, CSRF y JSON, y sus 400 antes de tocar la base, lo recorre permisos.test.js.
 import assert from 'node:assert/strict'
 import { after, before, describe, test } from 'node:test'
@@ -397,7 +398,8 @@ describe('tarifas', { skip: base.motivo ?? false }, () => {
     )
     const r = await pedir('POST', '/tarifas', { nombre: 'Una más', precio: 1 })
     assert.equal(r.status, 409)
-    assert.match(r.json.error, new RegExp(`Ya hay ${TARIFAS_MAX} tarifas`))
+    // Dice algo que sirve: el tope cuenta también las ocultas, así que ocultar una no libera un lugar (VPAN22-05).
+    assert.equal(r.json.error, `Ya hay ${TARIFAS_MAX} tarifas: eliminá alguna que no uses antes de agregar otra.`)
     await sql(`DELETE FROM tarifas WHERE nombre LIKE 'Relleno %'`)
   })
 
@@ -438,10 +440,10 @@ describe('tarifas', { skip: base.motivo ?? false }, () => {
   })
 })
 
-// Desde la Visitas del tablero "Web" (03/11/2026; V2 del desarrollador) la pantalla Visitas del panel pide solo lo que
-// el sitio muestra: los días y sus franjas, el texto de accesibilidad y la compra (activa y su dirección). Acá, con lo
-// que arman sus módulos sin React (los mismos que usa la pantalla), que lo que dejó de pedir no se pierde al guardar.
-describe('la pantalla Visitas del panel (V2): lo que ya no pide queda como estaba', { skip: base.motivo ?? false }, () => {
+// La pantalla Visitas del panel pide solo lo que el sitio muestra (V2 del desarrollador, 03/11/2026): los días y sus
+// franjas, las tarifas (desde el 22/12/2026), el texto de accesibilidad y la compra (activa y su dirección). Acá, con lo
+// que arman sus módulos sin React (los mismos que usa la pantalla), que lo que no pide no se pierde al guardar.
+describe('la pantalla Visitas del panel (V2): lo que no pide queda como estaba', { skip: base.motivo ?? false }, () => {
   let s
   let editor
   before(async () => {
@@ -512,5 +514,12 @@ describe('la pantalla Visitas del panel (V2): lo que ya no pide queda como estab
     }
     assert.equal(despues.avisoHasta, avisoHasta)
     assert.deepEqual(await pedir('GET', '/tarifas'), tarifasAntes)
+
+    // Y al revés: guardar una tarifa no toca el museo (la nota de las tarifas sigue como estaba) ni el horario.
+    const horariosAntes = await pedir('GET', '/horarios')
+    const { id, orden, ...datos } = tarifasAntes[0]
+    await pedir('PUT', `/tarifas/${id}`, { ...datos, precio: 3500 })
+    assert.deepEqual(await pedir('GET', '/museo'), despues)
+    assert.deepEqual(await pedir('GET', '/horarios'), horariosAntes)
   })
 })

@@ -6,16 +6,19 @@ import SeccionRecursos from '../components/SeccionRecursos.jsx'
 import { divulgacion, home } from '../content.js'
 
 // /divulgacion: la página del tablero "Web" de la diseñadora (Figma 2857:5439, 06/11/2026; decisiones DV1 a DV10 del
-// desarrollador). Solo escritorio (D2): fiel a 1440, con los tamaños del tablero entre lg y 1440 y centrada más allá;
-// debajo de lg, en una columna y sin pulir. Va dentro de Layout (el header absolute encima de la foto, el <main>, el
-// pie): acá, la página COMPLETA, como el tablero (DV1), con los textos y las fotos del tablero aunque varios sean
-// relleno o borrador (marcados en src/content.js con "RELLENO DEL TABLERO:", DV10):
-// - El hero (HeroPagina.jsx con bajada, DV4): la foto del restaurador entre los huesos (DV6), el h1 "Investigación y /
-//   divulgación científica" y la bajada.
+// desarrollador): fiel a 1440, con los tamaños del tablero entre lg y 1440 y centrada más allá; en el celular, el cuadro
+// 3774:11711 (22/12/2026, RE1), que sale de los componentes compartidos, y de md a lg, las columnas de escritorio. Va
+// dentro de Layout (el header absolute encima de la foto, el <main>, el pie): acá, la página COMPLETA, como el tablero
+// (DV1), con los textos y las fotos del tablero aunque varios sean relleno o borrador (marcados en src/content.js con
+// "RELLENO DEL TABLERO:", DV10):
+// - El hero (HeroPagina.jsx con bajada, DV4; en los teléfonos, sin ella): la foto del restaurador entre los huesos (DV6),
+//   el h1 "Investigación y / divulgación científica" y la bajada.
 // - "Últimas noticias" (CarruselNovedades.jsx, el de la Home, sin cambios): las mismas 6 últimas novedades publicadas
 //   (estado.datos.novedades, server/paginas.js: cargarDivulgacion, DV2). Sin novedades, o si la base no respondió, la
 //   sección no se dibuja y la página sale igual (nunca la 503, como la Home: DV3). Lleva el id de la Home,
-//   novedades-titulo (los id son por página: así tools/carrusel-check.js anda también acá).
+//   novedades-titulo (los id son por página: así tools/carrusel-check.js anda también acá). En el celular es el mismo
+//   carrusel, con las flechas a los costados y sin contador (F y Q), aunque el cuadro apile tres tarjetas y dibuje "1/6"
+//   (desvío para la diseñadora).
 // - Los cuatro bloques de texto y foto (BloqueTextoFoto.jsx): Infraestructura científica, Laboratorio Abierto MuPa,
 //   Investigaciones recientes del equipo MuPa - UNSJ y Contenido multimedial.
 // - "NEWSLETTER" (Figma 2857:5575; desde Educación, 06/11/2026, con SeccionRecursos.jsx y el mismo HTML): el h2 Thin

@@ -6,9 +6,9 @@
 // tarifas ocultas. Desde E4.1 lo usa el pie de todas las páginas (src/components/Pie.jsx; desde el 02/11/2026, solo
 // las redes).
 // Lo que va al HTML de las páginas (estado.museo) es museoComun(museo): solo lo que el sitio usa, campo por campo (desde
-// la Visitas del tablero "Web", 03/11/2026, ni el aviso, ni las tarifas, ni las notas, ni el texto del botón de
-// compra, y desde E4.3, ni los textos con formato: ver museoComun, más abajo). leerMuseo da todo, en objetos planos,
-// con la forma de MUSEO_VACIO:
+// la Visitas del tablero "Web", 03/11/2026, ni el aviso, ni las tarifas —que desde el 22/12/2026 van solo en los datos de
+// /visitas—, ni las notas, ni el texto del botón de compra, y desde E4.3, ni los textos con formato: ver museoComun, más
+// abajo). leerMuseo da todo, en objetos planos, con la forma de MUSEO_VACIO:
 //   { direccion, localidad, provincia, codigoPostal, telefono, emailPublico,   texto o null
 //     redes: [{ red, url }],
 //     mapaEmbedUrl, mapaUrl, notaHorarios, notaTarifas,                       texto o null
@@ -199,16 +199,18 @@ const esHora = (v) => typeof v === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(
  * en el <head>, campo por campo (lo que no está en esta lista no sale, aunque leerMuseo lo lea):
  * - la dirección, el teléfono, el correo público, las redes y los dos del mapa: Visitas (las tarjetas y el mapa),
  *   Contacto, el pie (las redes) y los datos estructurados (server/seo.js);
- * - la compra externa, solo su dirección: el botón "Tickets" del header y de la Home (el texto es fijo, D4);
+ * - la compra externa, solo su dirección: el botón "Tickets" del header y de la Home y, desde el 22/12/2026, "Comprar
+ *   tickets" de Visitas (los textos son fijos, D4);
  * - el horario, cada día con sus franjas y sin su nota: la tarjeta Horarios de Visitas (V3) y openingHoursSpecification.
  * Desde la Visitas del tablero "Web" (03/11/2026, V1 y V2) el sitio ya no muestra, y el panel ya no deja ver ni cambiar,
- * el aviso general, las tarifas y su nota, la nota de horarios, la nota de cada día ni el texto del botón de compra:
- * no salen (COD-01 y PAN-01 de la verificación de Visitas: un precio viejo o un aviso sin "Mostrar hasta" seguían
- * publicados en el código de cada página, sin que el museo pudiera verlos ni sacarlos). Siguen en la base y en
- * leerMuseo, como Aviso.jsx, BotonCompra.jsx, ListaTarifas.jsx y TablaHorarios.jsx, que los dibujaban: quedan sin
- * usar, sin borrar (C1, 09/11/2026). Si una página vuelve a mostrar alguno, se suma acá. Ninguno de los tres textos con formato
- * va acá: "Accesibilidad" va solo en los datos de /visitas (cargarVisitas, server/paginas.js; COD-04 de E3), y "Cómo
- * llegar" y las normas no salen en ninguna página (V1). Hasta la lista blanca, museoComun copiaba el museo y les
+ * el aviso general, la nota de las tarifas, la de los horarios, la de cada día ni el texto del botón de compra: no salen
+ * (COD-01 y PAN-01 de la verificación de Visitas: un precio viejo o un aviso sin "Mostrar hasta" seguían publicados en
+ * el código de cada página, sin que el museo pudiera verlos ni sacarlos). Siguen en la base y en leerMuseo, como
+ * Aviso.jsx, BotonCompra.jsx, ListaTarifas.jsx y TablaHorarios.jsx, que los dibujaban: quedan sin usar, sin borrar (C1,
+ * 09/11/2026). Si TODAS las páginas vuelven a necesitar alguno, se suma acá; si es una sola, en sus datos: así van las
+ * tarifas, que desde el 22/12/2026 muestra solo /visitas (cargarVisitas, server/paginas.js; RE2). Ninguno de los tres
+ * textos con formato va acá: "Accesibilidad" va solo en los datos de /visitas (COD-04 de E3), y "Cómo llegar" y las
+ * normas no salen en ninguna página (V1). Hasta la lista blanca, museoComun copiaba el museo y les
  * borraba esos tres (TEXTOS_DEL_MUSEO, que se fue con ella: VR1-02 de la re-verificación de Visitas, 04/11/2026).
  */
 export function museoComun(museo) {

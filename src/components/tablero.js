@@ -3,22 +3,32 @@
 // el 03/11/2026, Visitas; desde el 04/11/2026, Exposiciones, Novedades y las fichas de una muestra y de una novedad, y
 // desde el 05/11/2026 Contacto y la 404, que el tablero no dibuja y toman su lenguaje: decisiones R1 a R7 del
 // desarrollador, más abajo; desde el 06/11/2026, Divulgación, DV1 a DV10, y El Museo, Educación y Circuitos, IN1 a
-// IN10). Desde entonces ninguna página usa las de estilos.js (las usan solo componentes que quedaron sin uso: quedan
-// así, sin borrar, C1 del 09/11/2026).
-// Medidas del tablero a 1440, con los tokens de src/index.css (max-w-tablero, ink #010101, paper #eae2df, blanco, muted
-// #88858e, naranja #eb622d): contenido de 1280 con 80 de margen, 80 de aire arriba y abajo de cada sección, títulos
-// Google Sans Flex Thin 64/79,5, párrafos Regular 18/30 (no hay Light 300 ni espaciado entre letras en el tablero),
-// rótulos y enlaces en Roboto Mono. Debajo de lg el tablero no tiene diseño (decisión D2): se achica lo justo para que
-// nada desborde, salvo lo que va tomando la versión de celular (Figma "Web Mobile", desde el 10/11/2026): la reserva del
-// marco de celular (CONTENEDOR_SIN_FOTO), el h1 de la Home (TITULO_HERO), el de las páginas internas y su bajada
-// (TITULO_HERO_PAGINA, TITULO_SIN_FOTO y BAJADA_HERO_PAGINA) y el interlineado del h2 (TITULO_SECCION).
-// Tailwind escanea src/ entero: cada clase escrita acá (también en un comentario) entra en el CSS del sitio.
+// IN10; desde el 22/12/2026, Recorrer San Juan, RE1 y RE4). Desde entonces ninguna página usa las de estilos.js (las usan
+// solo componentes que quedaron sin uso: quedan así, sin borrar, C1 del 09/11/2026). Medidas del tablero a 1440, con los
+// tokens de src/index.css (max-w-tablero, ink #010101, paper #eae2df, blanco, muted #88858e, naranja #eb622d): contenido
+// de 1280 con 80 de margen, 80 de aire arriba y abajo de cada sección, títulos Google Sans Flex Thin 64/79,5, párrafos
+// Regular 18/30 (no hay Light 300 ni espaciado entre letras en el tablero), rótulos y enlaces en Roboto Mono. Debajo de
+// lg el tablero no tiene diseño (decisión D2): se achica lo justo para que nada desborde, salvo lo que va tomando la
+// versión de celular (Figma "Web Mobile", desde el 10/11/2026): la reserva del marco de celular (CONTENEDOR_SIN_FOTO), el
+// h1 de la Home (TITULO_HERO), el de las páginas internas y su bajada (TITULO_HERO_PAGINA, TITULO_SIN_FOTO y
+// BAJADA_HERO_PAGINA), el interlineado del h2 (TITULO_SECCION) y, desde el 22/12/2026, el aire de las secciones de las
+// páginas con cuadro de celular propio (SECCION_CUADRO). Tailwind escanea src/ entero: cada clase escrita acá (también en
+// un comentario) entra en el CSS del sitio.
 
 /** El contenedor de una sección: 1280 de contenido a 1440 (80 de margen) y centrado más allá; debajo de lg, 24 o 40. */
 export const CONTENEDOR_TABLERO = 'mx-auto w-full max-w-tablero px-6 md:px-10 lg:px-20'
 
 /** El aire de una sección: 80 arriba y abajo a 1440, así quedan 160 entre una y otra. */
 export const SECCION_TABLERO = 'py-16 lg:py-20'
+
+/**
+ * El aire de una sección en las páginas con cuadro de celular propio (Figma "Web Mobile" 3774:9883, 22/12/2026: Visitas,
+ * Educación, Divulgación, Circuitos y Recorrer San Juan): 56 arriba y abajo debajo de md, los 64 de siempre de md a lg y
+ * los 80 del tablero desde lg. De la cabecera al contenido, 32 debajo de md y 48 desde ahí (mt-8 md:mt-12, escrito en
+ * cada grilla). SECCION_TABLERO queda para las que no lo tienen (Contacto y las que usan Seccion.jsx sin su propio aire:
+ * Exposiciones y Novedades).
+ */
+export const SECCION_CUADRO = 'py-14 md:py-16 lg:py-20'
 
 /**
  * El rótulo de una sección, arriba del h2 (Roboto Mono Medium 14/20, mayúsculas, crema, sin espaciado entre letras).
@@ -106,25 +116,23 @@ export const TITULO_HERO =
  */
 
 /**
- * El h1 del hero de una página interna (HeroPagina.jsx: Visitas, Divulgación, Exposiciones, Novedades y Contacto; las
- * que vengan, del tablero): TITULO_HERO con los tamaños de las internas (ver arriba) y con guiones donde el navegador
- * sabe partir.
- * Los guiones, con al menos 5 letras a cada lado ([hyphenate-limit-chars:auto_5_5], desde Divulgación, 06/11/2026,
- * DV4): un navegador con el diccionario de castellano (Firefox y Safari lo traen; Chrome lo baja aparte) parte con guion
- * la palabra que no entra en el renglón aunque entre entera en el siguiente, y en los anchos donde «Investigación y
- * divulgación científica» va en tres renglones (de 1024 a 1030 px, y debajo de lg) salía «divulgación cien- / tífica».
- * Con 5 y 5, «científica» no tiene dónde partirse y «divulgación» (que siempre empieza renglón y entra entera desde
- * ~270 px) tampoco se parte; las palabras que de verdad no entran se siguen partiendo («Exposi-ciones»,
- * «Paleon-tológicos»: A11Y-01 del rediseño). Lo soportan Chrome desde la 109 y Firefox desde la 137; Safari no (corta
- * con sus reglas). TITULO_SIN_FOTO (el título de una ficha, que carga el museo) no lo lleva.
- * El halo oscuro pegado a las letras va en rem (0,25 y 0,5rem), como el de TITULO_HERO: desde md, donde el h1 mide
- * 4rem, son 0,0625 y 0,125em de 64 px (4 y 8 px), y debajo no se achica con la letra. En el celular el título va
- * abajo, sobre la parte clara de las fotos, y con el halo en em (1,75 y 3,5 px a 28) quedaba hasta el 5 % del borde de
- * las letras por debajo de 3:1 (El Museo; medido en el relevamiento del 10/11/2026).
- * Debajo de lg, la familia «hero-internas» de index.css: los mismos respaldos, con el de Arial (el de los iPhone y las Mac) medido
- * contra las frases que deciden los renglones de estos títulos en el celular («Acerca del MuPa», «paleontológicos»,
- * «divulgación científica»): con el de siempre eran un 1,2 % más angostas y, en la primera visita, en un iPhone de
- * 428 px el h1 de Divulgación pasaba de dos renglones a tres al llegar la fuente (VREN-01 de la verificación).
+ * El h1 del hero de una página interna (HeroPagina.jsx: las nueve que lo llevan): TITULO_HERO con los tamaños de las
+ * internas (ver arriba) y con guiones donde el navegador sabe partir. Los guiones, con al menos 5 letras a cada lado
+ * ([hyphenate-limit-chars:auto_5_5], desde Divulgación, 06/11/2026, DV4): un navegador con el diccionario de castellano
+ * (Firefox y Safari lo traen; Chrome lo baja aparte) parte con guion la palabra que no entra en el renglón aunque entre
+ * entera en el siguiente, y en los anchos donde «Investigación y divulgación científica» va en tres renglones (de 1024 a
+ * 1030 px, y debajo de lg) salía «divulgación cien- / tífica». Con 5 y 5, «científica» no tiene dónde partirse y
+ * «divulgación» (que siempre empieza renglón y entra entera desde ~270 px) tampoco se parte; las palabras que de verdad
+ * no entran se siguen partiendo («Exposi-ciones», «Paleon-tológicos»: A11Y-01 del rediseño). Lo soportan Chrome desde la
+ * 109 y Firefox desde la 137; Safari no (corta con sus reglas). TITULO_SIN_FOTO (el título de una ficha, que carga el
+ * museo) no lo lleva. El halo oscuro pegado a las letras va en rem (0,25 y 0,5rem), como el de TITULO_HERO: desde md,
+ * donde el h1 mide 4rem, son 0,0625 y 0,125em de 64 px (4 y 8 px), y debajo no se achica con la letra. En el celular el
+ * título va abajo, sobre la parte clara de las fotos, y con el halo en em (1,75 y 3,5 px a 28) quedaba hasta el 5 % del
+ * borde de las letras por debajo de 3:1 (El Museo; medido en el relevamiento del 10/11/2026). Debajo de lg, la familia
+ * «hero-internas» de index.css: los mismos respaldos, con el de Arial (el de los iPhone y las Mac) medido contra las
+ * frases que deciden los renglones de estos títulos en el celular («Acerca del MuPa», «paleontológicos», «divulgación
+ * científica»): con el de siempre eran un 1,2 % más angostas y, en la primera visita, en un iPhone de 428 px el h1 de
+ * Divulgación pasaba de dos renglones a tres al llegar la fuente (VREN-01 de la verificación).
  */
 export const TITULO_HERO_PAGINA =
   'font-hero max-lg:font-hero-internas text-[1.75rem] leading-8 font-[weight:755] [font-stretch:130%] min-[32rem]:text-[3rem] ' +
@@ -133,37 +141,25 @@ export const TITULO_HERO_PAGINA =
   '[text-shadow:0_0_1rem_rgb(0_0_0/0.25),0_0_0.25rem_rgb(1_1_1/0.9),0_0_0.5rem_rgb(1_1_1/0.7)]'
 
 /**
- * La bajada debajo del h1 del hero de una página interna (HeroPagina.jsx, prop bajada: Divulgación, y después
- * Circuitos; Figma 2857:5749, 06/11/2026): la de la Home de escritorio (HeroHome.jsx, que la tiene escrita ahí),
- * Regular 32/56 crema y centrada desde lg (32/48 entre 32rem y lg), con la sombra del tablero y el halo oscuro pegado a
- * las letras de la Home (A11Y-01: tres sombras de 0,125, 0,25 y 0,5 em; el tablero tiene solo la de 16 px). A 16 del h1
- * (en la Home, a 32) y en una caja de 840 (la del h1, con bajada, mide 932). Circuitos la tiene en 32/40 (Figma
- * 2860:5939, dos renglones): BAJADA_HERO_PAGINA_JUSTA, la misma con el interlineado de 1,25 desde lg (HeroPagina, prop
- * bajadaJusta).
- * Debajo de 32rem, 16/24: la bajada de la Home de celular (Figma "Web Mobile", 3106:17411; el hero interno de celular
- * no dibuja ninguna), con un halo más cerrado y en rem (2, 4, 8 y 12 px: a 16 px de letra pide 4,5:1, no 3:1). La de
- * Divulgación, además, en una columna de 320 debajo de 32rem, como la de la Home de celular: así va siempre en dos
- * renglones (con la columna entera iba en uno con Google Sans Flex y en dos con el respaldo justo en los anchos de los
- * iPhone, de 388 a 396 px, y en la primera visita la página se corría 24 px: VREN-01 de la verificación, 11/11/2026),
- * y balanceada (text-wrap: balance): «Del MuPa y la Universidad / Nacional de San Juan»; sin el balance, de 360 a 511
- * px el segundo renglón quedaba en «Juan» sola (RV-01 de la re-verificación, 12/11/2026).
- * La de Circuitos va a todo el ancho, como antes.
- * Las dos se arman con la misma cadena (bajadaHero): difieren en el ancho y el balance debajo de 32rem y en el
- * interlineado desde lg.
+ * La bajada debajo del h1 del hero de una página interna (HeroPagina.jsx, prop bajada: Divulgación, Circuitos y, desde el
+ * 22/12/2026, Recorrer San Juan; Figma 2857:5749, 06/11/2026): la de la Home de escritorio (HeroHome.jsx, que la tiene
+ * escrita ahí), Regular 32/56 crema y centrada desde lg (32/48 entre 32rem y lg), con la sombra del tablero y el halo
+ * oscuro pegado a las letras de la Home (A11Y-01: tres sombras de 0,125, 0,25 y 0,5 em; el tablero tiene solo la de 16
+ * px). A 16 del h1 (en la Home, a 32) y en una caja de 840 (la del h1, con bajada, mide 932). Circuitos (Figma
+ * 2860:5939, dos renglones) y Recorrer San Juan (3768:687, uno) la tienen en 32/40: BAJADA_HERO_PAGINA_JUSTA, la misma
+ * con el interlineado de 1,25 desde lg (HeroPagina, prop bajadaJusta).
+ * Debajo de 32rem (los teléfonos) no se dibuja: los cuadros de celular de las tres páginas (3774:11711, 3774:12087 y
+ * 3768:1009, 22/12/2026) dejan el título solo. Va con display none, así que ahí tampoco la lee el lector de pantalla.
+ * Desde el 10/11 hasta ese día iba en 16/24, y la de Divulgación en una columna de 320 y balanceada (VREN-01 y RV-01).
  */
-const bajadaHero = (ancho, interlineado) =>
-  'mx-auto mt-4 ' + ancho + ' text-center text-base leading-6 font-normal text-paper ' +
-  '[text-shadow:0_0_1rem_rgb(0_0_0/0.25),0_0_0.125rem_rgb(1_1_1),0_0_0.25rem_rgb(1_1_1/0.9),0_0_0.5rem_rgb(1_1_1/0.8),0_0_0.75rem_rgb(1_1_1/0.6)] ' +
-  'min-[32rem]:text-[2rem] min-[32rem]:leading-normal ' +
-  'min-[32rem]:[text-shadow:0_0_1rem_rgb(0_0_0/0.25),0_0_0.125em_rgb(1_1_1/0.9),0_0_0.25em_rgb(1_1_1/0.8),0_0_0.5em_rgb(1_1_1/0.5)] ' +
+const bajadaHero = (interlineado) =>
+  'mx-auto mt-4 max-w-none max-[32rem]:hidden text-center text-[2rem] leading-normal font-normal text-paper ' +
+  '[text-shadow:0_0_1rem_rgb(0_0_0/0.25),0_0_0.125em_rgb(1_1_1/0.9),0_0_0.25em_rgb(1_1_1/0.8),0_0_0.5em_rgb(1_1_1/0.5)] ' +
   'lg:max-w-[52.5rem] ' + interlineado
-/** Divulgación: 32/56 desde lg, en un renglón. */
-export const BAJADA_HERO_PAGINA = bajadaHero(
-  'max-w-[20rem] min-[32rem]:max-w-none max-[32rem]:text-balance',
-  'lg:leading-[1.75]',
-)
-/** Circuitos: 32/40 desde lg, en dos renglones. */
-export const BAJADA_HERO_PAGINA_JUSTA = bajadaHero('max-w-none', 'lg:leading-[1.25]')
+/** Divulgación: 32/56 desde lg. */
+export const BAJADA_HERO_PAGINA = bajadaHero('lg:leading-[1.75]')
+/** Circuitos y Recorrer San Juan: 32/40 desde lg. */
+export const BAJADA_HERO_PAGINA_JUSTA = bajadaHero('lg:leading-[1.25]')
 
 /*
  * Los párrafos llevan text-wrap: pretty (text-pretty): el navegador evita que el último renglón quede con una sola
@@ -243,6 +239,34 @@ export const ENLACE_DATO =
   'inline-flex min-h-11 max-w-full items-center rounded-sm underline decoration-paper/40 underline-offset-4 ' +
   'transition-colors hover:text-paper hover:decoration-paper focus-visible:outline-2 focus-visible:outline-offset-4 ' +
   'focus-visible:outline-paper'
+
+/**
+ * La tarjeta con borde de Visitas (Entradas, Tarifas y Servicios; Figma 3766:2251, 3766:2313 y 3767:692, 22/12/2026): un
+ * borde de 1 px crema al 25 % (decorado: 1,8:1) con radio 16 y sin fondo. El padding y el aire de adentro, que cambian
+ * con el ancho, los pone cada una. Su rótulo, Roboto Mono Medium 12/16 en crema al 60 % (5,96:1), sin mayúsculas.
+ * Al imprimir, la tarjeta no se parte entre dos hojas y los textos en crema con transparencia van en el gris de los datos
+ * (print:text-muted, también en los de Visitas.jsx): sin los fondos, que es como imprime el navegador, la transparencia
+ * los dejaba casi invisibles (V22D-02 de la verificación, 28/12/2026).
+ */
+export const TARJETA_BORDE = 'flex min-w-0 break-inside-avoid flex-col rounded-2xl border border-paper/25'
+export const ROTULO_TARJETA_BORDE = 'font-mono text-xs leading-4 font-medium text-paper/60 print:text-muted'
+
+/*
+ * El botón de esas tarjetas ("Comprar tickets" y "Reservar turno"): 46 de alto, Roboto Mono Medium 14/18 y 24 a los
+ * costados, con radio 4. El texto va en #010101 sobre el naranja, como BOTON_NARANJA (D4: 6,28:1; en crema, como en el
+ * cuadro, da 2,60). Dos versiones que miden lo mismo:
+ * - BOTON_TARJETA_ENLACE, el que lleva a algún lado: con foco, subrayado al pasar y el borde transparente de 1 px que lo
+ *   dibuja con colores forzados (A11Y-02 del rediseño);
+ * - BOTON_TARJETA_TEXTO, el que no tiene destino (RE3, como DV9 e IN2): un texto con su aspecto. Sin ese borde: con
+ *   colores forzados queda como texto y no como un botón que no hace nada.
+ */
+const CAJA_BOTON_TARJETA =
+  'inline-flex min-h-[2.875rem] items-center justify-center self-start rounded-[0.25rem] bg-naranja text-center ' +
+  'font-mono text-sm leading-[1.125rem] font-medium text-ink'
+export const BOTON_TARJETA_TEXTO = `${CAJA_BOTON_TARJETA} px-6 py-3.5`
+export const BOTON_TARJETA_ENLACE =
+  `${CAJA_BOTON_TARJETA} border border-transparent px-[1.4375rem] py-[0.8125rem] decoration-1 underline-offset-4 ` +
+  'hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blanco'
 
 /**
  * Un texto con formato del panel (TextoRico.jsx, que no trae estilos) con el lenguaje del tablero: el envoltorio lleva
