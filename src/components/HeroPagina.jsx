@@ -1,4 +1,9 @@
-import { BAJADA_HERO_PAGINA, BAJADA_HERO_PAGINA_JUSTA, TITULO_HERO_PAGINA } from './tablero.js'
+import {
+  BAJADA_HERO_PAGINA,
+  BAJADA_HERO_PAGINA_JUSTA,
+  BAJADA_HERO_PAGINA_JUSTA_CELULAR,
+  TITULO_HERO_PAGINA,
+} from './tablero.js'
 
 // El hero de las páginas internas del tablero "Web" de la diseñadora (Figma: el de Visitas, nodo 2846:998, 03/11/2026;
 // decisión V7 del desarrollador). Lo usan Visitas y, desde el 06/11/2026, Divulgación (con bajada), Educación (sin
@@ -42,6 +47,8 @@ import { BAJADA_HERO_PAGINA, BAJADA_HERO_PAGINA_JUSTA, TITULO_HERO_PAGINA } from
 //   - A los costados, 24 (el cuadro tiene 32: con el texto centrado se ve igual y los títulos cortan mejor).
 //   - El h1, 28/32 debajo de 32rem, sin la bajada (los cuadros de celular de Divulgación, Circuitos y Recorrer San Juan
 //     dejan el título solo, 22/12/2026: va con display none, en BAJADA_HERO_PAGINA de tablero.js; desde 32rem se ve).
+//     Recorrer San Juan la muestra igual, en 16/24 a 16 del h1 (prop bajadaEnCelular; pedido del desarrollador,
+//     28/12/2026): es la única frase que explica la página.
 //     Debajo de lg, el h1 con los respaldos de la fuente medidos para los títulos de estas páginas (tablero.js).
 //   - El degradé llega a 0 a los 500 px (el 142,86 % de los 350), como en el cuadro; desde lg, el de escritorio.
 //   - La foto es la misma (3:1; a 402 se ve su 38 % central), pero con el título abajo cambia qué parte queda detrás
@@ -97,15 +104,23 @@ function estiloDeLaFoto({ posicion, posicionMovil }) {
   return posicion ? { objectPosition: posicion } : undefined
 }
 
+/** Las clases de la bajada: 1,75 desde lg (Divulgación), 1,25 (Circuitos) o 1,25 y a la vista en los teléfonos. */
+function claseDeLaBajada(justa, enCelular) {
+  if (!justa) return BAJADA_HERO_PAGINA
+  return enCelular ? BAJADA_HERO_PAGINA_JUSTA_CELULAR : BAJADA_HERO_PAGINA_JUSTA
+}
+
 /**
- * @param {{ id: string, titulo: string, bajada?: string | null, bajadaJusta?: boolean, imagen: { src: string, srcSet: string,
- *   sizes: string, ancho: number, alto: number, alt: string, posicion?: string, posicionMovil?: string } }} props
+ * @param {{ id: string, titulo: string, bajada?: string | null, bajadaJusta?: boolean, bajadaEnCelular?: boolean,
+ *   imagen: { src: string, srcSet: string, sizes: string, ancho: number, alto: number, alt: string, posicion?: string,
+ *     posicionMovil?: string } }} props
  *   id: el del h1 (lo nombra la sección con aria-labelledby); bajada: el texto debajo del h1 (opcional); bajadaJusta: la
  *   bajada con el interlineado de 1,25 desde lg (Circuitos y Recorrer San Juan; sin ella, 1,75: Divulgación);
+ *   bajadaEnCelular: con bajadaJusta, se ve también debajo de 32rem (Recorrer San Juan);
  *   imagen.posicion: el punto de interés de la foto como object-position ("50% 80%"; sin él, centrada);
  *   imagen.posicionMovil: el object-position debajo de 32rem, donde el título va abajo (sin él, el mismo)
  */
-export default function HeroPagina({ id, titulo, bajada = null, bajadaJusta = false, imagen }) {
+export default function HeroPagina({ id, titulo, bajada = null, bajadaJusta = false, bajadaEnCelular = false, imagen }) {
   return (
     <section aria-labelledby={id} className="relative">
       <div className={HERO}>
@@ -126,7 +141,7 @@ export default function HeroPagina({ id, titulo, bajada = null, bajadaJusta = fa
             <h1 id={id} className={`${TITULO_HERO_PAGINA} whitespace-pre-line`}>
               {titulo}
             </h1>
-            {bajada ? <p className={bajadaJusta ? BAJADA_HERO_PAGINA_JUSTA : BAJADA_HERO_PAGINA}>{bajada}</p> : null}
+            {bajada ? <p className={claseDeLaBajada(bajadaJusta, bajadaEnCelular)}>{bajada}</p> : null}
           </div>
         </div>
       </div>

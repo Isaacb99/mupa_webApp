@@ -733,15 +733,15 @@ export const visitas = {
         secundario: true,
       },
     ],
-    // 600x360 a 1440 (5:3). sizes: la mitad del contenido desde lg (600 a 1440 y más); de md a lg, todo el contenido; y
-    // debajo de md la foto va en una caja de 360 de alto, como en el cuadro de celular (354x360), que la recorta a los
-    // costados: se dibuja de 600 de ancho, o del ancho de la columna si es más.
+    // 600x360 a 1440 (5:3). sizes: la mitad del contenido desde lg (600 a 1440 y más); debajo, la foto va en una caja de
+    // 360 de alto (22,5rem), como en el cuadro de celular (354x360), que la recorta a los costados: se dibuja de 600 de
+    // ancho (37,5rem) aunque la columna mida menos, o del ancho de la columna si es más (de md a lg, media columna).
     imagen: {
       src: visitasAccesibilidad600,
       srcSet: `${visitasAccesibilidad600} 600w, ${visitasAccesibilidad900} 900w, ${visitasAccesibilidad1200} 1200w`,
       sizes:
-        '(min-width: 90rem) 600px, (min-width: 64rem) calc((100vw - 15rem) / 2), (min-width: 48rem) calc(100vw - 5rem), ' +
-        'max(calc(100vw - 3rem), 600px)',
+        '(min-width: 90rem) 600px, (min-width: 64rem) calc((100vw - 15rem) / 2), (min-width: 48rem) 37.5rem, ' +
+        'max(calc(100vw - 3rem), 37.5rem)',
       ancho: 1200,
       alto: 720,
       alt: 'Manos de un técnico puliendo con una herramienta rotativa la réplica de una garra de dinosaurio',

@@ -1,7 +1,8 @@
 // Tarifas (plan 3.2, 4.3 y 5.3): POST /administracion/api/tarifas, PUT /tarifas/:id y PUT /tarifas/orden. Solo
 // servidor y panel.
 // - nombre (obligatorio, hasta 80), gratuita, precio en pesos SIN centavos (entero; obligatorio si no es gratuita, y
-//   una gratuita se guarda sin precio), condición (hasta 160: "Con credencial") y visible (en el sitio).
+//   una gratuita se guarda sin precio), condición (hasta 160: "Con credencial") y visible (en el sitio). Una paga de $ 0
+//   no se guarda: el sitio la mostraba como "$ 0" en vez de "Gratis" (VPAN22-06, 28/12/2026).
 // - El orden no va acá: una tarifa nueva va al final y se reordena con PUT /tarifas/orden { ids }, con todas las
 //   tarifas en el orden nuevo (los botones Subir y Bajar del panel).
 import { opcional, siNo, textoLinea } from './campos.js'
@@ -12,6 +13,7 @@ export const TARIFAS_MAX = 50
 export const PRECIO_MAX = 99_999_999
 
 const MENSAJE_PRECIO = 'Escribí el precio en pesos, sin centavos (por ejemplo 3000).'
+export const MENSAJE_PRECIO_CERO = 'Si no se cobra, marcá la tarifa como «Gratuita». Si no, escribí el precio.'
 
 const precio = z
   .number({ error: MENSAJE_PRECIO })
@@ -30,6 +32,8 @@ const conReglas = (objeto) =>
           path: ['precio'],
           message: 'Escribí el precio, o marcá la tarifa como gratuita.',
         })
+      } else if (!t.gratuita && t.precio === 0) {
+        ctx.addIssue({ code: 'custom', path: ['precio'], message: MENSAJE_PRECIO_CERO })
       }
     })
     // Una gratuita no tiene precio.

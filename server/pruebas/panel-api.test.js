@@ -642,6 +642,41 @@ describe('la pantalla Visitas: solo lo que el sitio muestra (V2)', () => {
     assert.ok(fuente('Exposiciones.jsx').includes(`'${alDia}'`))
   })
 
+  // Lo que la prueba de guardarTarifa.js (abajo) no ve: que la pantalla lo use bien. Ocho cosas que se podían romper sin que
+  // fallara nada (REV1-01 de la re-verificación, 28/12/2026; la octava, en herramientas.test.js). Lee la fuente, con los
+  // espacios juntos.
+  test('las tarifas: la pantalla usa guardarTarifa.js y vuelve a pedir la lista cuando puede haber quedado vieja (REV1-01)', () => {
+    const tarifas = readFileSync(new URL('../../panel/src/pantallas/visitas/Tarifas.jsx', import.meta.url), 'utf8').replace(/\s+/g, ' ')
+    const tiene = (trozo, que) => assert.ok(tarifas.includes(trozo), que)
+    // Uno por diálogo abierto (useState): si se arma en cada envío, no recuerda el alta sin respuesta y la repite.
+    tiene('const [guardar] = useState(() => crearGuardado(api, { id: tarifa?.id ?? null, idsAntes }))', 'crearGuardado, una vez por diálogo')
+    tiene('const r = await envio.enviar(() => guardar(r0.datos))', 'el envío lo usa')
+    // Las que había al abrirlo: sin ellas, tomaría por la del alta una que ya estaba.
+    tiene('idsAntes={tarifas.map((t) => t.id)}', 'idsAntes')
+    // Sin respuesta, o la tarifa ya no existe: la lista queda en duda, y al cerrar el diálogo se vuelve a pedir.
+    tiene('if (r.ok) alGuardar(r.datos.tarifa, r.datos.lista) else if (quizasGuardo(r.error) || r.error?.status === 404) alDudar?.()', 'alDudar')
+    tiene('alDudar={() => { listaDudosa.current = true }}', 'listaDudosa')
+    tiene(
+      'const t = editando setEditando(null) if (!listaDudosa.current) return listaDudosa.current = false ' +
+        "const lista = await recargar() if (t !== 'nueva') enfocarSiNoEsta(t, lista) }",
+      'cerrarFormulario vuelve a pedir la lista',
+    )
+    assert.equal(tarifas.split('={cerrarFormulario}').length - 1, 2, 'Cancelar y Escape cierran igual')
+    // Si la tarifa ya no está, su botón tampoco: el foco va a "Agregar una tarifa".
+    tiene('if (lista && !lista.some((x) => x.id === t.id)) setFoco(`${PREFIJO}agregar`)', 'enfocarSiNoEsta')
+    // El lector escucha el "quedó" en la región de abajo; a la vista está en la tarjeta, o ahí si la tarifa ya no está.
+    tiene(
+      "{resultado?.tipo === 'ok' ? <span className={enSuTarjeta ? 'sr-only' : undefined}>{resultado.texto}</span> : null} </p>",
+      'la región del "quedó"',
+    )
+    tiene(
+      "{resultado?.tipo === 'error' && !enSuTarjeta ? ( <div ref={aviso}> <Aviso tipo=\"error\">{resultado.texto}</Aviso> </div> ) : null}",
+      'el error de una tarifa que ya no está',
+    )
+    // Ocultar o mostrar una de $ 0 de antes del 28/12/2026: el mensaje del precio, no "Revisá los datos.".
+    tiene('fallo(t, err?.campos?.precio ?? err?.message ?? (visible ?', 'el mensaje del precio')
+  })
+
   test('guardar una tarifa cuya alta quedó sin respuesta: no se repite, y lo que se corrigió mientras tanto se guarda (VPAN22-03)', async () => {
     const sinConexion = () => new ErrorApi(0, SIN_CONEXION)
     // Una API falsa con su lista. perder: el próximo pedido que guarda llega ('despues') o no ('antes'), pero su respuesta se pierde.

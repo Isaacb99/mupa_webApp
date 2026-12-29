@@ -14,9 +14,10 @@ import { marcaActual, seccionesDelSitio } from './navegacion.js'
 //   museo (estado.museo.redes; si no hay, nada), en Roboto Mono 14 gris. Desde lg van en una fila si entran (con las nueve
 //   secciones y tres redes, desde ~1405 px); si no, las redes pasan enteras al renglón de abajo, contra el borde derecho
 //   (lg:flex-wrap y lg:ml-auto: hasta el cierre de E6.3 las dos listas se achicaban a la vez, iban en dos renglones cada
-//   una y las redes terminaban antes del borde, BDIS-01 del barrido de diseño, 09/11/2026). De lg a xl, 12 entre las
-//   secciones y no 24: con 24 las nueve miden 948 y hasta 1108 px de ventana «Contacto» quedaba solo en un segundo
-//   renglón (V22D-01 de la verificación, 28/12/2026). Andan sin JavaScript (el botón del menú de debajo de xl no se ve
+//   una y las redes terminaban antes del borde, BDIS-01 del barrido de diseño, 09/11/2026). De lg a 70rem (1120 px), 12
+//   entre las secciones y no 24: con 24 las nueve miden 948 y hasta 1108 px de ventana «Contacto» quedaba solo en un
+//   segundo renglón (V22D-01 de la verificación, 28/12/2026). Hasta ese día los 12 seguían hasta xl y costaba ver dónde
+//   termina cada enlace (REV1-02, pedido del desarrollador). Andan sin JavaScript (el botón del menú de debajo de xl no se ve
 //   sin él) y antes de que cargue, cuando ese botón todavía no abre nada (A11Y-03 de la verificación de E4). Sin
 //   dirección, horario, teléfono ni correo: los muestran Visitas y Contacto.
 // - Debajo de lg, el pie del cuadro de celular (Figma "Web Mobile", 3108:17538, 10/11/2026): una columna con 16 entre
@@ -49,8 +50,8 @@ const ENLACE_ACTUAL = `${ENLACE_BASE} text-paper underline decoration-naranja de
 // Las dos listas: debajo de md, dos columnas de 6,5rem como mínimo (si no entran, una: ver arriba); desde md, en
 // renglones.
 const LISTA = 'grid grid-cols-[repeat(auto-fit,minmax(max(6.5rem,calc(50%_-_0.8rem)),1fr))] gap-x-6 md:flex md:flex-wrap'
-// La de las secciones, más junta de lg a xl: así las nueve entran en un renglón desde 1024 px.
-const LISTA_SECCIONES = `${LISTA} lg:gap-x-3 xl:gap-x-6`
+// La de las secciones, más junta de lg a 70rem: así las nueve entran en un renglón desde 1024 px.
+const LISTA_SECCIONES = `${LISTA} lg:max-[70rem]:gap-x-3`
 
 /**
  * @param {{ museo: object | null | undefined, ruta?: string | null, anio?: number | null }} props  museo: estado.museo

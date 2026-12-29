@@ -148,18 +148,31 @@ export const TITULO_HERO_PAGINA =
  * px). A 16 del h1 (en la Home, a 32) y en una caja de 840 (la del h1, con bajada, mide 932). Circuitos (Figma
  * 2860:5939, dos renglones) y Recorrer San Juan (3768:687, uno) la tienen en 32/40: BAJADA_HERO_PAGINA_JUSTA, la misma
  * con el interlineado de 1,25 desde lg (HeroPagina, prop bajadaJusta).
- * Debajo de 32rem (los teléfonos) no se dibuja: los cuadros de celular de las tres páginas (3774:11711, 3774:12087 y
- * 3768:1009, 22/12/2026) dejan el título solo. Va con display none, así que ahí tampoco la lee el lector de pantalla.
- * Desde el 10/11 hasta ese día iba en 16/24, y la de Divulgación en una columna de 320 y balanceada (VREN-01 y RV-01).
+ * Debajo de 32rem (los teléfonos), la de Divulgación y la de Circuitos no se dibujan: los cuadros de celular de las tres
+ * páginas (3774:11711, 3774:12087 y 3768:1009, 22/12/2026) dejan el título solo. Van con display none, así que ahí tampoco
+ * las lee el lector de pantalla. Desde el 10/11 hasta ese día iban en 16/24, y la de Divulgación en una columna de 320 y
+ * balanceada (VREN-01 y RV-01). La de Recorrer San Juan sí se ve, otra vez en 16/24, la de la Home de celular
+ * (BAJADA_HERO_PAGINA_JUSTA_CELULAR; HeroPagina, prop bajadaEnCelular): es la única frase que explica la página (pedido del
+ * desarrollador, 28/12/2026; desvío del cuadro a confirmar con la diseñadora).
  */
-const bajadaHero = (interlineado) =>
-  'mx-auto mt-4 max-w-none max-[32rem]:hidden text-center text-[2rem] leading-normal font-normal text-paper ' +
+const bajadaHero = (interlineado, celular = 'max-[32rem]:hidden') =>
+  'mx-auto mt-4 max-w-none ' + celular + ' text-center text-[2rem] leading-normal font-normal text-paper ' +
   '[text-shadow:0_0_1rem_rgb(0_0_0/0.25),0_0_0.125em_rgb(1_1_1/0.9),0_0_0.25em_rgb(1_1_1/0.8),0_0_0.5em_rgb(1_1_1/0.5)] ' +
   'lg:max-w-[52.5rem] ' + interlineado
 /** Divulgación: 32/56 desde lg. */
 export const BAJADA_HERO_PAGINA = bajadaHero('lg:leading-[1.75]')
-/** Circuitos y Recorrer San Juan: 32/40 desde lg. */
+/** Circuitos: 32/40 desde lg. */
 export const BAJADA_HERO_PAGINA_JUSTA = bajadaHero('lg:leading-[1.25]')
+/**
+ * Recorrer San Juan: la misma, y en los teléfonos 16/24 en vez de escondida. Ahí, con letra chica (pide 4,5:1), lleva el
+ * halo más fuerte de la bajada de la Home en las tablets (HeroHome.jsx): cae sobre el pasto y el público de la foto, y con
+ * el de siempre el 2 % del borde de sus letras quedaba por debajo; con este, el 0,7 %.
+ */
+export const BAJADA_HERO_PAGINA_JUSTA_CELULAR = bajadaHero(
+  'lg:leading-[1.25]',
+  'max-[32rem]:text-base ' +
+    'max-[32rem]:[text-shadow:0_0_1rem_rgb(0_0_0/0.25),0_0_0.125em_rgb(1_1_1),0_0_0.25em_rgb(1_1_1/0.9),0_0_0.5em_rgb(1_1_1/0.7),0_0_0.75em_rgb(1_1_1/0.5)]',
+)
 
 /*
  * Los párrafos llevan text-wrap: pretty (text-pretty): el navegador evita que el último renglón quede con una sola

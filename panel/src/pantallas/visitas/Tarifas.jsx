@@ -307,7 +307,8 @@ export function Tarifas({ tarifas: iniciales, alCambiarSucio }) {
     } catch (err) {
       const lista = err?.status === 404 ? await recargar() : null
       setBorrando(null)
-      fallo(t, err?.message ?? (visible ? 'No se pudo mostrar la tarifa.' : 'No se pudo ocultar la tarifa.'))
+      // Una de $ 0 cargada antes del 28/12/2026 ya no se guarda así: el mensaje del precio dice qué hacer.
+      fallo(t, err?.campos?.precio ?? err?.message ?? (visible ? 'No se pudo mostrar la tarifa.' : 'No se pudo ocultar la tarifa.'))
       enfocarSiNoEsta(t, lista)
     } finally {
       setOcupado(false)

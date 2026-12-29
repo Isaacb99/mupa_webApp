@@ -23,13 +23,16 @@ import { TITULO_HERO } from './tablero.js'
 //   flujo, y sube con un margen negativo de su propio alto (2,5 veces su letra: 80 a 1440) sobre el aire que el texto
 //   le deja abajo (su alto más 24 px). Si la franja crece (dos renglones), empuja lo que sigue; nunca tapa la bajada.
 // - La franja de accesos (D11), de 80 de alto, apoyada en el borde de abajo del hero, en el ancho del contenido (80 a
-//   1360): "Planificá tu visita" (celeste) ocupa lo que queda, como en el auto layout del tablero (FILL: 1080 a 1440), y
-//   "Tickets" (bordó) mide 200 (FIXED); sin la compra activa, la visita sola, a todo el ancho. Texto Regular 32/56
-//   blanco centrado (3:1 o más sobre los fondos: texto grande, que nunca baja de 24 px; A11Y-08: sobre el naranja de
-//   "Tickets" de debajo de lg da 3,3:1). "Tickets" es la compra externa del panel (sin la compra activa no se dibuja;
-//   data-entradas: la mide la analítica con origen "home"). Si no queda ninguna, no hay franja. Foco, paso del puntero:
-//   no están en el tablero; contorno blanco por dentro (las cajas van pegadas) y subrayado. Desde lg el padding va en em
-//   de la letra de la franja (1em y 0,375em) y "Tickets" mide 12,5rem (200).
+//   1360): "Tickets" (bordó) primero y "Planificá tu visita" (celeste), cada una con la mitad (640 a 1440); sin la compra
+//   activa, la visita sola, a todo el ancho. Así la dibuja la diseñadora en todos los cuadros vigentes (Figma 3774:5029 y
+//   la portada suelta 3766:3500: "Tickets" a la izquierda y las cajas del mismo ancho), y así va desde el 28/12/2026
+//   (VDE-01, pedido del desarrollador); hasta entonces iba como el primer tablero, con la visita a la izquierda (1080) y
+//   "Tickets" de 200. El orden es el del HTML, el mismo en todos los anchos: también para el foco y el lector de
+//   pantalla. Texto Regular 32/56 blanco centrado (3:1 o más sobre los fondos: texto grande, que nunca baja de 24 px;
+//   A11Y-08: sobre el naranja de "Tickets" de debajo de lg da 3,3:1). "Tickets" es la compra externa del panel (sin la
+//   compra activa no se dibuja; data-entradas: la mide la analítica con origen "home"). Si no queda ninguna, no hay
+//   franja. Foco, paso del puntero: no están en el tablero; contorno blanco por dentro (las cajas van pegadas) y
+//   subrayado. Desde lg el padding va en em de la letra de la franja (1em y 0,375em).
 // - Sin "Recursos educativos" desde el 21/12/2026 (decisión del desarrollador, en el chat): la versión nueva de
 //   Educación de Figma (sección "Web" 3722:744, frame 3722:3542) deja solo el hero y "Visitas Escolares", y la sección a
 //   la que llevaba (/educacion#educacion-recursos, desde el 16/11/2026: T6 de la tanda 1; desde el 06/11/2026, a la
@@ -82,9 +85,9 @@ import { TITULO_HERO } from './tablero.js'
 //     se puso porque a 32 «Recursos educativos» no entraba en 320; «Planificá tu visita» y "Tickets" sí entran a 32 en
 //     un renglón a 320, medido el 21/12/2026, y quedó como estaba: subirla es a decidir), con el orden y los colores
 //     del cuadro de celular: "Tickets" en naranja primero y la visita en celeste ("Aula Virtual" y "Tienda Online", las
-//     otras dos del cuadro, no van: ver arriba; "Tienda virtual" ya no iba, M2). El orden cambia solo a la vista (en el
-//     <li> de "Tickets"): en el HTML, para el foco y para el lector de pantalla sigue siendo el de escritorio. Y de
-//     32rem a lg, lo mismo con el texto de 64 y 32, que pasa la reserva y hace crecer el hero (sin cuadro: las tablets).
+//     otras dos del cuadro, no van: ver arriba; "Tienda virtual" ya no iba, M2). Hasta el 28/12/2026 el orden cambiaba
+//     solo a la vista, y para el foco y el lector "Tickets" iba segundo (VDE-02). Y de 32rem a lg, lo mismo con el texto
+//     de 64 y 32, que pasa la reserva y hace crecer el hero (sin cuadro: las tablets).
 // - z-10: las piedritas de "El MuPa en imágenes" (GaleriaHome.jsx) suben 87 px por encima de su sección; sin el carrusel
 //   de Novedades en el medio ya no suben (pegadaAlHero, PAN-03), pero si algo de la galería llegara a tocar el hero,
 //   queda detrás y no encima de la franja.
@@ -112,9 +115,8 @@ const HALO_H1_TABLET =
   'min-[32rem]:max-lg:[text-shadow:0_0_1rem_rgb(0_0_0/0.25),0_0_0.25rem_rgb(1_1_1/0.95),0_0_0.5rem_rgb(1_1_1/0.8),0_0_0.75rem_rgb(1_1_1/0.5)]'
 // La franja: 2rem (32) con el interlineado de 1,75 (56) desde 22,5rem y 1,5rem (24) debajo; debajo de lg, cajas de 64
 // (el interlineado más 4 de padding arriba y abajo); desde lg, 80 de alto (el padding de 0,375em arriba y abajo).
+// Las cajas, iguales: con dos, la mitad del contenido cada una; con una, todo.
 const CAJA = 'flex min-w-0 lg:flex-1'
-// "Tickets": primera a la vista debajo de lg; desde lg, en su lugar, de 200.
-const CAJA_ENTRADAS = 'flex min-w-0 max-lg:order-first lg:w-[12.5rem] lg:shrink-0'
 const ACCESO =
   'flex min-h-16 w-full items-center justify-center px-6 py-1 text-center font-display text-2xl leading-[1.75] ' +
   'font-normal text-blanco wrap-break-word decoration-1 underline-offset-[0.2em] hover:underline ' +
@@ -134,18 +136,17 @@ export default function HeroHome({ compra }) {
   const visita = seccionDe('visitas')
   // Sin "Recursos educativos", "Aula Virtual" ni "Tienda Online" (21/12/2026: ver arriba).
   const accesos = [
-    visita ? { clave: 'visita', href: visita.ruta, texto: home.accesos.visita, caja: CAJA, fondo: FONDO_VISITA } : null,
     compra
       ? {
           clave: 'entradas',
           href: compra.url,
           texto: navegacion.entradas,
-          caja: CAJA_ENTRADAS,
           fondo: FONDO_ENTRADAS,
           // El clic lo mide la analítica (clic_entradas, con origen "home": src/analitica.js).
           extra: { 'data-entradas': '' },
         }
       : null,
+    visita ? { clave: 'visita', href: visita.ruta, texto: home.accesos.visita, fondo: FONDO_VISITA } : null,
   ].filter(Boolean)
   const conFranja = accesos.length > 0
 
@@ -200,7 +201,7 @@ export default function HeroHome({ compra }) {
         <nav aria-label={home.accesos.etiqueta} className="relative lg:-mt-[5rem]">
           <ul className="mx-auto flex max-w-tablero flex-col lg:flex-row lg:px-20">
             {accesos.map((a) => (
-              <li key={a.clave} className={a.caja}>
+              <li key={a.clave} className={CAJA}>
                 <a href={a.href} {...a.extra} className={`${ACCESO} ${a.fondo}`}>
                   {a.texto}
                 </a>

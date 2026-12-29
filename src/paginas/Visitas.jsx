@@ -54,7 +54,7 @@ import { contacto, visitas } from '../content.js'
 //    server/paginas.js, cargarVisitas, con el precio ya como texto); una gratuita dice "Gratis" y la condición va debajo
 //    del precio. Sin ninguna, la sección no se dibuja (plan 6.1): el "Valor a confirmar" del cuadro no se publica. Entran
 //    las que haya (hasta 50): cuatro columnas desde xl, dos de md a xl y una debajo.
-// 5. "Antes de venir / Servicios, normas y transporte": tres tarjetas fijas (RE2, relleno).
+// 5. "Antes de venir / Servicios, normas y transporte": tres tarjetas fijas (RE2, relleno), en tres columnas desde md.
 // 6. "Información práctica / Cómo llegar": las tarjetas Dirección, Horarios y Contacto y el mapa.
 //    - Los datos son los que carga el museo en el panel y ya vienen en estado.museo (datosMuseo.js): la dirección en
 //      renglones; el horario resumido (compartido/horarios.js: los días con las mismas franjas juntos, los cerrados al
@@ -76,6 +76,9 @@ import { contacto, visitas } from '../content.js'
 //      "Abrir en Google Maps", sale con ese enlace solo (desvío de V6, anotado en CLAUDE.md).
 // 7. "Museo accesible / Un museo para descubrir todos los días" (siempre: sus textos son del tablero): el texto y la foto
 //    (600x360 con esquinas de 16 a 1440; 354x360, recortada a los costados, a 402) y las cuatro tarjetas de recursos.
+//    - De md a lg, el texto y la foto lado a lado, con la foto de 360 de alto como en el celular: la regla de los bloques
+//      de texto y foto (BloqueTextoFoto.jsx). Hasta el 28/12/2026 esto y las tres tarjetas de servicios iban ahí en una
+//      columna (V22D-03 de la verificación, pedido del desarrollador; no hay cuadro de tablet).
 //    - El texto es el texto con formato "Accesibilidad" del panel (estado.datos.accesibilidad), con el párrafo del tablero
 //      (Regular 18/30 en crema); si el museo no lo cargó, los dos párrafos del tablero (content.js), el segundo en gris
 //      como en el tablero (V4). El del panel va todo en crema: el editor no tiene "texto secundario" (desvío a confirmar
@@ -96,8 +99,10 @@ import { contacto, visitas } from '../content.js'
 // - Los rótulos de las secciones van en mayúsculas, como los del resto del sitio (el cuadro trae sin ellas los de las
 //   cuatro secciones nuevas).
 // - Las fotos que no son del primer pantallazo (la de accesibilidad) van lazy; la del hero es el LCP.
-// - Al imprimir, los textos en crema con transparencia van en gris (print:text-muted) y ninguna tarjeta con borde ni fila
-//   de los cupos se parte entre dos hojas (break-inside-avoid): tablero.js, TARJETA_BORDE (V22D-02).
+// - Al imprimir, los textos en crema de las tarjetas y de los cupos van en gris (print:text-muted: los que llevan
+//   transparencia quedaban casi invisibles, V22D-02, y los demás, los títulos y el precio, más claros que ellos,
+//   REV1-03) y ninguna tarjeta con borde ni fila de los cupos se parte entre dos hojas (break-inside-avoid): tablero.js,
+//   TARJETA_BORDE.
 // Encabezados: el h1 del hero, un h2 por sección y un h3 por tarjeta. Los subtítulos del texto del panel van en h3
 // (nivelSubtitulo), debajo del h2 de su sección. La tabla no lleva ninguno: cada fila tiene su día de encabezado.
 // Lo que sigue sin mostrarse (V1): el aviso general, la nota de las tarifas, la de los horarios, el horario de la semana
@@ -117,7 +122,7 @@ const ICONOS = { fisica: Accesibilidad, visual: Ojo, auditiva: Oreja, neurodiver
 // "Planificá tu visita": dos tarjetas de 620 con 40 entre sí a 1440. El botón, siempre abajo de su tarjeta.
 const LISTA_ENTRADAS = 'mt-8 grid gap-6 md:mt-12 md:grid-cols-2 md:gap-8 lg:gap-10'
 const TARJETA_ENTRADA = `${TARJETA_BORDE} gap-5 p-6 lg:p-10`
-const TITULO_ENTRADA = 'text-2xl leading-[1.875rem] font-normal text-paper lg:text-[2rem] lg:leading-10'
+const TITULO_ENTRADA = 'text-2xl leading-[1.875rem] font-normal text-paper lg:text-[2rem] lg:leading-10 print:text-muted'
 const TEXTO_ENTRADA = 'text-base leading-5 font-normal text-paper/75 text-pretty print:text-muted'
 
 // "Cuándo visitar": la tabla desde md y las tarjetas debajo (los anchos de columna incluyen los 24 de separación).
@@ -136,16 +141,19 @@ const DIA =
   'font-mono text-xs leading-4 font-medium text-paper/60 uppercase md:py-5 md:pr-6 md:align-top md:font-body ' +
   'md:text-base md:leading-5 md:font-normal md:text-paper/80 md:normal-case print:text-muted'
 const FRANJA = 'text-base leading-5 font-normal text-paper/80 text-pretty md:py-5 md:pr-6 md:align-top print:text-muted'
-const MODALIDAD = 'text-lg leading-[1.4375rem] font-extrabold text-paper md:py-5 md:align-top md:font-normal'
+const MODALIDAD = 'text-lg leading-[1.4375rem] font-extrabold text-paper md:py-5 md:align-top md:font-normal print:text-muted'
 const DETALLE = 'text-[0.9375rem] leading-[1.1875rem] font-normal text-paper/75 text-pretty md:hidden print:text-muted'
 
-// "Cuadro tarifario" y "Servicios, normas y transporte": la misma tarjeta, en cuatro columnas de 296 y en tres de 405.
-// Lo que carga el museo se parte si una palabra no entra.
+// "Cuadro tarifario" y "Servicios, normas y transporte": la misma tarjeta, en cuatro columnas de 296 y en tres de 405 (la
+// de servicios, con el padding del celular hasta lg: a 768 cada una mide 219). Lo que carga el museo se parte si una
+// palabra no entra.
 const LISTA_TARIFAS = 'mt-8 grid gap-4 md:mt-12 md:grid-cols-2 md:gap-8 xl:grid-cols-4'
-const LISTA_SERVICIOS = 'mt-8 grid gap-4 md:mt-12 lg:grid-cols-3 lg:gap-8'
+const LISTA_SERVICIOS = 'mt-8 grid gap-4 md:mt-12 md:grid-cols-3 lg:gap-8'
 const TARJETA_DATO = `${TARJETA_BORDE} gap-3 p-5 md:p-8`
-const TITULO_DATO = 'text-xl leading-[1.5625rem] font-normal text-paper wrap-anywhere md:text-2xl md:leading-[1.875rem]'
-const PRECIO = 'text-base leading-5 font-normal text-paper wrap-anywhere'
+const TARJETA_SERVICIO = `${TARJETA_BORDE} gap-3 p-5 lg:p-8`
+const TITULO_DATO =
+  'text-xl leading-[1.5625rem] font-normal text-paper wrap-anywhere md:text-2xl md:leading-[1.875rem] print:text-muted'
+const PRECIO = 'text-base leading-5 font-normal text-paper wrap-anywhere print:text-muted'
 const CONDICION = 'text-base leading-5 font-normal text-paper/75 wrap-anywhere text-pretty print:text-muted'
 const A_CONFIRMAR = 'text-base leading-5 font-normal text-paper/60 print:text-muted'
 
@@ -154,8 +162,8 @@ const LISTA_INFO = 'mt-8 grid gap-6 md:mt-12 md:gap-10 lg:grid-cols-3'
 const TARJETA_INFO =
   'flex min-w-0 flex-col gap-5 p-6 min-[22.5rem]:p-10 md:scroll-mt-6 md:p-0 lg:px-6 lg:py-10 xl:px-10'
 const MAPA = 'block h-[16.25rem] w-full rounded-2xl border-0 bg-ink-soft md:h-[25rem]'
-const TEXTO_Y_FOTO = 'mt-8 grid gap-6 md:mt-12 md:gap-8 lg:grid-cols-2 lg:gap-x-20'
-const FOTO_ACCESIBLE = 'block h-[22.5rem] w-full rounded-2xl object-cover md:aspect-[5/3] md:h-auto'
+const TEXTO_Y_FOTO = 'mt-8 grid gap-6 md:mt-12 md:grid-cols-2 md:gap-8 lg:gap-x-20'
+const FOTO_ACCESIBLE = 'block h-[22.5rem] w-full rounded-2xl object-cover lg:aspect-[5/3] lg:h-auto'
 const LISTA_RECURSOS = 'mt-8 grid gap-6 md:mt-12 md:grid-cols-2 md:gap-8 xl:grid-cols-4'
 const RECURSO = 'flex min-w-0 flex-col gap-5 p-6 min-[22.5rem]:p-8 md:p-0 lg:p-8'
 
@@ -307,7 +315,7 @@ export default function Visitas({ estado }) {
       <Seccion className={SECCION_CUADRO} id="visitas-servicios" rotulo={s.rotulo} titulo={s.titulo}>
         <ul className={LISTA_SERVICIOS}>
           {s.tarjetas.map((tarjeta) => (
-            <li key={tarjeta.titulo} className={TARJETA_DATO}>
+            <li key={tarjeta.titulo} className={TARJETA_SERVICIO}>
               <p className={ROTULO_TARJETA_BORDE}>{s.categoria}</p>
               <h3 className={TITULO_DATO}>{tarjeta.titulo}</h3>
               <p className={A_CONFIRMAR}>{tarjeta.texto}</p>

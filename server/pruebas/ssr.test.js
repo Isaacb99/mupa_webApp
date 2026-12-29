@@ -1395,6 +1395,7 @@ describe('sin base', () => {
       { id: 1, nombre: 'Gratuita con precio viejo', gratuita: true, precio: 500, condicion: null },
       { id: 2, nombre: 'Sin precio', gratuita: false, precio: null, condicion: undefined },
       { id: 3, nombre: 'Cara', gratuita: false, precio: 99999999, condicion: 'Con documento' },
+      // El panel ya no la guarda (28/12/2026): una de $ 0 solo puede ser de antes.
       { id: 4, nombre: 'Cero', gratuita: false, precio: 0, condicion: null },
     ]
     assert.deepEqual((await cargarVisitas({ museo: museo({ museo: { ...MUSEO_VACIO, tarifas: raras }, alDia: true }) })).tarifas, [

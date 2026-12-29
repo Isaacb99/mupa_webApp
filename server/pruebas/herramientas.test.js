@@ -223,6 +223,16 @@ function problemasDeLaGuarda({ marcas, contenido, deEjemplo }) {
   return problemas
 }
 
+// Dónde se arregla cada marca (REV1-01 de la re-verificación de los ajustes de la reunión, 28/12/2026): las de ejemplo las
+// carga el panel y las demás están escritas en src/content.js. rutas-check las separa con SIN_DISTINGUIR_MAYUSCULAS.
+test('rutas-check: «Contenido a confirmar» manda a src/content.js, y solo lo que empieza con «EJEMPLO ·» o «PRUEBA ·», al panel', () => {
+  const codigo = readFileSync(join(TOOLS, 'rutas-check.mjs'), 'utf8')
+  assert.match(codigo, /\n    const deEjemplo = \(marca\) => SIN_DISTINGUIR_MAYUSCULAS\.has\(marca\)\n/)
+  assert.match(codigo, /\nconst SIN_DISTINGUIR_MAYUSCULAS = new Set\(\['EJEMPLO ·', 'PRUEBA ·'\]\)\n/)
+  assert.match(codigo, /\n    if \(\[\.\.\.halladas\]\.some\(\(marca\) => !deEjemplo\(marca\)\)\) \{\n      info\.push\('relleno: los huecos [^\n]*src\/content\.js/)
+  assert.match(codigo, /\n    if \(\[\.\.\.halladas\]\.some\(deEjemplo\)\) \{\n      info\.push\('relleno: lo que empieza con [^\n]* en el panel /)
+})
+
 test('el control de la guarda del relleno: un hueco sin marca o una constante de ejemplo cambiada la hacen fallar (VH-06)', () => {
   const marcas = ['[—]', '[Rol]', 'EJEMPLO ·']
   const deEjemplo = { 'server/museo.js': "const EJEMPLO = 'EJEMPLO · '\n" }

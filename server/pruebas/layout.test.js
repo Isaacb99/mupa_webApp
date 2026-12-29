@@ -941,7 +941,7 @@ describe('Layout, header, menú y pie (sin base)', () => {
     const grilla = (id) => [...seccion(main, id).matchAll(/<ul class="([^"]*\bgrid\b[^"]*)"/g)].map((m) => m[1])
     assert.deepEqual(grilla('visitas-entradas'), ['mt-8 grid gap-6 md:mt-12 md:grid-cols-2 md:gap-8 lg:gap-10'])
     assert.deepEqual(grilla('visitas-tarifas'), ['mt-8 grid gap-4 md:mt-12 md:grid-cols-2 md:gap-8 xl:grid-cols-4'])
-    assert.deepEqual(grilla('visitas-servicios'), ['mt-8 grid gap-4 md:mt-12 lg:grid-cols-3 lg:gap-8'])
+    assert.deepEqual(grilla('visitas-servicios'), ['mt-8 grid gap-4 md:mt-12 md:grid-cols-3 lg:gap-8'])
     assert.deepEqual(grilla('visitas-practica'), ['mt-8 grid gap-6 md:mt-12 md:gap-10 lg:grid-cols-3'])
     assert.deepEqual(grilla('visitas-accesible'), ['mt-8 grid gap-6 md:mt-12 md:grid-cols-2 md:gap-8 xl:grid-cols-4'])
 
@@ -951,6 +951,13 @@ describe('Layout, header, menú y pie (sin base)', () => {
     const conTransparencia = clases.filter((c) => c.some((x) => /(^|:)text-paper\/\d+$/.test(x)))
     assert.ok(conTransparencia.length > 30, String(conTransparencia.length))
     for (const c of conTransparencia) assert.ok(c.includes('print:text-muted'), c.join(' '))
+    // Y los títulos, el precio y la modalidad, en crema plena, también en gris: si no, salían más claros que lo secundario
+    // (REV1-03, 28/12/2026). Todo lo que no es un rótulo (en mono) de las cuatro primeras partes.
+    for (const [id, cuantos] of [['visitas-entradas', 2 * 2], ['visitas-cupos', 7 * 3], ['visitas-tarifas', 1 + 1], ['visitas-servicios', 3 * 2]]) {
+      const textos = [...seccion(main, id).matchAll(/<(?:h3|td|p)\b[^>]*\bclass="([^"]*)"/g)].map((m) => m[1].split(' ')).filter((c) => !c.includes('font-mono'))
+      assert.ok(textos.length >= cuantos, `${id}: ${textos.length}`)
+      for (const c of textos) assert.ok(c.includes('print:text-muted'), `${id}: ${c.join(' ')}`)
+    }
     const conBorde = clases.filter((c) => c.includes('rounded-2xl') && c.includes('border-paper/25'))
     assert.equal(conBorde.length, 2 + 7 + 1 + 3)
     for (const c of conBorde) assert.ok(c.includes('break-inside-avoid'), c.join(' '))
@@ -967,6 +974,11 @@ describe('Layout, header, menú y pie (sin base)', () => {
     const [fotoAccesible] = accesible.match(/<img [^>]*>/g)
     assert.match(fotoAccesible, /loading="lazy"/)
     assert.ok(fotoAccesible.includes(`alt="${v.accesible.imagen.alt}"`))
+    // El texto y la foto, lado a lado desde md (28/12/2026, V22D-03), como un bloque de texto y foto; la foto, de 360 de
+    // alto hasta lg, y su sizes con lo que se dibuja en cada tramo (600 de ancho aunque la columna mida menos).
+    assert.ok(accesible.includes('<div class="mt-8 grid gap-6 md:mt-12 md:grid-cols-2 md:gap-8 lg:gap-x-20">'))
+    assert.ok(fotoAccesible.includes('class="block h-[22.5rem] w-full rounded-2xl object-cover lg:aspect-[5/3] lg:h-auto"'))
+    assert.ok(fotoAccesible.includes('sizes="(min-width: 90rem) 600px, (min-width: 64rem) calc((100vw - 15rem) / 2), (min-width: 48rem) 37.5rem, max(calc(100vw - 3rem), 37.5rem)"'))
     assert.deepEqual(titulosH3(accesible), v.accesible.tarjetas.map((t) => t.titulo))
     for (const t of v.accesible.tarjetas) assert.ok(accesible.includes(`>${t.texto}</p>`), t.titulo)
 
@@ -1148,7 +1160,7 @@ describe('Layout, header, menú y pie (sin base)', () => {
     assert.match(igual, /<h3 class="[^"]* wrap-anywhere [^"]*">Tarifa 2<\/h3>/)
     assert.ok(rara.includes('>&lt;b&gt;Grupos&lt;/b&gt; &amp; escuelas</h3>'))
     // El precio va en crema pleno: con el 50 % del cuadro daba 4,36:1 (contraste).
-    assert.match(gratis, /<p class="text-base leading-5 font-normal text-paper wrap-anywhere">Gratis<\/p>/)
+    assert.match(gratis, /<p class="text-base leading-5 font-normal text-paper wrap-anywhere print:text-muted">Gratis<\/p>/)
   })
 
   test('Visitas, "Servicios, normas y transporte": tres tarjetas fijas, con "Contenido a confirmar" (RE2, relleno)', () => {
@@ -1157,6 +1169,8 @@ describe('Layout, header, menú y pie (sin base)', () => {
     assert.deepEqual(titulosH3(html), ['Servicios del edificio', 'Normas de convivencia', 'Transporte público'])
     assert.equal(cuantas(html, `>${servicios.categoria}</p><h3 `), 3)
     assert.equal(cuantas(html, '>Contenido a confirmar</p></li>'), 3)
+    // En tres columnas desde md (28/12/2026, V22D-03), con el padding del celular hasta lg: a 768 cada una mide 219.
+    assert.equal(cuantas(html, '<li class="flex min-w-0 break-inside-avoid flex-col rounded-2xl border border-paper/25 gap-3 p-5 lg:p-8">'), 3)
     // Al 60 % (5,96:1) y no al 50 % del cuadro (4,36:1).
     assert.equal(cuantas(html, '<p class="text-base leading-5 font-normal text-paper/60 print:text-muted">Contenido a confirmar</p>'), 3)
     // Fijas: lo que haya cargado el museo en "Cómo llegar" y en las normas no entra acá.
@@ -1654,8 +1668,8 @@ describe('Layout, header, menú y pie (sin base)', () => {
     // El texto de cada enlace, con los espacios juntos.
     const enlaces = (html) => [...franja(html).matchAll(/<a href="([^"]*)"([^>]*)>([^<]*)<\/a>/g)].map((m) => [m[1], m[3].replace(/\s+/g, ' ')])
     // Los fondos de cada caja (toda clase de fondo, con o sin variante, en su orden) y la clase de su <li>: los del
-    // tablero desde lg y, debajo, los del cuadro de celular (O3), que pone "Tickets" primero y en naranja (en el
-    // tablero, bordó). Se comparan enteros: buscar "bg-naranja" a secas lo encontraría también dentro de la clase de lg.
+    // tablero desde lg y, debajo, los del cuadro de celular (O3), con "Tickets" en naranja (en el tablero, bordó). Se
+    // comparan enteros: buscar "bg-naranja" a secas lo encontraría también dentro de la clase de lg.
     const cajas = (html) =>
       [...franja(html).matchAll(/<li class="([^"]*)"><a href="([^"]*)"[^>]*class="([^"]*)"/g)].map((m) => ({
         href: m[2],
@@ -1664,7 +1678,6 @@ describe('Layout, header, menú y pie (sin base)', () => {
         clases: m[3].split(' '),
       }))
     const CAJA = 'flex min-w-0 lg:flex-1'
-    const CAJA_ENTRADAS = 'flex min-w-0 max-lg:order-first lg:w-[12.5rem] lg:shrink-0'
     // Lo que no va nunca en la franja: "Recursos educativos" (del 06/11 al 21/12/2026, a Educación: su sección ya no
     // existe, decisión del desarrollador del 21/12/2026), los dos textos nuevos del cuadro de celular ("Aula Virtual" y
     // "Tienda Online", Figma 3108:18893 y 3108:18895: no tienen adónde llevar), "Tienda virtual" (M2), ningún enlace a
@@ -1694,25 +1707,24 @@ describe('Layout, header, menú y pie (sin base)', () => {
     assert.deepEqual(enlaces(html), [['/visitas', accesos.visita]])
     assert.deepEqual(cajas(html).map(({ href, li, fondos }) => [href, li, fondos]), [['/visitas', CAJA, ['bg-celeste']]])
     assert.equal(cuantas(franja(html), '<li '), 1)
-    assert.equal(cuantas(franja(html), 'max-lg:order-first'), 0)
     assert.equal(cuantas(franja(html), 'data-entradas'), 0)
     nada(html, 'sin compra')
-    // Con la compra activa: dos accesos, la visita y "Tickets" (el texto del botón del header, no el que cargó el museo),
-    // en naranja debajo de lg y en bordó desde lg, medido por la analítica (data-entradas). En el HTML va segundo, como en
-    // escritorio (el orden del foco y del lector de pantalla no cambia); debajo de lg sube primero a la vista con su <li>,
-    // el único que cambia de lugar. Desde lg, la visita ocupa lo que queda (flex-1: 1080 a 1440) y "Tickets" mide 200
-    // (lg:w-[12.5rem]), como el tablero. La lista, apilada debajo de lg y en una fila desde lg.
+    // Con la compra activa: dos accesos, "Tickets" (el texto del botón del header, no el que cargó el museo) y la visita.
+    // "Tickets", en naranja debajo de lg y en bordó desde lg, medido por la analítica (data-entradas). Va primero en el
+    // HTML, así que también para el foco y el lector, en todos los anchos (28/12/2026, VDE-01 y VDE-02; hasta entonces iba
+    // segundo, y debajo de lg subía solo a la vista). Las dos cajas, iguales: la mitad del contenido desde lg (flex-1:
+    // 640 a 1440), como los cuadros vigentes. La lista, apilada debajo de lg y en una fila desde lg.
     html = home([], MUSEO_MAXIMO)
     assert.deepEqual(enlaces(html), [
-      ['/visitas', accesos.visita],
       [MUSEO_MAXIMO.compra.url, contenido.navegacion.entradas],
+      ['/visitas', accesos.visita],
     ])
     assert.deepEqual(cajas(html).map(({ href, li, fondos }) => [href, li, fondos]), [
+      [MUSEO_MAXIMO.compra.url, CAJA, ['bg-naranja', 'lg:bg-bordo']],
       ['/visitas', CAJA, ['bg-celeste']],
-      [MUSEO_MAXIMO.compra.url, CAJA_ENTRADAS, ['bg-naranja', 'lg:bg-bordo']],
     ])
     assert.equal(cuantas(franja(html), '<li '), 2)
-    assert.equal(cuantas(franja(html), 'max-lg:order-first'), 1)
+    assert.equal(cuantas(franja(html), 'order-'), 0)
     assert.match(franja(html), /<a href="https:\/\/example.com\/entradas" data-entradas="" class="/)
     assert.equal(cuantas(franja(html), 'data-entradas'), 1)
     assert.ok(franja(html).includes('<ul class="mx-auto flex max-w-tablero flex-col lg:flex-row lg:px-20"><li '), 'la lista de la franja')
@@ -1728,7 +1740,7 @@ describe('Layout, header, menú y pie (sin base)', () => {
       'min-[22.5rem]:text-[2rem] lg:min-h-20 lg:px-[1em] lg:py-[0.375em]'
     assert.deepEqual(
       cajas(html).map(({ clases }) => clases.join(' ')),
-      [`${ACCESO} bg-celeste`, `${ACCESO} bg-naranja lg:bg-bordo`],
+      [`${ACCESO} bg-naranja lg:bg-bordo`, `${ACCESO} bg-celeste`],
     )
     // Las cajas nunca miden menos de lo que sube la franja (80 desde lg): con el espaciado de WCAG 1.4.12 quedaba foto
     // debajo (A11Y-02 de la verificación de la Home).
@@ -2361,14 +2373,17 @@ describe('Layout, header, menú y pie (sin base)', () => {
     assert.equal(texto.slice(0, -1).join(' '), TEXTO_HERO_PAGINA, `${id}: ${texto.join(' ')}`)
     assert.match(texto.at(-1), /^lg:pt-(52|\[10\.5rem\])$/, id)
   }
+  // El halo de la bajada de Recorrer San Juan en los teléfonos: el de la Home en las tablets.
+  const HALO_BAJADA_CELULAR = 'max-[32rem]:[text-shadow:0_0_1rem_rgb(0_0_0/0.25),0_0_0.125em_rgb(1_1_1),0_0_0.25em_rgb(1_1_1/0.9),0_0_0.5em_rgb(1_1_1/0.7),0_0_0.75em_rgb(1_1_1/0.5)]'
   /**
    * La bajada del hero de una página interna (Divulgación, Circuitos y Recorrer San Juan), con su lista de clases ENTERA:
-   * debajo de 32rem no se muestra (los cuadros de celular del 22/12/2026 no la traen); desde ahí, 32 px a todo el ancho
-   * con el interlineado normal y el halo de la de la Home (A11Y-01); desde lg, 840 de ancho y su interlineado (desdeLg).
+   * debajo de 32rem no se muestra (los cuadros de celular del 22/12/2026 no la traen), salvo en Recorrer San Juan
+   * (enCelular: 16 px y un halo más fuerte); desde ahí, 32 px a todo el ancho con el interlineado normal y el halo de la de la Home (A11Y-01);
+   * desde lg, 840 de ancho y su interlineado (desdeLg).
    */
-  function comprobarBajadaDeHero(clases, desdeLg) {
+  function comprobarBajadaDeHero(clases, desdeLg, enCelular = ['max-[32rem]:hidden']) {
     assert.deepEqual(clases, [
-      'mx-auto', 'mt-4', 'max-w-none', 'max-[32rem]:hidden', 'text-center', 'text-[2rem]', 'leading-normal', 'font-normal',
+      'mx-auto', 'mt-4', 'max-w-none', ...enCelular, 'text-center', 'text-[2rem]', 'leading-normal', 'font-normal',
       'text-paper', SOMBRA_BAJADA, 'lg:max-w-[52.5rem]', desdeLg,
     ])
   }
@@ -3713,10 +3728,11 @@ describe('Layout, header, menú y pie (sin base)', () => {
       // Apoyada abajo, donde está el público de la foto: centrada, más allá de 1440 lo cortaba.
       assert.equal(hero.imagen.posicion, '50% 100%')
       assert.match(heroHtml, /style="object-position:50% 100%/)
-      // La bajada: la de Circuitos (32/40 desde lg), oculta debajo de 32rem (el cuadro de celular no la trae).
+      // La bajada: la de Circuitos (32/40 desde lg) y, debajo de 32rem, a la vista en 16/24: es la única frase que explica
+      // la página (28/12/2026; el cuadro de celular no la trae).
       const bajada = /<p class="([^"]*)">Qué hacer cerca del MuPa<\/p>/.exec(heroHtml)
       assert.ok(bajada, 'la bajada')
-      comprobarBajadaDeHero(bajada[1].split(' '), 'lg:leading-[1.25]')
+      comprobarBajadaDeHero(bajada[1].split(' '), 'lg:leading-[1.25]', ['max-[32rem]:text-base', HALO_BAJADA_CELULAR])
       assert.deepEqual(clasesDe(heroHtml, /<div class="(mx-auto lg:max-w-[^"]*)"/), ['mx-auto', 'lg:max-w-[58.25rem]'])
       // sobreFoto: los logos del header no se invierten con colores forzados (A11Y-08).
       for (const img of logosDelHeader(html)) assert.ok(!img.includes('data-logo-blanco'), img.slice(0, 120))
@@ -3792,13 +3808,25 @@ describe('Layout, header, menú y pie (sin base)', () => {
     const tablero = await vite.ssrLoadModule('/src/components/tablero.js')
     // La bajada de Divulgación, carácter por carácter: debajo de 32rem no se muestra (los cuadros de celular del
     // 22/12/2026 no la traen; hasta ese día iba en 16/24); desde ahí, 32 px a todo el ancho con el interlineado normal y
-    // el halo en em, como antes; desde lg, 840 de ancho y 1,75. La de Circuitos y Recorrer San Juan, la misma con 1,25.
+    // el halo en em, como antes; desde lg, 840 de ancho y 1,75. La de Circuitos, la misma con 1,25; y la de Recorrer San
+    // Juan, la de Circuitos, a la vista en los teléfonos.
     const bajada =
       'mx-auto mt-4 max-w-none max-[32rem]:hidden text-center text-[2rem] leading-normal font-normal text-paper ' +
       '[text-shadow:0_0_1rem_rgb(0_0_0/0.25),0_0_0.125em_rgb(1_1_1/0.9),0_0_0.25em_rgb(1_1_1/0.8),0_0_0.5em_rgb(1_1_1/0.5)] ' +
       'lg:max-w-[52.5rem] lg:leading-[1.75]'
     assert.equal(tablero.BAJADA_HERO_PAGINA, bajada)
-    assert.equal(tablero.BAJADA_HERO_PAGINA_JUSTA, bajada.replace('lg:leading-[1.75]', 'lg:leading-[1.25]'))
+    const justa = bajada.replace('lg:leading-[1.75]', 'lg:leading-[1.25]')
+    assert.equal(tablero.BAJADA_HERO_PAGINA_JUSTA, justa)
+    assert.equal(tablero.BAJADA_HERO_PAGINA_JUSTA_CELULAR, justa.replace('max-[32rem]:hidden', `max-[32rem]:text-base ${HALO_BAJADA_CELULAR}`))
+    // Solo la muestra quien la pide, y con bajadaJusta.
+    const HeroPagina = (await vite.ssrLoadModule('/src/components/HeroPagina.jsx')).default
+    const claseDe = (props) => {
+      const html = renderToStaticMarkup(createElement(HeroPagina, { id: 'x', titulo: 'T', bajada: 'B', imagen: contenido.recorrer.hero.imagen, ...props }))
+      return /<p class="([^"]*)">B<\/p>/.exec(html)[1]
+    }
+    assert.equal(claseDe({}), bajada)
+    assert.equal(claseDe({ bajadaJusta: true }), justa)
+    assert.equal(claseDe({ bajadaJusta: true, bajadaEnCelular: true }), tablero.BAJADA_HERO_PAGINA_JUSTA_CELULAR)
     // En Divulgación, la bajada sigue en 1,75 y sus cuatro bloques sin h3 (los 3 h3 son las tarjetas del newsletter).
     const main = delMain(pagina({ pagina: 'divulgacion', ruta: '/divulgacion', museo: MUSEO_VACIO, datos: { novedades: [] } }))
     assert.ok(seccion(main, 'divulgacion-titulo').includes(`<p class="${bajada}">`))
@@ -4066,10 +4094,11 @@ describe('Layout, header, menú y pie (sin base)', () => {
     assert.match(html, /<div class="mt-8 flex flex-col gap-x-12 gap-y-2 lg:flex-row lg:flex-wrap lg:items-start lg:justify-between">/)
     // Las dos listas: una grilla de dos columnas debajo de md (el pie de celular), cada una de 6,5rem como mínimo (si
     // dos no entran, con la letra del navegador agrandada, una: VMAR-03); desde md, envueltas en renglones como
-    // siempre, y desde lg las redes contra el borde derecho. Las secciones, con 12 entre sí de lg a xl: con 24, las
-    // nueve no entran en un renglón hasta 1109 px y «Contacto» quedaba solo en el segundo (V22D-01, 28/12/2026).
+    // siempre, y desde lg las redes contra el borde derecho. Las secciones, con 12 entre sí de lg a 70rem (1120 px): con
+    // 24, las nueve no entran en un renglón hasta 1109 px y «Contacto» quedaba solo en el segundo (V22D-01, 28/12/2026);
+    // desde ahí, 24, para que se vea dónde termina cada enlace (REV1-02).
     const LISTA_PIE = 'grid grid-cols-[repeat(auto-fit,minmax(max(6.5rem,calc(50%_-_0.8rem)),1fr))] gap-x-6 md:flex md:flex-wrap'
-    assert.ok(html.includes(`<nav aria-label="${contenido.pie.secciones}" class="min-w-0"><ul class="${LISTA_PIE} lg:gap-x-3 xl:gap-x-6"><li>`))
+    assert.ok(html.includes(`<nav aria-label="${contenido.pie.secciones}" class="min-w-0"><ul class="${LISTA_PIE} lg:max-[70rem]:gap-x-3"><li>`))
     assert.ok(html.includes(`<ul aria-label="${contenido.pie.redes}" class="min-w-0 ${LISTA_PIE} lg:ml-auto"><li>`))
     assert.equal(cuantas(html, 'grid-cols-2'), 0)
     assert.equal(cuantas(html, 'class="flex flex-wrap gap-x-6"') + cuantas(html, 'class="flex min-w-0 flex-wrap gap-x-6 lg:ml-auto"'), 0)

@@ -9,7 +9,7 @@ import assert from 'node:assert/strict'
 import { after, before, describe, test } from 'node:test'
 import { esquemaHorarios } from '../../compartido/esquemas/horarios.js'
 import { esquemaCambioMuseo } from '../../compartido/esquemas/museo.js'
-import { esquemaOrdenTarifas, esquemaTarifa, TARIFAS_MAX } from '../../compartido/esquemas/tarifas.js'
+import { esquemaOrdenTarifas, esquemaTarifa, esquemaTarifaCompleta, TARIFAS_MAX } from '../../compartido/esquemas/tarifas.js'
 import { leerPrecio, textoPrecio } from '../../compartido/precios.js'
 import { validarCon } from '../../panel/src/formato.js'
 import { cuerpoDe as cuerpoDeHorario, estadoDe as estadoDeHorario } from '../../panel/src/pantallas/visitas/cuerpoHorario.js'
@@ -144,6 +144,17 @@ describe('los esquemas del horario y de las tarifas (sin base)', () => {
     })
     for (const malo of [10.5, -1, '3000', 1e12])
       assert.ok(campos(esquemaTarifa, { nombre: 'X', precio: malo })?.precio, String(malo))
+    // Una paga de $ 0 tampoco, en el alta ni en el cambio, visible u oculta: es gratuita (VPAN22-06, 28/12/2026).
+    const cero = { nombre: 'Escuelas', gratuita: false, precio: 0, condicion: null, visible: true }
+    for (const esquema of [esquemaTarifa, esquemaTarifaCompleta]) {
+      for (const visible of [true, false]) {
+        assert.deepEqual(campos(esquema, { ...cero, visible }), {
+          precio: 'Si no se cobra, marcá la tarifa como «Gratuita». Si no, escribí el precio.',
+        })
+      }
+      assert.equal(esquema.parse({ ...cero, gratuita: true }).precio, null)
+      assert.equal(esquema.parse({ ...cero, precio: 1 }).precio, 1)
+    }
     assert.ok(campos(esquemaTarifa, { nombre: '  ', precio: 1 }).nombre)
     assert.ok(campos(esquemaTarifa, { nombre: 'x'.repeat(81), precio: 1 }).nombre)
     assert.ok(campos(esquemaTarifa, { nombre: 'X', precio: 1, condicion: 'x'.repeat(161) }).condicion)
@@ -260,6 +271,9 @@ describe('tarifas', { skip: base.motivo ?? false }, () => {
     const sinPrecio = await pedir('POST', '/tarifas', { nombre: 'Jubilados' })
     assert.equal(sinPrecio.status, 400)
     assert.deepEqual(sinPrecio.json.campos, { precio: 'Escribí el precio, o marcá la tarifa como gratuita.' })
+    const deCero = await pedir('POST', '/tarifas', { nombre: 'Escuelas', precio: 0 })
+    assert.equal(deCero.status, 400)
+    assert.match(deCero.json.campos.precio, /«Gratuita»/)
     // Las claves de más (orden, id) se descartan.
     const conOrden = await pedir('POST', '/tarifas', {
       nombre: 'Estudiantes',
@@ -292,6 +306,7 @@ describe('tarifas', { skip: base.motivo ?? false }, () => {
     const sinPrecio = await pedir('PUT', `/tarifas/${general.id}`, { ...completa, precio: null })
     assert.equal(sinPrecio.status, 400)
     assert.ok(sinPrecio.json.campos.precio)
+    assert.equal((await pedir('PUT', `/tarifas/${general.id}`, { ...completa, precio: 0 })).status, 400)
     const [{ precio }] = await sql('SELECT precio FROM tarifas WHERE id = :id', { id: general.id })
     assert.equal(precio, null)
     assert.equal((await pedir('PUT', '/tarifas/2147483647', { ...completa, nombre: 'X', precio: 1 })).status, 404)
